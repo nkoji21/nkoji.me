@@ -23,6 +23,7 @@
     "rehype-pretty-code": "^0.14.5",
     "rehype-slug": "^6.0.0",
     "remark-breaks": "^4.0.0",
+    "remark-directive": "^4.0.0",
     "remark-gfm": "^4.0.1",
     "remark-parse": "^11.0.0",
     "remark-rehype": "^11.1.2",
@@ -41,6 +42,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "lefthook": "^2.1.10",
+    "mdast-util-directive": "^3.2.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
