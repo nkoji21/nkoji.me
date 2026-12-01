@@ -11,6 +11,12 @@
   --gray-22: oklch(22% 0.008 200);
   --cyan-50: oklch(50.6% 0.091 217.5);
   --cyan-43: oklch(43% 0.1 217.5);
+  /* 記事の囲み（:::info / :::warn / :::alert）の地の色と文字の色 */
+  --cyan-96: oklch(96% 0.025 217.5);
+  --amber-96: oklch(96.5% 0.04 85);
+  --amber-50: oklch(50% 0.11 70);
+  --red-96: oklch(96% 0.025 25);
+  --red-50: oklch(50% 0.17 25);
   --white: #fff;
   --black: #000;
 
@@ -31,6 +37,12 @@
   --color-accent-hover: var(--cyan-43);
   --color-on-accent: var(--white);
   --color-code-surface: var(--gray-22);
+  --color-callout-info: var(--cyan-50);
+  --color-callout-info-surface: var(--cyan-96);
+  --color-callout-warn: var(--amber-50);
+  --color-callout-warn-surface: var(--amber-96);
+  --color-callout-alert: var(--red-50);
+  --color-callout-alert-surface: var(--red-96);
 
   --color-brand-mark: var(--black);
   --color-brand-mark-github: var(--brand-github);
@@ -431,6 +443,44 @@
       border-left: 3px solid var(--color-accent);
       padding: 0.25rem 0 0.25rem 1.25rem;
       line-height: 1.9;
+    }
+
+    /*
+     * :::info / :::warn / :::alert の囲み。remark-callout が aside にする。
+     * 種類ごとの色は --callout（見出しと線）と --callout-surface（地）で渡す
+     */
+    & .callout {
+      border-left: 3px solid var(--callout);
+      border-radius: 0.75rem;
+      background: var(--callout-surface);
+      padding: 1rem 1.25rem;
+      line-height: 1.9;
+
+      & > * + * {
+        margin-top: 0.75rem;
+      }
+    }
+
+    & .callout-label {
+      color: var(--callout);
+      font-weight: 700;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+
+    & .callout-info {
+      --callout: var(--color-callout-info);
+      --callout-surface: var(--color-callout-info-surface);
+    }
+
+    & .callout-warn {
+      --callout: var(--color-callout-warn);
+      --callout-surface: var(--color-callout-warn-surface);
+    }
+
+    & .callout-alert {
+      --callout: var(--color-callout-alert);
+      --callout-surface: var(--color-callout-alert-surface);
     }
 
     & pre {
