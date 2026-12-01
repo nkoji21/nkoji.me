@@ -25,7 +25,8 @@ export function rehypeFigure() {
       parent.children[index] = {
         type: "element",
         tagName: "figure",
-        properties: {},
+        // rehype-pretty-code もコードブロックを figure で包むので、画像の figure を区別する
+        properties: { className: ["image-figure"] },
         children: alt
           ? [
               img,

@@ -457,15 +457,18 @@
       border-radius: 0.75rem;
     }
 
-    /* 画像は本文幅いっぱいには広げないので、中央に置く */
-    & figure {
+    /*
+     * 画像は本文幅いっぱいには広げないので、中央に置く。
+     * コードブロックも figure で包まれるが、そちらは本文幅に揃えたいので含めない
+     */
+    & .image-figure {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.5rem;
     }
 
-    & figcaption {
+    & .image-figure figcaption {
       color: var(--color-foreground);
       font-size: 0.75rem;
       line-height: 1.6;
