@@ -3,6 +3,7 @@ title: C++98 で学ぶテンプレート入門
 date: 2026-12-03
 topic: C++
 draft: false
+image: /blog/cpp-templates/cover.webp
 description: 関数テンプレートとクラステンプレートの基本を、C++98 の範囲で1つずつ確かめる。
 ---
 
