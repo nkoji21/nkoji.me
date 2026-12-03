@@ -415,10 +415,31 @@
       margin-top: 1rem;
     }
 
+    /* ふだんは点線の下線。カーソルを合わせると色が濃くなり、実線に変わる */
     & a {
       color: var(--color-accent);
-      text-decoration: underline;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
       text-underline-offset: 0.2em;
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    & a:is(:hover, :focus-visible) {
+      color: var(--color-accent-hover);
+      text-decoration-style: solid;
+    }
+
+    /* 外部リンクの左に付くサイトのアイコン。rehype-link-favicon が足す */
+    & .link-favicon {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      margin-right: 0.3em;
+      border-radius: 0.125rem;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: contain;
+      vertical-align: -0.15em;
     }
 
     & strong {
