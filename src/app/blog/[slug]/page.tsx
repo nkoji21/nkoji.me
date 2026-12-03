@@ -75,7 +75,11 @@ export default async function BlogPostPage({
       */}
       <div className="mx-auto w-full max-w-300 flex-1 px-5 pt-12 xl:grid xl:grid-cols-[12.5rem_45rem_12.5rem] xl:justify-between">
         <aside className="hidden xl:block">
-          <div className="anim-rise sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
+          {/*
+            ナビの項目は文字を「Home」と揃えるため左右に 12px はみ出す。
+            スクロールの箱はその分を切り落として横スクロールにするので、箱にも同じ余白を持たせる
+          */}
+          <div className="anim-rise sticky top-24 -mx-3 max-h-[calc(100dvh-8rem)] overflow-y-auto px-3">
             <BlogNav posts={posts} currentSlug={meta.slug} />
           </div>
         </aside>
