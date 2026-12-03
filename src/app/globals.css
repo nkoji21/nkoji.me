@@ -452,7 +452,7 @@
       text-decoration-style: solid;
     }
 
-    /* 外部リンクの左に付くサイトのアイコン。rehype-link-favicon が足す */
+    /* 外部リンクの左に付くサイトのアイコン。rehype-external-link が足す */
     & .link-favicon {
       display: inline-block;
       width: 1em;

@@ -15,11 +15,11 @@ import { PostImage } from "@/components/blog/post-image";
 import { Quiz, QuizChoice, QuizExplanation } from "@/components/blog/quiz";
 import { TweetEmbed } from "@/components/blog/tweet-embed";
 import { rehypeCodeBlock } from "./rehype-code-block";
+import { rehypeExternalLink } from "./rehype-external-link";
 import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
 import { rehypeHeadingLink } from "./rehype-heading-link";
 import { rehypeImageSize } from "./rehype-image-size";
-import { rehypeLinkFavicon } from "./rehype-link-favicon";
 import { rehypePhrases } from "./rehype-phrases";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
@@ -48,7 +48,7 @@ export async function renderMarkdown(body: string) {
     .use(rehypeImageSize)
     .use(rehypeFigure)
     .use(rehypeTableScroll)
-    .use(rehypeLinkFavicon)
+    .use(rehypeExternalLink)
     .use(rehypeHeadingLink)
     .use(rehypePrettyCode, {
       theme: "github-dark-dimmed",
