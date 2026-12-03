@@ -5,14 +5,14 @@ import { visit } from "unist-util-visit";
 const FAVICON_SIZE = 32;
 
 /**
- * 外部サイトへのリンクの左に、そのサイトのアイコンを付ける。
- * アイコンは Google の favicon サービスから、読者のブラウザが取得する。
- * ページ内リンク（#...）と相対リンクには付けない。
+ * 外部サイトへのリンクを新しいタブで開くようにし、左にそのサイトのアイコンを付ける。
+ * ページ内リンク（#...）と相対リンクには何もしない。
  *
+ * アイコンは Google の favicon サービスから、読者のブラウザが取得する。
  * img にすると本文の画像（PostImage）として扱われてしまうので、
  * 背景画像を持つ span にしている。飾りなので読み上げからは外す。
  */
-export function rehypeLinkFavicon() {
+export function rehypeExternalLink() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element) => {
       if (node.tagName !== "a") return;
@@ -27,6 +27,9 @@ export function rehypeLinkFavicon() {
         return;
       }
       if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+      node.properties.target = "_blank";
+      node.properties.rel = ["noopener", "noreferrer"];
 
       const icon = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(url.hostname)}&sz=${FAVICON_SIZE}`;
 
