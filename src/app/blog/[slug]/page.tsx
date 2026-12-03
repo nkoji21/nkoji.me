@@ -85,7 +85,8 @@ export default async function BlogPostPage({
 
         <article className="mt-6 flex flex-col">
           <header className="anim-rise anim-delay-90 flex flex-col">
-            <div className="relative flex aspect-[2/1] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface">
+            {/* 表紙は 1600×590 で作る。一覧のカード（16:9）では左右が切れる */}
+            <div className="relative flex aspect-[160/59] items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface">
               {meta.image ? (
                 <Image
                   src={meta.image}
