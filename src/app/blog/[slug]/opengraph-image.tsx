@@ -22,6 +22,7 @@ const COLOR = {
   line: "#c5d0d2",
   foreground: "#555d5d",
   foregroundStrong: "#2d3435",
+  accent: "#007187",
 } as const;
 
 /** 画像と一緒に置いているファイルを読む。Satori は webp も woff2 も読めない */
@@ -36,6 +37,7 @@ export default async function Image({
 }) {
   const post = await getPost((await params).slug);
   const title = post?.meta.title ?? "";
+  const topic = post?.meta.topic ?? "";
 
   const [fontBold, avatar] = await Promise.all([
     // ビルド中に Google Fonts から取ると、記事が増えたときにタイムアウトで落ちた。
@@ -90,21 +92,53 @@ export default async function Image({
           </div>
         </div>
 
-        {/* 署名はタイトルと左端を揃える。行数が変わっても表情を保つ */}
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {/* biome-ignore lint/performance/noImgElement: Satori は next/image を解釈しない */}
-          <img
-            src={`data:image/jpeg;base64,${avatar.toString("base64")}`}
-            width={60}
-            height={60}
-            style={{ borderRadius: 999 }}
-            alt=""
-          />
-          <div
-            style={{ fontSize: 22, fontWeight: 700, color: COLOR.foreground }}
-          >
-            {SITE_AUTHOR.name}
+        {/*
+         * 署名はタイトルと左端を揃える。行数が変わっても表情を保つ。
+         * タグは同じ行の右端に置き、タイトルの行数に左右されない場所にする
+         */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            {/* biome-ignore lint/performance/noImgElement: Satori は next/image を解釈しない */}
+            <img
+              src={`data:image/jpeg;base64,${avatar.toString("base64")}`}
+              width={60}
+              height={60}
+              style={{ borderRadius: 999 }}
+              alt=""
+            />
+            <div
+              style={{ fontSize: 22, fontWeight: 700, color: COLOR.foreground }}
+            >
+              {SITE_AUTHOR.name}
+            </div>
           </div>
+
+          {/*
+           * サイトの Tag（Outline）を OG の大きさに引き伸ばしたもの。
+           * 縮小表示で線が消えないように、枠線だけ 2px にしている
+           */}
+          {topic && (
+            <div
+              style={{
+                display: "flex",
+                padding: "8px 22px",
+                borderRadius: 24,
+                border: `2px solid ${COLOR.line}`,
+                fontSize: 22,
+                fontWeight: 700,
+                lineHeight: 1.6,
+                color: COLOR.accent,
+              }}
+            >
+              {topic}
+            </div>
+          )}
         </div>
       </div>
     </div>,
