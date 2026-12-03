@@ -36,6 +36,9 @@ export function remarkCallout() {
         return;
       }
 
+      // remark-quiz などが先に要素へ変えたものには触らない
+      if (node.data?.hName) return;
+
       if (node.type === "containerDirective" && isCalloutName(node.name)) {
         toCallout(node, node.name);
         return;

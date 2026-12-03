@@ -17,6 +17,9 @@
   --amber-50: oklch(50% 0.11 70);
   --red-96: oklch(96% 0.025 25);
   --red-50: oklch(50% 0.17 25);
+  /* 記事の問題（:::quiz）の正解の色 */
+  --green-96: oklch(96% 0.04 150);
+  --green-45: oklch(45% 0.12 150);
   --white: #fff;
   --black: #000;
 
@@ -43,6 +46,10 @@
   --color-callout-warn-surface: var(--amber-96);
   --color-callout-alert: var(--red-50);
   --color-callout-alert-surface: var(--red-96);
+  --color-quiz-correct: var(--green-45);
+  --color-quiz-correct-surface: var(--green-96);
+  --color-quiz-wrong: var(--red-50);
+  --color-quiz-wrong-surface: var(--red-96);
 
   --color-brand-mark: var(--black);
   --color-brand-mark-github: var(--brand-github);
@@ -481,6 +488,108 @@
     & .callout-alert {
       --callout: var(--color-callout-alert);
       --callout-surface: var(--color-callout-alert-surface);
+    }
+
+    /*
+     * :::quiz の問題。remark-quiz が組み立て、components/blog/quiz.tsx が答えを受け付ける。
+     * 答えたあとは、正解の選択肢を緑、選んだ不正解を赤にする
+     */
+    & .quiz {
+      border: 1px solid var(--color-line);
+      border-radius: 0.75rem;
+      background: var(--color-surface);
+      padding: 1.25rem;
+
+      & > * + * {
+        margin-top: 1rem;
+      }
+
+      /* 地が surface なので、インラインコードは一段濃くして見分ける */
+      & :not(pre) > code {
+        background: var(--color-background);
+      }
+    }
+
+    & .quiz-question {
+      color: var(--color-foreground-strong);
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    & .quiz-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding-left: 0;
+      list-style: none;
+
+      & li + li {
+        margin-top: 0;
+      }
+    }
+
+    & .quiz-choice {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      border: 1px solid var(--color-line);
+      border-radius: 0.625rem;
+      background: var(--white);
+      padding: 0.625rem 1rem;
+      color: var(--color-foreground);
+      line-height: 1.8;
+      text-align: left;
+      transition:
+        border-color var(--duration-fast) var(--ease-out),
+        background-color var(--duration-fast) var(--ease-out);
+
+      &:not(:disabled) {
+        cursor: pointer;
+      }
+
+      &:not(:disabled):hover {
+        border-color: var(--color-accent);
+      }
+
+      &[data-state="correct"] {
+        border-color: var(--color-quiz-correct);
+        background: var(--color-quiz-correct-surface);
+      }
+
+      &[data-state="wrong"] {
+        border-color: var(--color-quiz-wrong);
+        background: var(--color-quiz-wrong-surface);
+      }
+    }
+
+    & .quiz-mark {
+      flex-shrink: 0;
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+
+    & .quiz-choice[data-state="correct"] .quiz-mark,
+    & .quiz-result[data-state="correct"] {
+      color: var(--color-quiz-correct);
+    }
+
+    & .quiz-choice[data-state="wrong"] .quiz-mark,
+    & .quiz-result[data-state="wrong"] {
+      color: var(--color-quiz-wrong);
+    }
+
+    & .quiz-explanation {
+      line-height: 1.9;
+
+      & > * + * {
+        margin-top: 0.5rem;
+      }
+    }
+
+    & .quiz-result {
+      font-weight: 700;
     }
 
     & pre {
