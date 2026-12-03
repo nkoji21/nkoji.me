@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { PhraseText } from "@/components/ui/phrase-text";
 import type { TocItem } from "@/lib/blog";
 
 /**
@@ -67,7 +68,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
               // 印の線は、並びの線の上に重ねて太く見せる
               className="-ml-px block border-transparent border-l-2 py-1 pl-4 text-foreground transition-colors duration-fast ease-out hover:text-foreground-strong aria-[current=location]:border-foreground-strong aria-[current=location]:text-foreground-strong"
             >
-              {item.text}
+              <PhraseText phrases={item.phrases} />
             </a>
           </li>
         ))}

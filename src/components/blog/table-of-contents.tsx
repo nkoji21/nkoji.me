@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { IconCaretDown } from "@/components/icons";
+import { PhraseText } from "@/components/ui/phrase-text";
 import type { TocItem } from "@/lib/blog";
 
 export function TableOfContents({ items }: { items: TocItem[] }) {
@@ -40,7 +41,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
                   aria-hidden="true"
                   className="size-1.25 shrink-0 rounded-full bg-accent"
                 />
-                {item.text}
+                <PhraseText phrases={item.phrases} />
               </a>
             </li>
           ))}

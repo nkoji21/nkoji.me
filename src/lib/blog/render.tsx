@@ -16,6 +16,7 @@ import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
 import { rehypeImageSize } from "./rehype-image-size";
 import { rehypeLinkFavicon } from "./rehype-link-favicon";
+import { rehypePhrases } from "./rehype-phrases";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
 import { remarkQuiz } from "./remark-quiz";
@@ -38,6 +39,8 @@ export async function renderMarkdown(body: string) {
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeExtractToc, toc)
+    // もくじの文字を拾ったあとで、見出しに文節の切れ目を入れる
+    .use(rehypePhrases)
     .use(rehypeImageSize)
     .use(rehypeFigure)
     .use(rehypeTableScroll)
