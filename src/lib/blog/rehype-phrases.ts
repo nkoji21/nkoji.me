@@ -2,8 +2,14 @@ import type { Element, ElementContent, Root } from "hast";
 import { SKIP, visit } from "unist-util-visit";
 import { splitPhrases } from "@/lib/phrases";
 
-/** 文節の切れ目を入れる要素。中の文字すべてが対象になる */
-const TARGETS = new Set(["p", "li", "h2", "h3", "th", "td", "figcaption"]);
+/** 見出し。短いので、どの幅でも文節の切れ目でだけ折り返す */
+const HEADINGS = new Set(["h2", "h3"]);
+
+/**
+ * 段落など。1 行が 28 字ほどのモバイルで文節でしか折り返せないと、
+ * 行末の空きが目立ち行も増えたので、本文の幅が広い md 以上だけにする
+ */
+const BLOCKS = new Set(["p", "li", "th", "td", "figcaption"]);
 
 /** 中の文字を分けない要素。コードは 1 文字ずつ意味があり、文節で区切れない */
 const UNTOUCHED = new Set(["code", "pre", "kbd", "samp", "svg", "math"]);
@@ -36,20 +42,21 @@ function splitChildren(node: Element) {
 /**
  * 本文を、文節の切れ目でだけ折り返すようにする（BudouX + 禁則）。
  * 「〜変わりま / せん。」のように、文の途中の数文字だけが次の行に落ちるのを防ぐ。
- * このブログは 1 文ごとに改行するので、行末はもともと揃っておらず、
- * 文節で折り返しても右端の見た目はほとんど変わらない。
+ * 切れ目の <wbr> はどの幅でも入れ、keep-all を効かせる幅だけを要素ごとに分ける。
+ * keep-all が効いていない幅では <wbr> は折り返しの候補が増えるだけで、見た目は変わらない
  */
 export function rehypePhrases() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element) => {
       if (UNTOUCHED.has(node.tagName)) return SKIP;
-      if (!TARGETS.has(node.tagName)) return;
+      const isHeading = HEADINGS.has(node.tagName);
+      if (!isHeading && !BLOCKS.has(node.tagName)) return;
 
       splitChildren(node);
       const className = node.properties.className;
       node.properties.className = [
         ...(Array.isArray(className) ? className : []),
-        "break-keep",
+        isHeading ? "break-keep" : "md:break-keep",
         "wrap-anywhere",
       ];
       // 中はもう分けたので、入れ子の li や p をもう一度分けない
