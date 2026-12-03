@@ -395,8 +395,12 @@
   /* 記事本文。Figma の Blog Post に合わせた縦リズム */
   .prose {
     color: var(--color-foreground);
-    font-size: 1.0625rem;
-    line-height: 2;
+    /*
+     * 本文の幅 720px に 16px で、1 行が 45 字ほど。
+     * 17px だと M PLUS 1 の大きな字面と太さ 500 が重なって圧が強かった
+     */
+    font-size: 1rem;
+    line-height: 1.9;
     /* 長文では文節での改行より行末が揃うことを優先する */
     word-break: normal;
 
@@ -406,6 +410,9 @@
 
     & h2 {
       margin-top: 2.5rem;
+      /* 節の区切りがはっきり見えるよう、下に線を引く */
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--color-line);
       color: var(--color-foreground-strong);
       font-weight: 700;
       font-size: 1.5rem;
@@ -418,6 +425,25 @@
       font-weight: 700;
       font-size: 1.1875rem;
       line-height: 1.7;
+    }
+
+    /*
+     * 見出しの前に Markdown の記号を薄く添えて、## と ### の段を見分けやすくする。
+     * 飾りなので読み上げない（/ "" は代替テキストを空にする書き方。
+     * 未対応の古いブラウザでは記号が出ないだけで、見出しは読める）
+     */
+    & :is(h2, h3)::before {
+      margin-right: 0.6rem;
+      color: var(--color-foreground);
+      opacity: 0.4;
+    }
+
+    & h2::before {
+      content: "##" / "";
+    }
+
+    & h3::before {
+      content: "###" / "";
     }
 
     & :is(h2, h3) + * {
