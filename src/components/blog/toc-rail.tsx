@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { TocItem } from "@/lib/blog";
 
 /**
@@ -53,19 +53,55 @@ export function TocRail({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
+  // 印の線は 1 本だけ置き、読んでいる節の位置と高さへ動かす
+  const listRef = useRef<HTMLUListElement>(null);
+  const [marker, setMarker] = useState<{ top: number; height: number }>();
+
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list || !activeId) return;
+
+    const measure = () => {
+      const link = list.querySelector<HTMLElement>(
+        `[data-toc-id="${CSS.escape(activeId)}"]`,
+      );
+      if (link) setMarker({ top: link.offsetTop, height: link.offsetHeight });
+    };
+    measure();
+
+    // 幅が変わって項目の折り返しが変わると、位置も高さも変わる
+    const observer = new ResizeObserver(measure);
+    observer.observe(list);
+    return () => observer.disconnect();
+  }, [activeId]);
+
   if (items.length === 0) return null;
 
   return (
     <nav aria-label="もくじ" className="text-sm">
       <p className="pb-1 text-xs">もくじ</p>
-      <ul className="border-line border-l">
+      <ul ref={listRef} className="relative border-line border-l">
+        {/*
+          並びの線の上に重ねて、太い線で読んでいる節を示す。
+          最初の位置が決まるまでは出さない（0 の位置から滑ってこないように）
+        */}
+        {marker ? (
+          <span
+            aria-hidden="true"
+            className="-left-px absolute top-0 w-0.5 bg-foreground-strong transition-[transform,height] duration-base ease-out"
+            style={{
+              transform: `translateY(${marker.top}px)`,
+              height: marker.height,
+            }}
+          />
+        ) : null}
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
+              data-toc-id={item.id}
               aria-current={item.id === activeId ? "location" : undefined}
-              // 印の線は、並びの線の上に重ねて太く見せる
-              className="-ml-px block border-transparent border-l-2 py-1 pl-4 text-foreground transition-colors duration-fast ease-out hover:text-foreground-strong aria-[current=location]:border-foreground-strong aria-[current=location]:text-foreground-strong"
+              className="block py-1 pl-4 text-foreground transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
               {item.text}
             </a>
