@@ -13,6 +13,7 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
+    "budoux": "^0.10.5",
     "gray-matter": "^4.0.3",
     "hast-util-to-jsx-runtime": "^2.3.6",
     "hast-util-to-string": "^3.0.1",
