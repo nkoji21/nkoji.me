@@ -9,11 +9,13 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { HeadingLink } from "@/components/blog/heading-link";
 import { PostImage } from "@/components/blog/post-image";
 import { Quiz, QuizChoice, QuizExplanation } from "@/components/blog/quiz";
 import { TweetEmbed } from "@/components/blog/tweet-embed";
 import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
+import { rehypeHeadingLink } from "./rehype-heading-link";
 import { rehypeImageSize } from "./rehype-image-size";
 import { rehypeLinkFavicon } from "./rehype-link-favicon";
 import { rehypeTableScroll } from "./rehype-table-scroll";
@@ -42,6 +44,7 @@ export async function renderMarkdown(body: string) {
     .use(rehypeFigure)
     .use(rehypeTableScroll)
     .use(rehypeLinkFavicon)
+    .use(rehypeHeadingLink)
     .use(rehypePrettyCode, {
       theme: "github-dark-dimmed",
       // 背景はサイトのトークン（--color-code-surface）に合わせる
@@ -57,6 +60,7 @@ export async function renderMarkdown(body: string) {
     jsxs,
     components: {
       "tweet-embed": TweetEmbed,
+      "heading-link": HeadingLink,
       "quiz-block": Quiz,
       "quiz-choice": QuizChoice,
       "quiz-explanation": QuizExplanation,
