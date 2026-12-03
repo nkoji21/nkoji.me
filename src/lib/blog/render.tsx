@@ -14,6 +14,7 @@ import { TweetEmbed } from "@/components/blog/tweet-embed";
 import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
 import { rehypeImageSize } from "./rehype-image-size";
+import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
 import { remarkTweet } from "./remark-tweet";
 
@@ -34,6 +35,7 @@ export async function renderMarkdown(body: string) {
     .use(rehypeExtractToc, toc)
     .use(rehypeImageSize)
     .use(rehypeFigure)
+    .use(rehypeTableScroll)
     .use(rehypePrettyCode, {
       theme: "github-dark-dimmed",
       // 背景はサイトのトークン（--color-code-surface）に合わせる
