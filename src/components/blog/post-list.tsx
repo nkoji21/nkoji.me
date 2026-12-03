@@ -1,5 +1,6 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { PostCard } from "@/components/blog/post-card";
 import { IconMagnifyingGlass } from "@/components/icons";
@@ -29,9 +30,32 @@ function toOptions(
   ];
 }
 
-export function PostList({ posts }: { posts: PostMeta[] }) {
+/**
+ * URL の ?topic= で絞り込んだ状態から始める。記事ページの左ナビのトピックから来たとき用。
+ * useSearchParams は Suspense の内側でしか使えないので、読むだけの層を分けている
+ */
+export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
+  const topic = useSearchParams().get("topic");
+  const known = topic !== null && posts.some((post) => post.topic === topic);
+  // トピックが変わったら作り直して、絞り込みを URL に合わせる
+  return (
+    <PostList
+      key={known ? topic : ALL}
+      posts={posts}
+      initialTopic={known ? topic : ALL}
+    />
+  );
+}
+
+export function PostList({
+  posts,
+  initialTopic = ALL,
+}: {
+  posts: PostMeta[];
+  initialTopic?: string;
+}) {
   const [query, setQuery] = useState("");
-  const [topic, setTopic] = useState(ALL);
+  const [topic, setTopic] = useState(initialTopic);
   const [year, setYear] = useState(ALL);
 
   const topicOptions = useMemo(
