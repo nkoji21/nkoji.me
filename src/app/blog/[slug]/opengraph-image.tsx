@@ -117,17 +117,17 @@ export default async function Image({
             justifyContent: "space-between",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
             {/* biome-ignore lint/performance/noImgElement: Satori は next/image を解釈しない */}
             <img
               src={`data:image/jpeg;base64,${avatar.toString("base64")}`}
-              width={60}
-              height={60}
+              width={72}
+              height={72}
               style={{ borderRadius: 999 }}
               alt=""
             />
             <div
-              style={{ fontSize: 22, fontWeight: 700, color: COLOR.foreground }}
+              style={{ fontSize: 32, fontWeight: 700, color: COLOR.foreground }}
             >
               {SITE_AUTHOR.name}
             </div>
@@ -141,10 +141,10 @@ export default async function Image({
             <div
               style={{
                 display: "flex",
-                padding: "8px 22px",
-                borderRadius: 24,
+                padding: "10px 28px",
+                borderRadius: 32,
                 border: `2px solid ${COLOR.line}`,
-                fontSize: 22,
+                fontSize: 28,
                 fontWeight: 700,
                 lineHeight: 1.6,
                 color: COLOR.accent,
