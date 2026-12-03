@@ -1,10 +1,13 @@
 import type { Element, Root } from "hast";
 import { toString as hastToString } from "hast-util-to-string";
 import { visit } from "unist-util-visit";
+import { splitPhrases } from "@/lib/phrases";
 
 export type TocItem = {
   id: string;
   text: string;
+  /** 文節で分けた text。もくじを文節の切れ目でだけ折り返すのに使う */
+  phrases: string[];
 };
 
 /**
@@ -22,7 +25,8 @@ export function rehypeExtractToc(toc: TocItem[]) {
       const id = node.properties?.id;
       if (typeof id !== "string") return;
 
-      toc.push({ id, text: hastToString(node) });
+      const text = hastToString(node);
+      toc.push({ id, text, phrases: splitPhrases(text) });
     });
   };
 }

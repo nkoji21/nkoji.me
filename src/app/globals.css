@@ -401,7 +401,10 @@
      */
     font-size: 1rem;
     line-height: 1.9;
-    /* 長文では文節での改行より行末が揃うことを優先する */
+    /*
+     * 段落や見出しは、rehype-phrases が文節の切れ目に <wbr> を入れて keep-all で折り返す。
+     * ここはそれ以外の要素の既定。body の auto-phrase は Chrome 系でしか効かないので使わない
+     */
     word-break: normal;
 
     & > * + * {

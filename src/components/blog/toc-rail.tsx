@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { PhraseText } from "@/components/ui/phrase-text";
 import type { TocItem } from "@/lib/blog";
 
 /**
@@ -103,7 +104,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
               aria-current={item.id === activeId ? "location" : undefined}
               className="block py-1 pl-4 text-foreground transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
-              {item.text}
+              <PhraseText phrases={item.phrases} />
             </a>
           </li>
         ))}

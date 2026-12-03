@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { getAllPostMeta, getPost } from "@/lib/blog";
+import { layoutOgTitle } from "@/lib/og-title";
 import { SITE_AUTHOR } from "@/lib/site";
 
 export const size = { width: 1200, height: 630 };
@@ -37,6 +38,8 @@ export default async function Image({
 }) {
   const post = await getPost((await params).slug);
   const title = post?.meta.title ?? "";
+  // カードの内側の幅。1200 - 外の余白 56×2 - 内の余白 72×2 - 枠線 1×2
+  const titleLayout = layoutOgTitle(title, 944);
   const topic = post?.meta.topic ?? "";
 
   const [fontBold, avatar] = await Promise.all([
@@ -77,18 +80,29 @@ export default async function Image({
             alignItems: "center",
           }}
         >
+          {/*
+            文節ごとの箱を並べ、箱の切れ目でだけ折り返す（理由は layoutOgTitle）。
+            見積もりが外れて 4 行目に入った分は、著者行を押し出さないよう切り落とす
+          */}
           <div
             style={{
-              display: "block",
-              // 4 行以上は著者行を押し出すので、3 行で省略する
-              lineClamp: 3,
-              fontSize: 48,
+              display: "flex",
+              flexWrap: "wrap",
+              maxHeight: titleLayout.fontSize * 1.5 * titleLayout.maxLines,
+              overflow: "hidden",
+              fontSize: titleLayout.fontSize,
               fontWeight: 700,
               lineHeight: 1.5,
               color: COLOR.foregroundStrong,
             }}
           >
-            {title}
+            {titleLayout.phrases.map((phrase, i) => (
+              // 同じ文節が 2 回出ることがあるので、順番を key にする
+              // biome-ignore lint/suspicious/noArrayIndexKey: 並びは変わらない
+              <span key={i} style={{ whiteSpace: "pre" }}>
+                {phrase}
+              </span>
+            ))}
           </div>
         </div>
 

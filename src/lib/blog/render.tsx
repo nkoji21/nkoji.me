@@ -18,6 +18,7 @@ import { rehypeFigure } from "./rehype-figure";
 import { rehypeHeadingLink } from "./rehype-heading-link";
 import { rehypeImageSize } from "./rehype-image-size";
 import { rehypeLinkFavicon } from "./rehype-link-favicon";
+import { rehypePhrases } from "./rehype-phrases";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
 import { remarkQuiz } from "./remark-quiz";
@@ -34,12 +35,14 @@ export async function renderMarkdown(body: string) {
     .use(remarkQuiz)
     // 戻した文字の改行も remark-breaks に拾わせたいので、それより前に置く
     .use(remarkCallout)
-    // note から移してきた記事は改行が意図的なので保つ
+    // 記事は意味の切れ目で改行して書くので、改行をそのまま保つ（content/blog/_README.md の「改行」）
     .use(remarkBreaks)
     .use(remarkTweet)
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeExtractToc, toc)
+    // もくじの文字を拾ったあとで、見出しに文節の切れ目を入れる
+    .use(rehypePhrases)
     .use(rehypeImageSize)
     .use(rehypeFigure)
     .use(rehypeTableScroll)

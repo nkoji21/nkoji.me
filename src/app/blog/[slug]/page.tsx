@@ -9,6 +9,7 @@ import { ShareButton } from "@/components/blog/share-button";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { TocRail } from "@/components/blog/toc-rail";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { Phrases } from "@/components/ui/phrases";
 import { getAllPostMeta, getPost } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/blog/render";
 import { CONTENT_REPO_EDIT_BASE } from "@/lib/site";
@@ -102,14 +103,14 @@ export default async function BlogPostPage({
                 <span>{meta.topic}</span>
               </p>
 
-              {/* 中央寄せで行の長さが偏らないよう、文節で折り返して長さを揃える */}
+              {/* 中央寄せで行の長さが偏らないよう、文節の切れ目でだけ折り返して長さを揃える */}
               <h1 className="mt-3 text-balance font-bold text-2xl text-foreground-strong leading-[1.4] md:text-[2rem]">
-                {meta.title}
+                <Phrases text={meta.title} />
               </h1>
 
               {meta.description ? (
                 <p className="mt-3 text-balance md:text-lg">
-                  {meta.description}
+                  <Phrases text={meta.description} />
                 </p>
               ) : null}
 

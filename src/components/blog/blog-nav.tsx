@@ -1,3 +1,4 @@
+import { Phrases } from "@/components/ui/phrases";
 import { SoundLink } from "@/components/ui/sound-link";
 import type { PostMeta } from "@/lib/blog";
 
@@ -63,7 +64,7 @@ export function BlogNav({
               href={`/blog/${post.slug}`}
               current={post.slug === currentSlug}
             >
-              {post.title}
+              <Phrases text={post.title} />
             </NavLink>
           </li>
         ))}
