@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PostList } from "@/components/blog/post-list";
+import { Suspense } from "react";
+import { PostList, PostListFromParams } from "@/components/blog/post-list";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getAllPostMeta } from "@/lib/blog";
@@ -18,7 +19,10 @@ export default async function BlogPage() {
         <SectionHeading as="h1" eyebrow="かんがえたこと">
           Blog
         </SectionHeading>
-        <PostList posts={posts} />
+        {/* 静的に書き出す HTML には絞り込みなしの一覧を入れ、読み込み後に ?topic= を反映する */}
+        <Suspense fallback={<PostList posts={posts} />}>
+          <PostListFromParams posts={posts} />
+        </Suspense>
       </div>
       <SiteFooter />
     </>
