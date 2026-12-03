@@ -1,7 +1,7 @@
 import { splitPhrases } from "@/lib/phrases";
 
 /** 大きい順に試し、MAX_LINES 行に収まる最初の大きさを使う */
-const FONT_SIZES = [48, 42, 36] as const;
+const FONT_SIZES = [64, 56, 48, 40] as const;
 const MAX_LINES = 3;
 
 /**
