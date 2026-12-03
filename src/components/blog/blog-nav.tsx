@@ -50,8 +50,9 @@ export function BlogNav({
   const topics = [...new Set(posts.map((post) => post.topic))];
 
   return (
-    // 文字の左端をヘッダーの「Home」と揃えるため、項目の余白ぶん外へ出す
-    <nav aria-label="ブログ" className="-mx-3 text-sm">
+    // 文字の左端をヘッダーの「Home」と揃えるため、項目の余白ぶん左へ出す。
+    // 右は本文との間を空けておくため出さない
+    <nav aria-label="ブログ" className="-ml-3 text-sm">
       <NavLink href="/blog">すべての記事</NavLink>
 
       <GroupLabel>最近の記事</GroupLabel>

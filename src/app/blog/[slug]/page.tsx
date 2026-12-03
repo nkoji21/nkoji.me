@@ -72,15 +72,16 @@ export default async function BlogPostPage({
       {/*
         幅が 1280px 以上では、左にブログのナビ、右にもくじを置いた 3 列にする。
         それより狭いときは本文だけの 1 列にして、もくじは本文の前に置く。
-        左右の列は本文の高さまで伸ばし、中身を sticky で追従させる
+        左右の列は本文の高さまで伸ばし、中身を sticky で追従させる。
+        本文との間は 40px 空ける。見出しのリンクのコピー（HeadingLink）がこの余白に出るため
       */}
-      <div className="mx-auto w-full max-w-300 flex-1 px-5 pt-12 xl:grid xl:grid-cols-[12.5rem_45rem_12.5rem] xl:justify-between">
+      <div className="mx-auto w-full max-w-300 flex-1 px-5 pt-12 xl:grid xl:grid-cols-[11.25rem_45rem_11.25rem] xl:justify-between">
         <aside className="hidden xl:block">
           {/*
-            ナビの項目は文字を「Home」と揃えるため左右に 12px はみ出す。
+            ナビの項目は文字を「Home」と揃えるため左に 12px はみ出す。
             スクロールの箱はその分を切り落として横スクロールにするので、箱にも同じ余白を持たせる
           */}
-          <div className="anim-rise sticky top-24 -mx-3 max-h-[calc(100dvh-8rem)] overflow-y-auto px-3">
+          <div className="anim-rise sticky top-24 -ml-3 max-h-[calc(100dvh-8rem)] overflow-y-auto pl-3">
             <BlogNav posts={posts} currentSlug={meta.slug} />
           </div>
         </aside>
