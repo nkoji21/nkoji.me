@@ -55,7 +55,8 @@ export function BlogNav({
       <NavLink href="/blog">すべての記事</NavLink>
 
       <GroupLabel>最近の記事</GroupLabel>
-      <ul>
+      {/* 現在地とホバーの背景が隣り合っても、くっつかないよう隙間を空ける */}
+      <ul className="flex flex-col gap-1">
         {recent.map((post) => (
           <li key={post.slug}>
             <NavLink
@@ -69,7 +70,7 @@ export function BlogNav({
       </ul>
 
       <GroupLabel>トピック</GroupLabel>
-      <ul>
+      <ul className="flex flex-col gap-1">
         {topics.map((topic) => (
           <li key={topic}>
             <NavLink href={topicHref(topic)}>{topic}</NavLink>
