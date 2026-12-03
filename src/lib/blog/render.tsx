@@ -33,7 +33,7 @@ export async function renderMarkdown(body: string) {
     .use(remarkQuiz)
     // 戻した文字の改行も remark-breaks に拾わせたいので、それより前に置く
     .use(remarkCallout)
-    // note から移してきた記事は改行が意図的なので保つ
+    // 記事は意味の切れ目で改行して書くので、改行をそのまま保つ（content/blog/_README.md の「改行」）
     .use(remarkBreaks)
     .use(remarkTweet)
     .use(remarkRehype)
