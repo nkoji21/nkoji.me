@@ -24,20 +24,9 @@ const COLOR = {
   foregroundStrong: "#2d3435",
 } as const;
 
-/** Google Fonts の CSS から実ファイルの URL を取り出す */
-async function loadFont(family: string, weight: number) {
-  const query = `family=${family.replace(/ /g, "+")}:wght@${weight}`;
-  const css = await fetch(
-    `https://fonts.googleapis.com/css2?${query}&subset=japanese`,
-    // 既定の UA だと woff2 を返してくるが、Satori は ttf しか読めない
-    { headers: { "User-Agent": "Mozilla/5.0" } },
-  ).then((res) => res.text());
-
-  const url = css.match(/src: url\((.+?)\) format\('truetype'\)/)?.[1];
-  if (!url)
-    throw new Error(`${family} ${weight} の URL を取り出せませんでした`);
-
-  return fetch(url).then((res) => res.arrayBuffer());
+/** 画像と一緒に置いているファイルを読む。Satori は webp も woff2 も読めない */
+function readAsset(name: string) {
+  return readFile(path.join(process.cwd(), "src/app/blog/[slug]", name));
 }
 
 export default async function Image({
@@ -49,9 +38,11 @@ export default async function Image({
   const title = post?.meta.title ?? "";
 
   const [fontBold, avatar] = await Promise.all([
-    loadFont("M PLUS 1", 700),
+    // ビルド中に Google Fonts から取ると、記事が増えたときにタイムアウトで落ちた。
+    // 公式の静的な ttf を同梱して、ネットワークに頼らない（ライセンスは隣の MPLUS1-OFL.txt）
+    readAsset("MPLUS1-Bold.ttf"),
     // Satori は webp を読めないので、public の na.webp ではなく隣の jpg を使う
-    readFile(path.join(process.cwd(), "src/app/blog/[slug]/avatar.jpg")),
+    readAsset("avatar.jpg"),
   ]);
 
   return new ImageResponse(
