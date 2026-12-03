@@ -9,10 +9,12 @@ import remarkGfm from "remark-gfm";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { CodeBlock } from "@/components/blog/code-block";
 import { HeadingLink } from "@/components/blog/heading-link";
 import { PostImage } from "@/components/blog/post-image";
 import { Quiz, QuizChoice, QuizExplanation } from "@/components/blog/quiz";
 import { TweetEmbed } from "@/components/blog/tweet-embed";
+import { rehypeCodeBlock } from "./rehype-code-block";
 import { rehypeExternalLink } from "./rehype-external-link";
 import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
@@ -53,7 +55,8 @@ export async function renderMarkdown(body: string) {
       // 背景はサイトのトークン（--color-code-surface）に合わせる
       keepBackground: false,
       defaultLang: "plaintext",
-    });
+    })
+    .use(rehypeCodeBlock);
 
   // remark-callout が元の Markdown を読めるよう、run にも本文を渡す
   const tree = (await processor.run(processor.parse(body), body)) as Root;
@@ -64,6 +67,7 @@ export async function renderMarkdown(body: string) {
     components: {
       "tweet-embed": TweetEmbed,
       "heading-link": HeadingLink,
+      "code-block": CodeBlock,
       "quiz-block": Quiz,
       "quiz-choice": QuizChoice,
       "quiz-explanation": QuizExplanation,

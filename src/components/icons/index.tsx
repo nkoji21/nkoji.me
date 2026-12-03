@@ -159,6 +159,23 @@ export function IconLink({ className }: IconProps) {
   );
 }
 
+/** Phosphor の arrow-u-down-left。コードの折り返しに使う */
+export function IconTextWrap({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M232,112a64.07,64.07,0,0,1-64,64H51.31l34.35,34.34a8,8,0,0,1-11.32,11.32l-48-48a8,8,0,0,1,0-11.32l48-48a8,8,0,0,1,11.32,11.32L51.31,160H168a48,48,0,0,0,0-96H80a8,8,0,0,1,0-16h88A64.07,64.07,0,0,1,232,112Z" />
+    </Icon>
+  );
+}
+
+export function IconCopy({ className }: IconProps) {
+  return (
+    <Icon className={className}>
+      <path d="M216,32H88a8,8,0,0,0-8,8V80H40a8,8,0,0,0-8,8V216a8,8,0,0,0,8,8H168a8,8,0,0,0,8-8V176h40a8,8,0,0,0,8-8V40A8,8,0,0,0,216,32ZM160,208H48V96H160Zm48-48H176V88a8,8,0,0,0-8-8H96V48H208Z" />
+    </Icon>
+  );
+}
+
 export function IconCheck({ className }: IconProps) {
   return (
     <Icon className={className}>

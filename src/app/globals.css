@@ -644,6 +644,21 @@
       font-size: 0.875rem;
     }
 
+    /* コードブロックの「折り返して表示」（CodeBlock）。横に流さず、枠の幅で折り返す */
+    & [data-wrap="true"] pre {
+      overflow-x: visible;
+    }
+
+    & [data-wrap="true"] code {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* 右上のボタンの下に文字が潜らないよう、1 行目だけボタンの幅ぶん手前で折り返す */
+    & [data-wrap="true"] code > [data-line]:first-child {
+      padding-right: 4.5rem;
+    }
+
     /* インラインコード。pre の中では上書きしない */
     & :not(pre) > code {
       border-radius: 0.375rem;
