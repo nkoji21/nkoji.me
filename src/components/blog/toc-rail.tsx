@@ -102,7 +102,9 @@ export function TocRail({ items }: { items: TocItem[] }) {
               href={`#${item.id}`}
               data-toc-id={item.id}
               aria-current={item.id === activeId ? "location" : undefined}
-              className="block py-2 pl-4 text-foreground transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
+              // 読んでいる節だけを濃くし、ほかは薄くして差をはっきりさせる。
+              // 70% は背景とのコントラストが 3:1 を保てる薄さ
+              className="block py-2 pl-4 text-foreground/70 transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
               <PhraseText phrases={item.phrases} />
             </a>
