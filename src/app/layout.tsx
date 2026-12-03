@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { M_PLUS_1, Titan_One } from "next/font/google";
+import { HeaderBar } from "@/components/layout/header-bar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LeaveReset } from "@/components/ui/leave-reset";
@@ -57,10 +58,9 @@ export default function RootLayout({
     // フォント変数は html に置く。Tailwind の preflight が html で参照するため
     <html lang="ja" className={`${mplus.variable} ${titanOne.variable}`}>
       <body className="flex min-h-dvh flex-col">
-        {/* ヘッダーはモバイルでは出さないので、余白ごと隠す */}
-        <div className="sticky top-0 z-40 hidden bg-background/80 py-4 backdrop-blur-md md:block">
+        <HeaderBar>
           <SiteHeader />
-        </div>
+        </HeaderBar>
         <main className="flex flex-1 flex-col">{children}</main>
         <LeaveReset />
         <MobileNav />
