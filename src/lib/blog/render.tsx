@@ -10,12 +10,14 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { PostImage } from "@/components/blog/post-image";
+import { Quiz, QuizChoice, QuizExplanation } from "@/components/blog/quiz";
 import { TweetEmbed } from "@/components/blog/tweet-embed";
 import { rehypeExtractToc, type TocItem } from "./rehype-extract-toc";
 import { rehypeFigure } from "./rehype-figure";
 import { rehypeImageSize } from "./rehype-image-size";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
+import { remarkQuiz } from "./remark-quiz";
 import { remarkTweet } from "./remark-tweet";
 
 export async function renderMarkdown(body: string) {
@@ -25,6 +27,8 @@ export async function renderMarkdown(body: string) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkDirective)
+    // :::quiz を先に要素へ変え、remark-callout に元の文字へ戻されないようにする
+    .use(remarkQuiz)
     // 戻した文字の改行も remark-breaks に拾わせたいので、それより前に置く
     .use(remarkCallout)
     // note から移してきた記事は改行が意図的なので保つ
@@ -49,7 +53,13 @@ export async function renderMarkdown(body: string) {
     Fragment,
     jsx,
     jsxs,
-    components: { "tweet-embed": TweetEmbed, img: PostImage } as never,
+    components: {
+      "tweet-embed": TweetEmbed,
+      "quiz-block": Quiz,
+      "quiz-choice": QuizChoice,
+      "quiz-explanation": QuizExplanation,
+      img: PostImage,
+    } as never,
   });
 
   return { content, toc };
