@@ -11,10 +11,14 @@
   --gray-22: oklch(22% 0.008 200);
   --cyan-50: oklch(50.6% 0.091 217.5);
   --cyan-43: oklch(43% 0.1 217.5);
-  /* 記事の囲み（:::info / :::warn / :::alert）の地の色と文字の色 */
-  --cyan-96: oklch(96% 0.025 217.5);
-  --amber-96: oklch(96.5% 0.04 85);
+  /*
+   * 記事の囲み（:::info / :::warn / :::alert）の地の色と文字の色。
+   * 地は彩度を抑え、ページの青みがかったグレーになじませる。囲みの輪郭は破線が担う
+   */
+  --cyan-97: oklch(96.5% 0.012 217.5);
+  --amber-97: oklch(96.5% 0.018 85);
   --amber-50: oklch(50% 0.11 70);
+  --red-97: oklch(96.5% 0.012 25);
   --red-96: oklch(96% 0.025 25);
   --red-50: oklch(50% 0.17 25);
   /* 記事の問題（:::quiz）の正解の色 */
@@ -41,11 +45,11 @@
   --color-on-accent: var(--white);
   --color-code-surface: var(--gray-22);
   --color-callout-info: var(--cyan-50);
-  --color-callout-info-surface: var(--cyan-96);
+  --color-callout-info-surface: var(--cyan-97);
   --color-callout-warn: var(--amber-50);
-  --color-callout-warn-surface: var(--amber-96);
+  --color-callout-warn-surface: var(--amber-97);
   --color-callout-alert: var(--red-50);
-  --color-callout-alert-surface: var(--red-96);
+  --color-callout-alert-surface: var(--red-97);
   --color-quiz-correct: var(--green-45);
   --color-quiz-correct-surface: var(--green-96);
   --color-quiz-wrong: var(--red-50);
@@ -497,7 +501,11 @@
      * 種類ごとの色は --callout（見出しと線）と --callout-surface（地）で渡す
      */
     & .callout {
-      border-left: 3px solid var(--callout);
+      /*
+       * 地の色だけではページの地からほとんど浮かないので、輪郭は破線で示す。
+       * 破線はラベルの色の 70%。地とのコントラストが 3:1 になる濃さ
+       */
+      border: 1px dashed color-mix(in oklab, var(--callout) 70%, transparent);
       border-radius: 0.75rem;
       background: var(--callout-surface);
       padding: 1rem 1.25rem;
@@ -697,6 +705,11 @@
 
     & tbody tr:last-child td {
       border-bottom: none;
+    }
+
+    /* 囲みの中のインラインコードは白にする。surface だと囲みの地とほぼ同じ色になる */
+    & .callout :not(pre) > code {
+      background: var(--white);
     }
 
     /* 表の地が surface なので、インラインコードは一段濃くして見分ける */
