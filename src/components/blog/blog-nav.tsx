@@ -21,7 +21,7 @@ function NavLink({
     <SoundLink
       href={href}
       aria-current={current ? "page" : undefined}
-      className="block rounded-xl px-3 py-1 text-foreground transition-colors duration-fast ease-out hover:bg-background-hover hover:text-foreground-strong aria-[current=page]:bg-background-hover aria-[current=page]:text-foreground-strong"
+      className="block rounded-xl px-3 py-2 text-foreground transition-colors duration-fast ease-out hover:bg-background-hover hover:text-foreground-strong aria-[current=page]:bg-background-hover aria-[current=page]:text-foreground-strong"
     >
       {/* 長い記事名は 2 行まで出して省略する */}
       <span className="line-clamp-2">{children}</span>
@@ -30,7 +30,7 @@ function NavLink({
 }
 
 function GroupLabel({ children }: { children: React.ReactNode }) {
-  return <p className="px-3 pt-6 pb-1 text-xs">{children}</p>;
+  return <p className="px-3 pt-6 pb-2 text-xs">{children}</p>;
 }
 
 /**

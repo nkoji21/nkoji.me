@@ -79,7 +79,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="もくじ" className="text-sm">
-      <p className="pb-1 text-xs">もくじ</p>
+      <p className="pb-2 text-xs">もくじ</p>
       <ul ref={listRef} className="relative border-line border-l">
         {/*
           並びの線の上に重ねて、太い線で読んでいる節を示す。
@@ -101,7 +101,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
               href={`#${item.id}`}
               data-toc-id={item.id}
               aria-current={item.id === activeId ? "location" : undefined}
-              className="block py-1 pl-4 text-foreground transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
+              className="block py-2 pl-4 text-foreground transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
               {item.text}
             </a>
