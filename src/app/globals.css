@@ -503,6 +503,44 @@
       color: var(--color-foreground-strong);
     }
 
+    /* 表は rehype-table-scroll が .table-scroll で包む。はみ出したら表だけを横に流す */
+    & .table-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--color-line);
+      border-radius: 0.75rem;
+      background: var(--color-surface);
+    }
+
+    & table {
+      width: 100%;
+      font-size: 0.9375rem;
+      line-height: 1.8;
+    }
+
+    /* 揃えの指定（:---: など）は style 属性で付くので、こちらの左揃えより優先される */
+    & :is(th, td) {
+      border-bottom: 1px solid var(--color-line);
+      padding: 0.625rem 1rem;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    & th {
+      color: var(--color-foreground-strong);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    & tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* 表の地が surface なので、インラインコードは一段濃くして見分ける */
+    & .table-scroll :not(pre) > code {
+      background: var(--color-background);
+      white-space: nowrap;
+    }
+
     & img {
       border-radius: 0.75rem;
     }
