@@ -56,6 +56,14 @@ const ACTIVITIES = [
     body: "UI/UX デザインを専攻しています。",
   },
   {
+    period: "2021.07 – 2024.04",
+    name: "Rocket League",
+    href: "https://liquipedia.net/rocketleague/Naoki",
+    role: "e スポーツ · 選手",
+    isOngoing: false,
+    body: "3 人 1 組のチームで大会に出ていました。世界大会 RLCS 2021-22 Winter の APAC North 地域大会で、予選を含む 27 チーム中 8 位になりました。",
+  },
+  {
     period: "2012",
     name: "Minecraft サーバー運営",
     role: "個人",
