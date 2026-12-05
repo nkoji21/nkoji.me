@@ -55,6 +55,13 @@ const ACTIVITIES = [
     isOngoing: true,
     body: "UI/UX デザインを専攻しています。",
   },
+  {
+    period: "2012",
+    name: "Minecraft サーバー運営",
+    role: "個人",
+    isOngoing: false,
+    body: "小学3年生のとき、同時接続 50 人ほどの Minecraft サーバーを数ヶ月運営しました。サーバーの構築やプラグインの導入、YouTube での集客まで自分でやりました。",
+  },
 ];
 
 function isExternal(href: string) {
