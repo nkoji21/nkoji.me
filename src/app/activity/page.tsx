@@ -7,10 +7,13 @@ import { SoundLink } from "@/components/ui/sound-link";
 
 export const metadata: Metadata = {
   title: "Activity",
-  description: "学校やインターン、OSS など、これまでやってきたことの記録。",
+  description: "学校や OSS など、これまでやってきたことの記録。",
 };
 
-/** 業務委託・受託の取引先は載せない（読み手に「自社も載る」と思わせないため） */
+/**
+ * 仕事（インターン・アルバイト・業務委託）は載せない。
+ * 業務委託の取引先を載せないのは、読み手に「自社も載る」と思わせないため
+ */
 const ACTIVITIES = [
   {
     period: "2026.03 –",
@@ -21,14 +24,6 @@ const ACTIVITIES = [
     body: "OSS のメンテナーになりました。",
   },
   {
-    period: "2025.10 – 2026.02",
-    name: "燈株式会社",
-    href: "https://akariinc.co.jp/",
-    role: "インターン · バックエンド",
-    isOngoing: false,
-    body: "建築業界向け LLM チャットアプリのバックエンドを担当しました。",
-  },
-  {
     period: "2025.04 –",
     name: "42 Tokyo",
     href: "/blog/42tokyo-piscine",
@@ -37,44 +32,12 @@ const ACTIVITIES = [
     body: "1ヶ月間の入学試験 Piscine を経て入学しました。",
   },
   {
-    period: "2025.03 – 2025.10",
-    name: "株式会社オスリー",
-    href: "https://osuly.jp/",
-    role: "インターン · フロントエンド",
-    isOngoing: false,
-    body: "CtoC マッチングアプリのフロントエンドを担当しました。",
-  },
-  {
-    period: "2024.08 – 2025.06",
-    name: "チームラボエンジニアリング",
-    href: "https://www.team-lab.com/",
-    role: "アルバイト · ソリューションカタリスト",
-    isOngoing: false,
-    body: "競合リサーチや提案資料の作成を担当しました。",
-  },
-  {
     period: "2024.08 – 2025.04",
     name: "InTech",
     href: "https://intech-site.vercel.app/",
     role: "Founder",
     isOngoing: false,
     body: "専門学校でサークルを立ち上げました。",
-  },
-  {
-    period: "2023.12 – 2024.06",
-    name: "株式会社ウフル",
-    href: "https://uhuru.co.jp/",
-    role: "インターン · フロントエンド",
-    isOngoing: false,
-    body: "DX プロダクトの 0→1 開発を経験しました。",
-  },
-  {
-    period: "2023.08 – 2023.10",
-    name: "株式会社メディロム",
-    href: "https://medirom.co.jp/",
-    role: "インターン · Web開発",
-    isOngoing: false,
-    body: "はじめてのインターンでした。",
   },
   {
     period: "2023.04 –",
