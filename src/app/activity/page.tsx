@@ -16,6 +16,14 @@ export const metadata: Metadata = {
  */
 const ACTIVITIES = [
   {
+    period: "2026.07",
+    name: "Progate BAR",
+    href: "https://speakerdeck.com/nkoji21/zhi-ranaichang-suo-nifei-biip-munogahao-ki",
+    role: "LT 登壇",
+    isOngoing: false,
+    body: "「知らない場所に飛び込むのが好き」という題で、はじめて LT をしました。",
+  },
+  {
     period: "2026.03 –",
     name: "Yamada UI",
     href: "https://yamada-ui.com/ja/docs/community",
