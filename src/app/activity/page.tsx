@@ -16,6 +16,14 @@ export const metadata: Metadata = {
  */
 const ACTIVITIES = [
   {
+    period: "2026.07",
+    name: "Progate BAR",
+    href: "https://speakerdeck.com/nkoji21/zhi-ranaichang-suo-nifei-biip-munogahao-ki",
+    role: "LT 登壇",
+    isOngoing: false,
+    body: "「知らない場所に飛び込むのが好き」という題で、はじめて LT をしました。",
+  },
+  {
     period: "2026.03 –",
     name: "Yamada UI",
     href: "https://yamada-ui.com/ja/docs/community",
@@ -46,6 +54,21 @@ const ACTIVITIES = [
     role: "UI/UX デザイナー専攻",
     isOngoing: true,
     body: "UI/UX デザインを専攻しています。",
+  },
+  {
+    period: "2021.07 – 2024.04",
+    name: "Rocket League",
+    href: "https://liquipedia.net/rocketleague/Naoki",
+    role: "e スポーツ · 選手",
+    isOngoing: false,
+    body: "3 人 1 組のチームで大会に出ていました。世界大会 RLCS 2021-22 Winter の APAC North 地域大会で、予選を含む 27 チーム中 8 位になりました。",
+  },
+  {
+    period: "2012",
+    name: "Minecraft サーバー運営",
+    role: "個人",
+    isOngoing: false,
+    body: "小学3年生のとき、同時接続 50 人ほどの Minecraft サーバーを数ヶ月運営しました。サーバーの構築やプラグインの導入、YouTube での集客まで自分でやりました。",
   },
 ];
 
