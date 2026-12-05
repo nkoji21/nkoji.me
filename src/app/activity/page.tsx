@@ -32,6 +32,22 @@ const ACTIVITIES = [
     body: "OSS のメンテナーになりました。",
   },
   {
+    period: "2025.08",
+    name: "技育CAMP ハッカソン Vol.10",
+    href: "https://github.com/25MPOOL/Prism",
+    role: "ハッカソン · 努力賞",
+    isOngoing: false,
+    body: "チケット作成を自動化する Chrome 拡張機能「Prism」を作り、努力賞を受賞しました。",
+  },
+  {
+    period: "2025.07",
+    name: "技育CAMP ハッカソン Vol.8",
+    href: "https://github.com/25MPOOL/HunToru",
+    role: "ハッカソン · 努力賞",
+    isOngoing: false,
+    body: "AI の画像認識を使った写真撮影ゲーム「HunToru」を作り、努力賞を受賞しました。",
+  },
+  {
     period: "2025.04 –",
     name: "42 Tokyo",
     href: "/blog/42tokyo-piscine",
