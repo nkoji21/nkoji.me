@@ -276,7 +276,15 @@
   }
 }
 
+/*
+ * 入場で下からずらして出すものは、スクロール位置の基準（scroll anchor）にさせない。
+ * Chrome はリロード時、前回の基準要素が画面のどこにあったかを覚えていて、
+ * 同じ見え方になるようスクロールを戻す。その要素が入場前で下にずれていると、
+ * ずれた量だけ下へスクロールされてしまう（上端でリロードしてもヘッダーが隠れる）。
+ * 下の入場 utility にはどれも overflow-anchor: none を付ける
+ */
 @utility anim-slide-up {
+  overflow-anchor: none;
   animation: slide-up var(--duration-slow) var(--ease-out) var(--delay, 0s) both;
 }
 
@@ -297,6 +305,7 @@
 }
 
 @utility anim-rise {
+  overflow-anchor: none;
   animation: rise var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
 }
 
@@ -306,11 +315,13 @@
  * 共通の utility を伸ばすと記事一覧なども間延びするので分けている
  */
 @utility anim-hero-up {
+  overflow-anchor: none;
   animation: slide-up var(--duration-hero) var(--ease-settle) var(--delay, 0s)
     both;
 }
 
 @utility anim-float-up {
+  overflow-anchor: none;
   animation: float-up var(--duration-hero) var(--ease-settle) var(--delay, 0s)
     both;
 }
@@ -321,6 +332,7 @@
  */
 @utility anim-float-up-spring {
   --float-distance: 80px;
+  overflow-anchor: none;
   animation: float-up var(--duration-spring) var(--ease-spring) var(--delay, 0s)
     both;
 }
@@ -331,12 +343,14 @@
  * 揺れ終わるまで薄いままだと登場が鈍く見えるため、フェードは先に終わらせる
  */
 @utility anim-float-up-elastic {
+  overflow-anchor: none;
   animation:
     float-up-elastic var(--duration-spring) linear var(--delay, 0s) both,
     fade-in var(--duration-base) var(--ease-out) var(--delay, 0s) both;
 }
 
 @utility anim-float-up-bounce {
+  overflow-anchor: none;
   animation:
     float-up-bounce var(--duration-spring) linear var(--delay, 0s) both,
     fade-in var(--duration-base) var(--ease-out) var(--delay, 0s) both;
@@ -373,6 +387,7 @@
  */
 @utility anim-stagger {
   & > * {
+    overflow-anchor: none;
     animation: rise var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
   }
 
