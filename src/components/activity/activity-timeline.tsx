@@ -73,7 +73,7 @@ function groupByYear<T extends { period: string }>(items: T[]) {
   return groups;
 }
 
-/** 年ごとのタイムライン */
+/** 年ごとのタイムライン。ホームのファーストビューの下に続ける */
 export async function ActivityTimeline({
   className = "",
 }: {
@@ -150,7 +150,7 @@ export async function ActivityTimeline({
                           alt=""
                           width={cover.width}
                           height={cover.height}
-                          sizes="(min-width: 40rem) 36rem, 100vw"
+                          sizes="(min-width: 50rem) 43rem, 100vw"
                           className="mt-3.5 h-auto w-full rounded-xl border border-line"
                         />
                       ) : null}
