@@ -48,10 +48,16 @@ export function SoundLink({ onClick, ...props }: ComponentProps<typeof Link>) {
          * いま開いているページ自身へのリンクは、退場させずその場に留める。
          * パスが変わらないと遷移先の LeaveReset が動かないので、
          * 消えたまま戻ってこなくなるため。
+         * 代わりにページの上端へ戻す。ホームは下に Activity が続くので、
+         * 読み進めたところで Home を押したら、上へ戻ってほしいはず。
          * クエリやハッシュが付いていれば移動が起きるので、そのまま通す。
          */
         if (href === pathname) {
           event.preventDefault();
+          const reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
           return;
         }
 
