@@ -2,6 +2,7 @@ import {
   BrandDiscord,
   BrandGitHub,
   BrandInstagram,
+  BrandSpeakerDeck,
   BrandVRChat,
   BrandX,
 } from "@/components/icons/brand";
@@ -16,6 +17,11 @@ type SocialLink = {
 /** メールは含めない。連絡手段は Contact に一本化している */
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/nkoji21", icon: BrandGitHub },
+  {
+    label: "Speaker Deck",
+    href: "https://speakerdeck.com/nkoji21",
+    icon: BrandSpeakerDeck,
+  },
   { label: "X", href: "https://x.com/nkoji21", icon: BrandX },
   {
     label: "Discord",
@@ -37,7 +43,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 
 export function SocialTiles() {
   return (
-    <ul className="anim-stagger grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-3">
+    <ul className="anim-stagger grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3">
       {SOCIAL_LINKS.map(({ label, href, icon: Icon, isWide }) => (
         <li key={label}>
           <a
