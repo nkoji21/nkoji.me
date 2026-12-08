@@ -32,13 +32,16 @@ export default function Home() {
       </section>
 
       {/*
-        見えないところで入場アニメーションを流しても意味がないので、ここは静かに出す。
+        頭はファーストビューに覗いているので、ヒーローに続けて最後に出す。
+        アイコン（700ms から 800ms のばね）が沈んで収まりかけたころに出し始める。
+        重ねるとアイコンの着地とぶつかって、どちらも目に入らない。
+        中身が長いので、ヒーローほど大きくは動かさない（anim-rise）。
         列の幅はヒーロー（アイコン + 間 + 名前）とほぼ同じにして、左端を「nkoji」に揃える。
         md 以上は html の scroll-padding-top がヘッダーのぶんを空けるので、ここで重ねない
       */}
       <section
         id="activity"
-        className="mx-auto w-full max-w-200 scroll-mt-10 px-5 md:scroll-mt-0"
+        className="anim-rise anim-delay-1400 mx-auto w-full max-w-200 scroll-mt-10 px-5 md:scroll-mt-0"
       >
         <SectionHeading eyebrow="やってきたこと">Activity</SectionHeading>
         <ActivityTimeline className="mt-8 md:mt-10" />
