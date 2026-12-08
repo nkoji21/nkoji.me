@@ -44,7 +44,7 @@ export default function Home() {
         <ActivityTimeline className="mt-8 md:mt-10" />
       </section>
 
-      <SiteFooter className="max-w-200" />
+      <SiteFooter maxWidthClassName="max-w-200" />
     </>
   );
 }
