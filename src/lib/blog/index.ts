@@ -1,4 +1,4 @@
-import { readdir, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { type Frontmatter, frontmatterSchema, type PostMeta } from "./schema";
@@ -55,6 +55,25 @@ async function readAllPosts(): Promise<RawPost[]> {
 
 export async function getAllPostMeta(): Promise<PostMeta[]> {
   return (await readAllPosts()).map(toMeta);
+}
+
+/**
+ * 1 記事だけ読む。ブログ以外のページから記事を参照するときに使い、
+ * 書きかけの別の記事の frontmatter が壊れていても巻き込まれないようにする
+ */
+export async function getPostMeta(slug: string): Promise<PostMeta | null> {
+  const fileName = `${slug}.md`;
+  const exists = await access(path.join(CONTENT_DIR, fileName)).then(
+    () => true,
+    () => false,
+  );
+  if (!exists) return null;
+
+  const post = await readPost(fileName);
+  if (process.env.NODE_ENV !== "development" && post.frontmatter.draft) {
+    return null;
+  }
+  return toMeta(post);
 }
 
 export async function getPost(slug: string) {
