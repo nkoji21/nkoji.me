@@ -33,11 +33,12 @@ export default function Home() {
 
       {/*
         見えないところで入場アニメーションを流しても意味がないので、ここは静かに出す。
-        列の幅はヒーロー（アイコン + 間 + 名前）とほぼ同じにして、左端を「nkoji」に揃える
+        列の幅はヒーロー（アイコン + 間 + 名前）とほぼ同じにして、左端を「nkoji」に揃える。
+        md 以上は html の scroll-padding-top がヘッダーのぶんを空けるので、ここで重ねない
       */}
       <section
         id="activity"
-        className="mx-auto w-full max-w-200 scroll-mt-10 px-5"
+        className="mx-auto w-full max-w-200 scroll-mt-10 px-5 md:scroll-mt-0"
       >
         <SectionHeading eyebrow="やってきたこと">Activity</SectionHeading>
         <ActivityTimeline className="mt-8 md:mt-10" />
