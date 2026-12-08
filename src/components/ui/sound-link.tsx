@@ -48,10 +48,24 @@ export function SoundLink({ onClick, ...props }: ComponentProps<typeof Link>) {
          * いま開いているページ自身へのリンクは、退場させずその場に留める。
          * パスが変わらないと遷移先の LeaveReset が動かないので、
          * 消えたまま戻ってこなくなるため。
-         * クエリやハッシュが付いていれば移動が起きるので、そのまま通す。
+         * 代わりにページの上端へ戻す。ホームは下に Activity が続くので、
+         * 読み進めたところで Home を押したら、上へ戻ってほしいはず。
+         * /#activity から来ていればハッシュも外し、再読み込みで下へ飛ばないようにする。
+         *
+         * 同じページでクエリやハッシュだけが違うリンクは、パスが変わらないので
+         * 退場させず、Link にそのまま任せる。
          */
-        if (href === pathname) {
+        const path = href.split(/[?#]/)[0];
+        if (path === pathname) {
+          if (href !== path) return;
           event.preventDefault();
+          const reduce = window.matchMedia(
+            "(prefers-reduced-motion: reduce)",
+          ).matches;
+          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          if (window.location.hash) {
+            window.history.replaceState(window.history.state, "", pathname);
+          }
           return;
         }
 
