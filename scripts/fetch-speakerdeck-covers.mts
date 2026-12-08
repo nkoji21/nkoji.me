@@ -11,7 +11,7 @@ import {
   ACTIVITIES,
   SPEAKERDECK_COVER_DIR,
   speakerDeckSlug,
-} from "../src/app/activity/activities.ts";
+} from "../src/lib/activity/activities.ts";
 
 const outDir = path.join(
   import.meta.dirname,
