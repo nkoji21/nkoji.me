@@ -16,6 +16,14 @@ export const metadata: Metadata = {
  */
 const ACTIVITIES = [
   {
+    period: "2026.12",
+    name: "ブラウザは URL をどう解釈しているのか？",
+    href: "https://speakerdeck.com/nkoji21/how-browsers-interpret-urls",
+    role: "専門学校 · 校内発表",
+    isOngoing: false,
+    body: "書籍『［作って学ぶ］ブラウザのしくみ』を読みながら Rust でブラウザを作るなかで、日本語の URL が % だらけの文字列に変わる理由を Chromium のソースまで追って発表しました。",
+  },
+  {
     period: "2026.07",
     name: "Progate BAR",
     href: "https://speakerdeck.com/nkoji21/zhi-ranaichang-suo-nifei-biip-munogahao-ki",
