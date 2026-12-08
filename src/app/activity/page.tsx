@@ -5,7 +5,6 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { PeekChara } from "@/components/ui/peek-chara";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { SoundLink } from "@/components/ui/sound-link";
-import { getAllPostMeta } from "@/lib/blog";
 import { ACTIVITIES } from "./activities";
 import { resolveActivityImage } from "./activity-image";
 import { formatPeriod } from "./format-period";
@@ -83,11 +82,12 @@ function groupByYear<T extends { period: string }>(items: T[]) {
 }
 
 export default async function ActivityPage() {
-  const posts = await getAllPostMeta();
-  const activities = ACTIVITIES.map((activity) => ({
-    ...activity,
-    cover: resolveActivityImage(activity, posts),
-  }));
+  const activities = await Promise.all(
+    ACTIVITIES.map(async (activity) => ({
+      ...activity,
+      cover: await resolveActivityImage(activity),
+    })),
+  );
 
   return (
     <>

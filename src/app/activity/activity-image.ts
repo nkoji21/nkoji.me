@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { imageSize } from "image-size";
 import { size as OG_SIZE } from "@/app/blog/[slug]/opengraph-image";
-import type { PostMeta } from "@/lib/blog";
+import { getPostMeta } from "@/lib/blog";
 import {
   type Activity,
   SPEAKERDECK_COVER_DIR,
@@ -26,16 +26,16 @@ function measure(src: string): ActivityImage {
  *   2. 自分のブログ → 記事のカバー。なければ記事の OGP
  *   3. Speaker Deck → 保存しておいた表紙
  */
-export function resolveActivityImage(
-  { image, href }: Activity,
-  posts: PostMeta[],
-): ActivityImage | null {
+export async function resolveActivityImage({
+  image,
+  href,
+}: Activity): Promise<ActivityImage | null> {
   if (image === false) return null;
   if (image) return measure(image);
   if (!href) return null;
 
   if (href.startsWith("/blog/")) {
-    const post = posts.find((p) => `/blog/${p.slug}` === href);
+    const post = await getPostMeta(href.slice("/blog/".length));
     if (post?.image) return measure(post.image);
     return { src: `${href}/opengraph-image`, ...OG_SIZE };
   }
