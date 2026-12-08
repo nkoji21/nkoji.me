@@ -8,6 +8,7 @@ import { SoundLink } from "@/components/ui/sound-link";
 import { getAllPostMeta } from "@/lib/blog";
 import { ACTIVITIES } from "./activities";
 import { resolveActivityImage } from "./activity-image";
+import { formatPeriod } from "./format-period";
 
 export const metadata: Metadata = {
   title: "Activity",
@@ -129,9 +130,10 @@ export default async function ActivityPage() {
                       <div
                         className={`min-w-0 flex-1 ${index === items.length - 1 ? "" : "pb-5"}`}
                       >
+                        {/* 年は見出しにあるので、ここは月から書く */}
                         <div className="flex items-center gap-2.5">
                           <span className="font-bold text-accent text-xs">
-                            {period}
+                            {formatPeriod(period)}
                           </span>
                           {isOngoing ? (
                             <span className="rounded-xl bg-accent px-2 py-0.5 text-on-accent text-xs">
