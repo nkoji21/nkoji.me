@@ -90,9 +90,10 @@ export async function ActivityTimeline({
     <div className={`flex flex-col gap-7 ${className}`}>
       {groupByYear(activities).map(({ year, items }) => (
         <section key={year}>
-          <h2 className="font-bold text-foreground-strong text-sm tracking-wider">
+          {/* ホームでは「Activity」が h2 なので、年はその下の h3 にする */}
+          <h3 className="font-bold text-foreground-strong text-sm tracking-wider">
             {year}
-          </h2>
+          </h3>
 
           <ul className="mt-3.5">
             {items.map(
