@@ -288,6 +288,14 @@
   animation: slide-up var(--duration-slow) var(--ease-out) var(--delay, 0s) both;
 }
 
+/*
+ * 位置は動かさず、透明度だけで出す。全幅の画像のように端が画面に接するものは、
+ * 下からずらすと上端にすき間がのぞくので、こちらを使う
+ */
+@utility anim-fade-in {
+  animation: fade-in var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
+}
+
 @utility anim-pop-in {
   animation: pop-in var(--duration-slow) var(--ease-bounce) var(--delay, 0s)
     both;
