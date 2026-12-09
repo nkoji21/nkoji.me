@@ -140,7 +140,7 @@ const getServerSnapshot = () => true;
  */
 let handledByPointer = false;
 
-function start(name: SoundName) {
+function start(name: SoundName, rate = 1, volume = VOLUME[name]) {
   const ctx = getContext();
   const buffer = decoded.get(name);
   if (!ctx || !buffer) return;
@@ -148,9 +148,10 @@ function start(name: SoundName) {
   // 使い捨ての音源を都度作る。前の音を止めないので連打しても重なって鳴る
   const source = ctx.createBufferSource();
   source.buffer = buffer;
+  source.playbackRate.value = rate;
 
   const gain = ctx.createGain();
-  gain.gain.value = VOLUME[name];
+  gain.gain.value = volume;
 
   source.connect(gain).connect(ctx.destination);
   source.start();
@@ -167,6 +168,11 @@ function play(name: SoundName) {
     return;
   }
   decode(name).then(() => start(name));
+}
+
+export function playTypeSound() {
+  if (!enabled || context?.state !== "running") return;
+  start("hover", 1.45 + Math.random() * 0.2, 0.1);
 }
 
 export function playSound(name: SoundName) {

@@ -1,7 +1,7 @@
 import {
   BrandDiscord,
   BrandGitHub,
-  BrandInstagram,
+  BrandLinkedIn,
   BrandSpeakerDeck,
   BrandVRChat,
   BrandX,
@@ -18,6 +18,11 @@ type SocialLink = {
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/nkoji21", icon: BrandGitHub },
   {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nkoji21/",
+    icon: BrandLinkedIn,
+  },
+  {
     label: "Speaker Deck",
     href: "https://speakerdeck.com/nkoji21",
     icon: BrandSpeakerDeck,
@@ -27,11 +32,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "Discord",
     href: "https://discord.com/users/nkoji21",
     icon: BrandDiscord,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/nkoji21",
-    icon: BrandInstagram,
   },
   {
     label: "VRChat",
