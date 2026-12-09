@@ -1,5 +1,4 @@
 import { ActivityTimeline } from "@/components/activity/activity-timeline";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { AvatarButton } from "@/components/ui/avatar-button";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -46,8 +45,6 @@ export default function Home() {
         <SectionHeading eyebrow="やってきたこと">Activity</SectionHeading>
         <ActivityTimeline className="mt-8 md:mt-10" />
       </section>
-
-      <SiteFooter maxWidthClassName="max-w-200" />
     </>
   );
 }

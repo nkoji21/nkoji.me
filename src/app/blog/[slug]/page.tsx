@@ -8,7 +8,6 @@ import { PostNav } from "@/components/blog/post-nav";
 import { ShareButton } from "@/components/blog/share-button";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { TocRail } from "@/components/blog/toc-rail";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { Phrases } from "@/components/ui/phrases";
 import { getAllPostMeta, getPost } from "@/lib/blog";
 import { renderMarkdown } from "@/lib/blog/render";
@@ -162,7 +161,6 @@ export default async function BlogPostPage({
           </div>
         </aside>
       </div>
-      <SiteFooter />
     </>
   );
 }

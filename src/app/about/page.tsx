@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { IconArrowUpRight } from "@/components/icons";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { SocialTiles } from "@/components/layout/social-links";
 import { SectionHeading } from "@/components/ui/section-heading";
 
@@ -129,7 +128,6 @@ export default function AboutPage() {
           </div>
         </section>
       </div>
-      <SiteFooter />
     </>
   );
 }
