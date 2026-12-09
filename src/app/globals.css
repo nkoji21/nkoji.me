@@ -422,6 +422,404 @@
   }
 }
 
+/*
+ * About の会話まわり。
+ * yui540 さんの css-animations（MIT）の考え方を借りている。
+ * 潰して伸ばしてから着地させる、変数で順にずらす。
+ * コードは写さず、このサイトの曲線と長さで組み直した
+ */
+
+/*
+ * 写真を、アバターの顔のあたりから円で開く（Figma の Motion & Sound「D-4」）。
+ * 円の半径と、先に走る輪の大きさは、どちらも「単位 × 倍率」で決める。
+ * 倍率を @property で登録した数値にして animation で動かすと、
+ * clip-path の円と輪の縁が、どの画面幅でもそろって広がる。
+ *
+ * 舞台の側で決める値:
+ *   --iris-x, --iris-y  円の中心（アバターの顔）
+ *   --iris-unit         単位。倍率 24 で舞台の隅まで覆いきる大きさにする
+ *   --iris-delay        開き始めるまでの待ち時間
+ */
+@property --iris {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 24;
+}
+
+@property --iris-ring {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 24;
+}
+
+@keyframes iris-open {
+  from {
+    --iris: 0;
+  }
+  to {
+    --iris: 24;
+  }
+}
+
+/* 輪は円より少し先に走り、開ききる前に消える */
+@keyframes iris-ring {
+  from {
+    --iris-ring: 0.01;
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+  to {
+    --iris-ring: 24;
+    opacity: 0;
+  }
+}
+
+@utility anim-iris {
+  clip-path: circle(
+    calc(var(--iris-unit) * var(--iris)) at var(--iris-x) var(--iris-y)
+  );
+  animation: iris-open 1.3s var(--ease-in-out) var(--iris-delay, 0s) both;
+}
+
+@utility anim-iris-ring {
+  position: absolute;
+  top: var(--iris-y);
+  left: var(--iris-x);
+  width: calc(var(--iris-unit) * 2);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  scale: var(--iris-ring);
+  border: 2px solid var(--color-accent);
+  border-radius: 9999px;
+  pointer-events: none;
+  animation: iris-ring 1.3s var(--ease-in-out)
+    calc(var(--iris-delay, 0s) - 0.08s) both;
+}
+
+/*
+ * 吹き出しが出る。少し下から、減速しながらふわっと浮かび上がる。
+ * 潰して伸ばす動きは、大きな面だと「ぽっ」と弾けて見えるので使わない
+ */
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    scale: 0.98;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@utility anim-bubble-in {
+  animation: bubble-in var(--duration-enter) var(--ease-out) var(--delay, 0s)
+    both;
+}
+
+/* 選択肢が 1 つずつ浮かび上がる。--i で順にずらす */
+@utility anim-choice-in {
+  --float-distance: 8px;
+  overflow-anchor: none;
+  /* 6 つ目まで 0.5 秒で出しきる。反応し始める CHOICES_READY_MS より前に、全部見えているように */
+  /*
+   * --delay は使わない。親の吹き出しが入場の待ち時間として --delay を持っていて、
+   * それを受け継ぐと、選択肢が透明なまま 1 秒以上待ってしまう
+   */
+  /* --choices-delay は「まとめて読む」から戻ったときだけ付く（質問の吹き出しより先に出さない） */
+  animation: float-up var(--duration-base) var(--ease-out)
+    calc(var(--choices-delay, 0s) + var(--i, 0) * 40ms) both;
+}
+
+/*
+ * 吹き出しの裏から、カードが顔を出す。
+ * 最後に少し傾けて止めるので、手に持って見せているように見える
+ */
+@keyframes peek-up {
+  from {
+    opacity: 0;
+    translate: 0 110%;
+    rotate: 0deg;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    rotate: var(--tilt, 0deg);
+  }
+}
+
+@utility anim-peek-up {
+  /* 傾けるのは、吹き出しの裏から出る広い画面だけ。狭い画面では下に並ぶので傾けない */
+  --tilt: 0deg;
+  @media (width >= 64rem) {
+    --tilt: var(--tilt-lg, 0deg);
+  }
+  /* --deal-delay は「まとめて読む」から戻ったときだけ付く（吹き出しが出てから出す） */
+  animation: peek-up var(--duration-slow) var(--ease-spring)
+    calc(var(--deal-delay, 0s) + var(--i, 0) * 70ms) both;
+}
+
+/*
+ * 話している項目のカードは、枠をアクセント色にする。
+ * 狭い画面ではカードは縦に並ぶだけなので、目印はこれだけ
+ */
+[data-card] .hand-card {
+  transition: border-color var(--duration-base) var(--ease-out);
+}
+
+:is(
+    [data-card="0"] > [data-index="0"],
+    [data-card="1"] > [data-index="1"],
+    [data-card="2"] > [data-index="2"]
+  )
+  .hand-card {
+  border-color: var(--color-accent);
+}
+
+/*
+ * 手札（広い画面だけ）。3 枚を扇に重ね、話している 1 枚が起き上がって前に出る。
+ * 隣のカードは横へよけて場所を空ける。話が次のカードへ移ると、手札の中で入れ替わる。
+ * 少し行き過ぎて戻る ease-spring で、手でめくったような動きにする
+ */
+@media (width >= 64rem) {
+  /*
+   * 手札は吹き出しの裏に --tuck だけ差し込む（入れ物の下端が、吹き出しの上端から --tuck 下にある）。
+   * 吹き出しの上端より下は描かない。吹き出しで隠すだけだと、吹き出しがフェードで
+   * 半透明になる間（会話と一覧の切り替えなど）に、裏の部分や配る前の束が透けて見える。
+   * 上と左右は、起き上がったり傾いたりするので切らない
+   */
+  [data-fan] {
+    --tuck: 6rem;
+    margin-bottom: calc(var(--tuck) * -1);
+    clip-path: inset(-100vh -100vw var(--tuck) -100vw);
+  }
+
+  /* SNS のアイコンも、吹き出しの上端（入れ物の下端から 0.75rem 下）より下は描かない */
+  [data-card]:not([data-fan]) {
+    clip-path: inset(-100vh -100vw -0.75rem -100vw);
+  }
+
+  [data-fan] > [data-index] {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 10rem;
+    margin-left: -5rem;
+    /* 広い画面では、裏から顔を出す動きの代わりに、束から配る動き（deal）にする */
+    animation: none;
+    /*
+     * 外側の箱は 3 枚とも同じ場所に重なっていて、カードは中身だけを扇にずらしている。
+     * 箱がクリックを受け取ると、真ん中に見えているカードが押せなくなるので素通りさせる
+     */
+    pointer-events: none;
+  }
+
+  [data-fan] .hand-card {
+    pointer-events: auto;
+    --fan-x: 0rem;
+    --fan-y: 0rem;
+    --fan-r: 0deg;
+    --fan-s: 1;
+    transform-origin: 50% 100%;
+    translate: var(--fan-x) var(--fan-y);
+    rotate: var(--fan-r);
+    scale: var(--fan-s);
+    /*
+     * ease-spring は出だしで一気に行き過ぎるので、持ち替えが「ぱっ」と見える。
+     * ease-bounce は終わり際に少しだけ行き過ぎて戻るので、そっと置いたように見える
+     */
+    transition:
+      translate var(--duration-slow) var(--ease-bounce),
+      rotate var(--duration-slow) var(--ease-bounce),
+      scale var(--duration-slow) var(--ease-bounce),
+      top var(--duration-base) var(--ease-bounce),
+      border-color var(--duration-base) var(--ease-out);
+    /* 吹き出しの裏で 1 つの束になっていたカードを、1 枚ずつ扇に配る */
+    /* --deal-delay は「まとめて読む」から戻ったときだけ付く（吹き出しが出てから配る） */
+    animation: deal var(--duration-slow) var(--ease-out)
+      calc(var(--deal-delay, 0s) + var(--i, 0) * 80ms) backwards;
+  }
+
+  /* 休んでいるときの扇 */
+  [data-fan] > [data-index="0"] .hand-card {
+    --fan-x: -7rem;
+    --fan-y: 0.75rem;
+    --fan-r: -8deg;
+  }
+  [data-fan] > [data-index="2"] .hand-card {
+    --fan-x: 7rem;
+    --fan-y: 0.75rem;
+    --fan-r: 8deg;
+  }
+
+  /* 話している 1 枚。まっすぐ起き上がり、少し中央へ寄って前に出る */
+  :is(
+      [data-fan][data-card="0"] > [data-index="0"],
+      [data-fan][data-card="1"] > [data-index="1"],
+      [data-fan][data-card="2"] > [data-index="2"]
+    ) {
+    z-index: 1;
+  }
+  :is(
+      [data-fan][data-card="0"] > [data-index="0"],
+      [data-fan][data-card="1"] > [data-index="1"],
+      [data-fan][data-card="2"] > [data-index="2"]
+    )
+    .hand-card {
+    --fan-y: -1.25rem;
+    --fan-r: 0deg;
+    --fan-s: 1.06;
+  }
+  [data-fan][data-card="0"] > [data-index="0"] .hand-card {
+    --fan-x: -5.5rem;
+  }
+  [data-fan][data-card="2"] > [data-index="2"] .hand-card {
+    --fan-x: 5.5rem;
+  }
+
+  /*
+   * カーソルを乗せた（キーボードで選んだ）カードは、手札から 1 枚つまむように少し持ち上げて
+   * いちばん前に出す。重なった奥のカードでも、どれを押すのか分かるように
+   */
+  [data-fan] > [data-index]:has(.hand-card:is(:hover, :focus-visible)) {
+    z-index: 2;
+  }
+  [data-fan] .hand-card:is(a:hover, a:focus-visible) {
+    top: -0.5rem;
+  }
+
+  /* 隣はよけて、話している 1 枚の場所を空ける */
+  [data-fan][data-card="0"] > [data-index="1"] .hand-card {
+    --fan-x: 1.5rem;
+  }
+  [data-fan][data-card="1"] > [data-index="0"] .hand-card {
+    --fan-x: -8.5rem;
+  }
+  [data-fan][data-card="1"] > [data-index="2"] .hand-card {
+    --fan-x: 8.5rem;
+  }
+  [data-fan][data-card="2"] > [data-index="1"] .hand-card {
+    --fan-x: -1.5rem;
+  }
+}
+
+/*
+ * 縦の短い画面では、吹き出しの上に手札を出す余白が少ない。
+ * 1rem 深く差し込み、持ち上がったカードが舞台の上からはみ出さないようにする。
+ * 差し込む深さ（7rem）は、吹き出しのいちばん低い高さと同じなので、下からもはみ出さない
+ */
+/* (height < 760px) と書くと、変換で括弧の足りない not (min-height) にされ、ブラウザに捨てられる */
+@media (min-width: 64rem) and (max-height: 759px) {
+  [data-fan] {
+    --tuck: 7rem;
+  }
+}
+
+/*
+ * 配る動き。to を書かないので、扇の位置（そのときの translate・rotate）まで動いて止まる。
+ * 話している 1 枚が決まっていれば、そのまま起き上がった位置へ配られる
+ */
+@keyframes deal {
+  from {
+    translate: 0rem 6rem;
+    rotate: 0deg;
+    scale: 0.94;
+  }
+}
+
+/*
+ * 「まとめて読む」「会話にもどる」のラベルの入れ替え。
+ * 文字を、流れる向きに切り抜きながら少しずらす（yui540 さんの css-animations の考え方）。
+ * 行き（まとめて読むへ）は左から右、帰り（会話にもどるで戻る）は右から左へ流す。
+ * 抜けるときは加速して（ease-in）、入るときはゆっくり始めてゆっくり止める（ease-in-out）。
+ * ease-out だと出だしで一気に進み、流れる途中が目に見えない
+ */
+/*
+ * clip-path は両端とも inset() で書く。片側を省くと none との間になり、補間されずに途中でぱっと切り替わる
+ */
+@keyframes label-out-right {
+  from {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+    translate: 0.4em 0;
+  }
+}
+@keyframes label-in-from-left {
+  from {
+    clip-path: inset(0 100% 0 0);
+    translate: -0.4em 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+@keyframes label-out-left {
+  from {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+  to {
+    clip-path: inset(0 100% 0 0);
+    translate: -0.4em 0;
+  }
+}
+@keyframes label-in-from-right {
+  from {
+    clip-path: inset(0 0 0 100%);
+    translate: 0.4em 0;
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    translate: 0 0;
+  }
+}
+
+@utility anim-label-out-right {
+  animation: label-out-right var(--duration-base) var(--ease-in) both;
+}
+@utility anim-label-in-from-left {
+  animation: label-in-from-left var(--duration-slow) var(--ease-in-out) both;
+}
+@utility anim-label-out-left {
+  animation: label-out-left var(--duration-base) var(--ease-in) both;
+}
+@utility anim-label-in-from-right {
+  animation: label-in-from-right var(--duration-slow) var(--ease-in-out) both;
+}
+
+/* 「次へ」の印。その場で潰れてから跳ねる */
+@keyframes hop {
+  0%,
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  30% {
+    translate: 0 0;
+    scale: 1.2 0.8;
+  }
+  55% {
+    translate: 0 -5px;
+    scale: 0.9 1.1;
+  }
+  80% {
+    translate: 0 0;
+    scale: 1.05 0.95;
+  }
+}
+
+@utility anim-hop {
+  transform-origin: center bottom;
+  animation: hop 1s var(--ease-out) infinite;
+}
+
 @layer components {
   /* 記事本文。Figma の Blog Post に合わせた縦リズム */
   .prose {
