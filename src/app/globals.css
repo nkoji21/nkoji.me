@@ -818,6 +818,21 @@
   }
 }
 
+/*
+ * 動きを減らす設定では待たせない。全体の設定は長さだけを縮めるので、待ち時間が残る。
+ * 残すと、選択肢は触れるようになってもまだ透明なまま（反応し始めるのは 0ms 後）
+ */
+@media (prefers-reduced-motion: reduce) {
+  .anim-iris,
+  .anim-iris-ring,
+  .anim-bubble-in,
+  .anim-choice-in,
+  .anim-peek-up,
+  [data-fan] .hand-card {
+    animation-delay: 0s;
+  }
+}
+
 @utility anim-hop {
   transform-origin: center bottom;
   animation: hop 1s var(--ease-out) infinite;
