@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { AboutDialogue, type Line } from "@/components/about/about-dialogue";
 import { IconArrowUpRight, IconPaperPlane } from "@/components/icons";
-import { SiteFooter } from "@/components/layout/site-footer";
 import { SOCIAL_LINKS, SocialTiles } from "@/components/layout/social-links";
 import { Phrases } from "@/components/ui/phrases";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -252,7 +251,6 @@ export default function AboutPage() {
           summary={<Summary />}
         />
       </div>
-      <SiteFooter />
     </>
   );
 }
