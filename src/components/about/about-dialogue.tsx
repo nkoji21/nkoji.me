@@ -267,7 +267,6 @@ export function AboutDialogue({
   const length = line ? Array.from(line.text).length : 0;
   const isTyping = typed < length;
   const isLast = index === lines.length - 1;
-  const isChoosing = line !== undefined && isLast && !isTyping;
   // 「もちろん！」を言っている間も、選択肢は出したままにする（付け足すだけなので）
   const showChoices =
     line !== undefined && isLast && (!isTyping || line === more.reply);
