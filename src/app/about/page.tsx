@@ -81,44 +81,49 @@ function SkillsPanel() {
 }
 
 function ActivitiesPanel() {
-  return ACTIVITIES.map(({ name, shortName, role, since, href }, i) => (
-    <div key={name} data-index={i} style={slot(i)} className={SLOT}>
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-hover-sound
-        className={`${HAND_CARD} group hover:bg-surface-hover`}
-      >
-        <Suit />
-        {/*
-         * 始めた年は、トランプの数字のように右上の角に置く。◆ と同じ行なので名前とは重ならない。
-         * 名前が長く折り返しても隠れない（下に書くと、吹き出しの裏に押し出される）
-         */}
-        <span
-          aria-hidden="true"
-          className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
+  return ACTIVITIES.map(
+    ({ name, shortName, role, since, href, icon: Mark }, i) => (
+      <div key={name} data-index={i} style={slot(i)} className={SLOT}>
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-hover-sound
+          className={`${HAND_CARD} group flex items-center gap-3 hover:bg-surface-hover lg:block`}
         >
-          {since.slice(0, 4)}
-        </span>
-        <span className="block font-bold text-foreground-strong text-sm leading-relaxed">
-          {shortName ? (
-            <>
-              <span aria-hidden="true">{shortName}</span>
-              <span className="sr-only">{name}</span>
-            </>
-          ) : (
-            <Phrases text={name} />
-          )}
-          <IconArrowUpRight className="ml-1 inline size-3.5 align-middle text-accent lg:size-3" />
-        </span>
-        <span className="mt-0.5 block text-xs">
-          {role}
-          <span className="sr-only">（{since} から）</span>
-        </span>
-      </a>
-    </div>
-  ));
+          {/* ◆ の代わりに、リンク先のマークを角に置く。狭い画面では名前の左に並べる */}
+          <Mark className="size-6 shrink-0 object-contain lg:mb-2 lg:size-5" />
+          <span className="block min-w-0">
+            {/*
+             * 始めた年は、トランプの数字のように右上の角に置く。◆ と同じ行なので名前とは重ならない。
+             * 名前が長く折り返しても隠れない（下に書くと、吹き出しの裏に押し出される）
+             */}
+            <span
+              aria-hidden="true"
+              className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
+            >
+              {since.slice(0, 4)}
+            </span>
+            <span className="block font-bold text-foreground-strong text-sm leading-relaxed">
+              {shortName ? (
+                <>
+                  <span aria-hidden="true">{shortName}</span>
+                  <span className="sr-only">{name}</span>
+                </>
+              ) : (
+                <Phrases text={name} />
+              )}
+              <IconArrowUpRight className="ml-1 inline size-3.5 align-middle text-accent lg:size-3" />
+            </span>
+            <span className="mt-0.5 block text-xs">
+              {role}
+              <span className="sr-only">（{since} から）</span>
+            </span>
+          </span>
+        </a>
+      </div>
+    ),
+  );
 }
 
 /**
@@ -217,20 +222,23 @@ function Summary() {
         <section>
           <SectionHeading eyebrow="いるところ">Activities</SectionHeading>
           <ul className="mt-3 flex flex-col gap-1">
-            {ACTIVITIES.map(({ name, role, since, href }) => (
+            {ACTIVITIES.map(({ name, role, since, href, icon: Mark }) => (
               <li key={name}>
                 <a
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="-mx-3 group flex flex-col gap-0.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
+                  className="-mx-3 group flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
                 >
-                  <span className="font-bold text-foreground-strong text-sm md:text-base">
-                    <Phrases text={name} />
-                    <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                  </span>
-                  <span className="text-xs">
-                    {role} · {since}–
+                  <Mark className="size-6 shrink-0 object-contain" />
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="font-bold text-foreground-strong text-sm md:text-base">
+                      <Phrases text={name} />
+                      <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                    </span>
+                    <span className="text-xs">
+                      {role} · {since}–
+                    </span>
                   </span>
                 </a>
               </li>

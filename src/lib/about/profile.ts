@@ -1,3 +1,5 @@
+import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
+
 /**
  * About の会話と「まとめて読む」の両方で使う、プロフィールの事実。
  * About は頻繁に書き換えないページにしたいので、使える技術の一覧ではなく
@@ -34,12 +36,14 @@ export const ACTIVITIES = [
     role: "OSS Maintainer",
     since: "2026.03",
     href: "https://yamada-ui.com/ja/docs/community",
+    icon: BrandYamadaUI,
   },
   {
     name: "42 Tokyo",
     role: "Student",
     since: "2025.04",
     href: "https://42tokyo.jp/",
+    icon: Brand42,
   },
   {
     name: "東京デザインテクノロジーセンター専門学校",
@@ -48,5 +52,6 @@ export const ACTIVITIES = [
     role: "Student",
     since: "2023.04",
     href: "https://www.tech.ac.jp/",
+    icon: BrandTechC,
   },
 ];
