@@ -681,10 +681,11 @@
   }
 
   /*
-   * カーソルを乗せた（キーボードで選んだ）カードは、手札から 1 枚つまむように少し持ち上げて
-   * いちばん前に出す。重なった奥のカードでも、どれを押すのか分かるように
+   * カーソルを乗せた（キーボードで選んだ）リンクのカードは、手札から 1 枚つまむように少し持ち上げて
+   * いちばん前に出す。重なった奥のカードでも、どれを押すのか分かるように。
+   * 押せないカード（Skills）は動かさない。動くと押せそうに見えるので
    */
-  [data-fan] > [data-index]:has(.hand-card:is(:hover, :focus-visible)) {
+  [data-fan] > [data-index]:has(a.hand-card:is(:hover, :focus-visible)) {
     z-index: 2;
   }
   [data-fan] .hand-card:is(a:hover, a:focus-visible) {
