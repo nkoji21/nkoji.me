@@ -17,7 +17,6 @@ import { playTypeSound } from "@/lib/sound";
 
 export type Line = {
   text: string;
-  /** 折り返してよい切れ目。BudouX を送らないよう、サーバーで分けておく */
   phrases: string[];
   card?: number;
 };
@@ -29,6 +28,8 @@ type Props = {
   returning: Line[];
   prompt: Line;
   afterTopic: Line;
+  welcomeBack: { greeting: Line; resume: Line };
+  allHeard: { thanks: Line; invite: Line };
   more: { choice: string; reply: Line };
   topics: DialogueTopic[];
   panels: Record<Exclude<TopicPanel, "none">, ReactNode>;
@@ -37,23 +38,17 @@ type Props = {
 
 const VISITED_KEY = "nkoji:about-visited";
 
-/* 写真が円で開き（0.4s から 1.3s）、8 割ほど開いたところで吹き出しを出し、出きってから話す */
 const IRIS_DELAY = "0.4s";
 const BUBBLE_DELAY = "1.2s";
 const START_MS = 1700;
 const LEAVE_MS = 250;
-/** 写真の高さが変わりきるまで（--duration-slow） */
 const STAGE_MS = 600;
-/** 会話に戻ったとき、吹き出し → カード → 返事の順に出す */
+const RETURN_TALK_MS = 400;
 const RETURN_DEAL_DELAY = "0.35s";
-const RETURN_CHOICES_DELAY_MS = 500;
 const ENTER_MS = 1600;
 const CHOICES_LEAVE_MS = 180;
-/** 吹き出しが縮みきるまで文字を送らない。縮みながら送ると、読んでいる文が下へずれる */
 const SETTLE_MS = 500;
-/** 浮かび上がりきるまで選択肢を触らせない。透明なうちにホバー音が鳴ったり、Tab で選べたりする */
 const CHOICES_READY_MS = 600;
-/** 最初に勧める話題の数。残りは「ほかのことも聞いていい？」で付け足す */
 const SUGGESTED = 2;
 
 const CHAR_MS = 34;
@@ -61,8 +56,15 @@ const COMMA_MS = 140;
 const STOP_MS = 280;
 const COMMA = new Set([..."、，,"]);
 const STOP = new Set([..."。！？!?…"]);
-/** 記号や空白で鳴ると、話し声に聞こえない */
 const SILENT = new Set([..."、。，．,.！？!?…〜ー ・「」（）"]);
+
+function joinLines(a: Line, b: Line): Line {
+  return {
+    text: a.text + b.text,
+    phrases: [...a.phrases, ...b.phrases],
+    card: b.card,
+  };
+}
 
 function waitAfter(char: string | undefined) {
   if (!char) return CHAR_MS;
@@ -83,10 +85,8 @@ function subscribeReducedMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
-/** 中身の高さ。外枠の height に渡すと、height: auto では動かない伸び縮みを transition で追える */
 function useContentHeight<T extends HTMLElement>() {
   const [height, setHeight] = useState<number>();
-  // callback ref にして、作り直された要素（会話に戻ったときの吹き出し）も見張り直す
   const ref = useCallback((element: T | null) => {
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => {
@@ -106,7 +106,6 @@ function usePrefersReducedMotion() {
   );
 }
 
-/** まだ出していない文字も透明で置いておく。出した分だけで組むと、折り返し位置が毎回変わる */
 function TypedLine({ phrases, count }: { phrases: string[]; count: number }) {
   let rest = count;
   return (
@@ -138,7 +137,6 @@ function Expanding({ children }: { children: ReactNode }) {
   return (
     <div
       style={{ height }}
-      // フォーカスの線が切れないよう、左右と下に余白を持たせる
       className="-mx-1 overflow-clip px-1 transition-[height] duration-(--duration-slow) ease-in-out"
     >
       <div ref={ref} className="pb-1">
@@ -153,6 +151,8 @@ export function AboutDialogue({
   returning,
   prompt,
   afterTopic,
+  welcomeBack,
+  allHeard,
   more,
   topics,
   panels,
@@ -164,16 +164,9 @@ export function AboutDialogue({
   const [index, setIndex] = useState(0);
   const [typed, setTyped] = useState(0);
   const [panel, setPanel] = useState<TopicPanel>("none");
-  /*
-   * 会話と一覧の切り替えは、同時に動くものを 1 つにするため 3 段に分ける。
-   * 出ていく側を消す（isLeaving）→ 何も出さずに写真の高さを変える（view が null）→ 入ってくる側を出す
-   */
   const [view, setView] = useState<"talk" | "summary" | null>("talk");
   const [stage, setStage] = useState<"tall" | "band">("tall");
-  /** 会話に戻った直後。副作用からも読むので ref でも持つ */
   const [isEntering, setIsEntering] = useState(false);
-  const enteringRef = useRef(false);
-  /** 0 のうちは、ラベルを入ってくる動きで出さない。1 以上で会話が出ていれば、一覧から戻ってきたあと */
   const [switches, setSwitches] = useState(0);
   const [isLeaving, setIsLeaving] = useState(false);
   const [isChoiceLeaving, setIsChoiceLeaving] = useState(false);
@@ -181,27 +174,22 @@ export function AboutDialogue({
   const [areChoicesReady, setAreChoicesReady] = useState(false);
   const [bodyRef, bodyHeight] = useContentHeight<HTMLDivElement>();
   const [repliesRef, repliesHeight] = useContentHeight<HTMLDivElement>();
-  /** 聞いた話題。画面には出さず、まだ聞いていない話題を先に勧めるのにだけ使う */
   const [heard, setHeard] = useState<ReadonlySet<string>>(new Set());
   const [isExpanded, setIsExpanded] = useState(false);
   const focusAddedRef = useRef(false);
   const [isAdding, setIsAdding] = useState(false);
-  /** 「もちろん！」を言い終えるのを待っている */
   const [isAskingMore, setIsAskingMore] = useState(false);
-  /** 同じ話題を選び直しても、カードの動きをやり直すための番号 */
   const [round, setRound] = useState(0);
 
   const boxRef = useRef<HTMLButtonElement>(null);
   const choicesRef = useRef<HTMLUListElement>(null);
 
-  // 開発時は副作用が 2 回走り、2 回目は自分が立てた印を読んでしまうので 1 回だけ
   const didInit = useRef(false);
   useEffect(() => {
     if (didInit.current) return;
     didInit.current = true;
     const visited = localStorage.getItem(VISITED_KEY) === "1";
     localStorage.setItem(VISITED_KEY, "1");
-    // フックの値はハイドレーション直後だとまだサーバーの false なので、直接読む
     setTimeout(
       () => setLines([...(visited ? returning : opening), prompt]),
       prefersReducedMotion() ? 0 : START_MS,
@@ -212,12 +200,10 @@ export function AboutDialogue({
   const length = line ? Array.from(line.text).length : 0;
   const isTyping = typed < length;
   const isLast = index === lines.length - 1;
-  // 「もちろん！」を言っている間も、選択肢は出したままにする（付け足すだけなので）
   const showChoices =
     line !== undefined && isLast && (!isTyping || line === more.reply);
 
   useEffect(() => {
-    // 会話が見えていない間は止める。止めないと見えない文字送りの音が鳴り続ける
     if (!line || typed >= length || isSettling || view !== "talk" || isLeaving)
       return;
     if (reducedMotion) {
@@ -243,15 +229,11 @@ export function AboutDialogue({
     }
     const timer = setTimeout(
       () => setAreChoicesReady(true),
-      reducedMotion
-        ? 0
-        : CHOICES_READY_MS +
-            (enteringRef.current ? RETURN_CHOICES_DELAY_MS : 0),
+      reducedMotion ? 0 : CHOICES_READY_MS,
     );
     return () => clearTimeout(timer);
   }, [showChoices, view, reducedMotion]);
 
-  // 「もちろん！」を言い終えて、ひと呼吸おいてから残りの話題を付け足す
   useEffect(() => {
     if (!isAskingMore || line !== more.reply || isTyping) return;
     const timer = setTimeout(
@@ -269,7 +251,6 @@ export function AboutDialogue({
     return () => clearTimeout(timer);
   }, [isAskingMore, line, more.reply, isTyping, reducedMotion]);
 
-  // キーボードで「ほかのことも」を押した人は、押したボタンが消えるので、増えた最初の選択肢へ移す
   useEffect(() => {
     if (isAdding || !focusAddedRef.current) return;
     focusAddedRef.current = false;
@@ -278,11 +259,9 @@ export function AboutDialogue({
       ?.focus({ preventScroll: true });
   }, [isAdding]);
 
-  // キーボードで会話を進めていた人は、選択肢が出そろったらそこへ移す
   useEffect(() => {
     if (!areChoicesReady) return;
     if (document.activeElement === boxRef.current) {
-      // 切り抜いている吹き出しの中をスクロールさせない
       choicesRef.current
         ?.querySelector("button")
         ?.focus({ preventScroll: true });
@@ -307,24 +286,30 @@ export function AboutDialogue({
     ...others.filter((topic) => !heard.has(topic.id)),
     ...others.filter((topic) => heard.has(topic.id)),
   ];
-  // 残りは「ほかのことも」の場所に付け足す。上の選択肢は動かず、話してみたい はいつも最後
   const first = ordered.slice(0, SUGGESTED);
   const added = ordered.slice(SUGGESTED);
   const hasMore = added.length > 0;
 
   function choose(topic: DialogueTopic, fromKeyboard: boolean) {
     if (isChoiceLeaving) return;
-    setHeard(new Set(heard).add(topic.id));
-    // キーボードの人は押した選択肢が消えるので、Enter で続きを進められる吹き出しへ移す
+    const nextHeard = new Set(heard).add(topic.id);
+    setHeard(nextHeard);
+    const hasHeardAll = (set: ReadonlySet<string>) =>
+      others.every((other) => set.has(other.id));
+    const thanks =
+      hasHeardAll(nextHeard) && !hasHeardAll(heard)
+        ? pinned.some((other) => nextHeard.has(other.id))
+          ? [allHeard.thanks]
+          : [allHeard.thanks, allHeard.invite]
+        : [];
     if (fromKeyboard) boxRef.current?.focus({ preventScroll: true });
-    // 選択肢と前のカードを消す → 吹き出しを新しい文の大きさまで縮める → 文字を送り、カードを出す
     setIsChoiceLeaving(true);
     setTimeout(() => {
       setIsChoiceLeaving(false);
       setIsExpanded(false);
       setIsAskingMore(false);
       setPanel("none");
-      setLines([...topic.lines, afterTopic]);
+      setLines([...topic.lines, ...thanks, afterTopic]);
       setIndex(0);
       setTyped(0);
       setIsSettling(true);
@@ -347,7 +332,6 @@ export function AboutDialogue({
   function toggleView() {
     if (isLeaving || view === null) return;
     const next = view === "talk" ? "summary" : "talk";
-    // スマホは写真の高さが変わらないので、2 段目を待たない
     const resizes = window.matchMedia("(min-width: 48rem)").matches;
     setIsLeaving(true);
     setTimeout(() => {
@@ -356,21 +340,38 @@ export function AboutDialogue({
       setStage(next === "summary" ? "band" : "tall");
       setSwitches((count) => count + 1);
       if (next === "talk") {
-        // 一覧を読み進めていても、会話の頭に戻す
         window.scrollTo({
           top: 0,
           behavior: reducedMotion ? "auto" : "smooth",
         });
       }
+      if (next === "talk" && line) {
+        if (isLast) {
+          if (isAskingMore) {
+            setIsAskingMore(false);
+            setIsExpanded(true);
+          }
+          const ask = line === more.reply ? afterTopic : line;
+          setLines([joinLines(welcomeBack.greeting, ask)]);
+        } else {
+          setLines([
+            { ...welcomeBack.resume, card: line.card },
+            ...lines.slice(index),
+          ]);
+        }
+        setIndex(0);
+        setTyped(0);
+        setIsSettling(true);
+      }
       setTimeout(
         () => {
           if (next === "talk") {
             setIsEntering(true);
-            enteringRef.current = true;
-            setTimeout(() => {
-              setIsEntering(false);
-              enteringRef.current = false;
-            }, ENTER_MS);
+            setTimeout(() => setIsEntering(false), ENTER_MS);
+            setTimeout(
+              () => setIsSettling(false),
+              reducedMotion ? 0 : RETURN_TALK_MS,
+            );
           }
           setView(next);
         },
@@ -403,7 +404,6 @@ export function AboutDialogue({
       type="button"
       data-hover-sound
       data-added={isAdded ? "" : undefined}
-      // キーボードで押されたクリックは detail が 0
       onClick={(event) => choose(topic, event.detail === 0)}
       className={`${REPLY} bg-accent text-on-accent hover:bg-accent-hover`}
     >
@@ -415,21 +415,13 @@ export function AboutDialogue({
     <>
       <div className="w-full md:mx-auto md:max-w-300 md:px-5">
         <div className="relative">
-          {/*
-           * タブレットより広い画面では、比率ではなく高さで決める（比率どうしは補間できない）。
-           * 横幅は min(100vw, 75rem) から左右の余白 2.5rem を引いたもの
-           */}
           <div
             style={{ "--iris-delay": IRIS_DELAY } as CSSProperties}
             className={`relative aspect-[25/16] w-full overflow-hidden bg-(--cyan-97) @container md:aspect-auto md:transition-[height,min-height] md:duration-(--duration-slow) md:ease-in-out ${
               stage === "tall"
                 ? "md:h-[calc((min(100vw,75rem)_-_2.5rem)*9/16)] lg:h-[calc(100dvh_-_12.25rem)] lg:min-h-120"
-                : // min-h を 0 と明示する。auto だと、戻るときに 480px へ一気に跳ぶ
-                  "md:h-[calc((min(100vw,75rem)_-_2.5rem)*11/30)] md:min-h-0"
-            } ${
-              // 円の中心はアバターの顔。単位 × 24 で、中心から最も遠い隅まで届く
-              "[--iris-unit:4.7cqw] [--iris-x:50%] [--iris-y:50%] md:[--iris-x:66%]"
-            }`}
+                : "md:h-[calc((min(100vw,75rem)_-_2.5rem)*11/30)] md:min-h-0"
+            } ${"[--iris-unit:4.7cqw] [--iris-x:50%] [--iris-y:50%] md:[--iris-x:66%]"}`}
           >
             <div className="anim-iris absolute inset-0">
               <Image
@@ -440,11 +432,7 @@ export function AboutDialogue({
                 preload
                 sizes="(min-width: 75rem) 72.5rem, (min-width: 48rem) 100vw, 152vw"
                 className={[
-                  // モバイルは横幅が狭く、そのまま cover すると顔が右に寄る。
-                  // 画像の右寄り（横 34〜100%・縦 10〜85%）を切り出して顔を中央に置く。
-                  // 幅 = 1 / 0.659、左 = -0.34 × 幅、上 = -0.1 × 画像の高さ ÷ 帯の高さ
                   "absolute top-[-13.3%] left-[-51.6%] h-auto w-[151.7%] max-w-none",
-                  // 広い画面は高さに合わせて切るので、顔のある右寄りを残す
                   "md:inset-0 md:size-full md:object-cover lg:object-[70%_40%]",
                 ].join(" ")}
               />
@@ -458,7 +446,6 @@ export function AboutDialogue({
             onClick={toggleView}
             className={`absolute top-3 right-3 z-10 flex min-h-11 items-center rounded-full px-4 font-bold text-foreground-strong text-xs transition-[background-color,transform] duration-(--duration-fast) ease-out hover:bg-surface active:scale-97 md:top-4 md:right-4 lg:min-h-9 border border-line bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75`}
           >
-            {/* 行き（まとめて読むへ）は左から右、帰りは右から左へ流れて入れ替わる */}
             <span
               key={stage}
               className={`block ${
@@ -478,15 +465,10 @@ export function AboutDialogue({
           </button>
 
           {view === "talk" ? (
-            // 広い画面では上の端を固定する。下の端だと、選択肢が増えた分だけ全部が押し上げられる。
-            // 下から 24rem は選択肢を全部広げても収まる高さ、上の 7.5rem は手札の分
             <div
               style={
                 isEntering
-                  ? ({
-                      "--deal-delay": RETURN_DEAL_DELAY,
-                      "--choices-delay": `${RETURN_CHOICES_DELAY_MS}ms`,
-                    } as CSSProperties)
+                  ? ({ "--deal-delay": RETURN_DEAL_DELAY } as CSSProperties)
                   : undefined
               }
               className={`relative mx-5 mt-8 mb-2 flex flex-col transition-[opacity,translate] duration-(--duration-base) ease-out md:mx-0 lg:absolute lg:top-[max(7.5rem,calc(100%_-_24rem))] lg:left-8 lg:m-0 lg:block lg:w-[min(34rem,48%)] ${isLeaving ? "translate-y-2 opacity-0" : ""}`}
@@ -497,8 +479,6 @@ export function AboutDialogue({
                   data-card={line?.card ?? "none"}
                   data-fan={panel === "socials" ? undefined : ""}
                   className={`order-3 mt-3 flex flex-wrap gap-2 transition-opacity duration-(--duration-base) ease-out lg:absolute lg:bottom-full lg:mt-0 ${isChoiceLeaving ? "opacity-0" : ""} ${
-                    // 選択肢が出ている間は、前の話題のカードを薄くする（押せるよう消さない）。
-                    // 動かして沈めると、吹き出しの上端で切り抜く位置もずれる
                     showChoices && !isChoiceLeaving ? "lg:opacity-70" : ""
                   } ${
                     panel === "socials"
@@ -532,9 +512,7 @@ export function AboutDialogue({
                       type="button"
                       onClick={advance}
                       aria-label="会話を進める"
-                      // 選んでいる間は進めるものがないので、Tab で選択肢へ直接行けるようにする
                       tabIndex={showChoices ? -1 : 0}
-                      // 枠が切り抜くので、フォーカスの線は内側に引く
                       className="relative block min-h-28 w-full rounded-3xl px-6 pt-7 pb-6 text-left focus-visible:outline-offset-[-4px] md:text-lg"
                     >
                       <span
@@ -555,7 +533,6 @@ export function AboutDialogue({
                   </div>
                 </div>
 
-                {/* 読み上げには、送り終わりを待たずに文全体を渡す */}
                 <p aria-live="polite" className="sr-only">
                   {line?.text}
                 </p>

@@ -170,10 +170,6 @@ function play(name: SoundName) {
   decode(name).then(() => start(name));
 }
 
-/**
- * 文字送りの音。ホバー音を高く小さく鳴らす。同じ高さだと機械的に聞こえるので少し揺らす。
- * 一度も触られていないページでは鳴らさない（読み込んだ直後に AudioContext を作らない）
- */
 export function playTypeSound() {
   if (!enabled || context?.state !== "running") return;
   start("hover", 1.45 + Math.random() * 0.2, 0.1);

@@ -424,13 +424,6 @@
   }
 }
 
-/* About の会話まわり。yui540 さんの css-animations（MIT）の考え方を、このサイトの曲線と長さで組み直した */
-
-/*
- * 写真を顔のあたりから円で開く（Figma の Motion & Sound「D-4」）。
- * 円と輪の大きさを「--iris-unit × @property の倍率」にして、どの画面幅でも縁をそろえる。
- * 舞台が --iris-x / --iris-y（中心）、--iris-unit、--iris-delay を決める
- */
 @property --iris {
   syntax: "<number>";
   inherits: false;
@@ -452,7 +445,6 @@
   }
 }
 
-/* 輪は円より少し先に走り、開ききる前に消える */
 @keyframes iris-ring {
   from {
     --iris-ring: 0.01;
@@ -489,7 +481,6 @@
     calc(var(--iris-delay, 0s) - 0.08s) both;
 }
 
-/* 潰して伸ばす動きは、大きな面だと弾けて見えるので使わない */
 @keyframes bubble-in {
   from {
     opacity: 0;
@@ -511,12 +502,8 @@
 @utility anim-choice-in {
   --float-distance: 8px;
   overflow-anchor: none;
-  /*
-   * --delay は使わない（吹き出しの入場の待ち時間を受け継いでしまう）。
-   * 6 つ目まで、触れるようになる CHOICES_READY_MS より前に出しきる
-   */
   animation: float-up var(--duration-base) var(--ease-out)
-    calc(var(--choices-delay, 0s) + var(--i, 0) * 40ms) both;
+    calc(var(--i, 0) * 40ms) both;
 }
 
 @keyframes peek-up {
@@ -533,17 +520,14 @@
 }
 
 @utility anim-peek-up {
-  /* 狭い画面では吹き出しの下に並ぶので傾けない */
   --tilt: 0deg;
   @media (width >= 64rem) {
     --tilt: var(--tilt-lg, 0deg);
   }
-  /* --deal-delay は会話に戻ったときだけ付く */
   animation: peek-up var(--duration-slow) var(--ease-spring)
     calc(var(--deal-delay, 0s) + var(--i, 0) * 70ms) both;
 }
 
-/* 話している項目のカード。狭い画面では目印はこれだけ */
 [data-card] .hand-card {
   transition: border-color var(--duration-base) var(--ease-out);
 }
@@ -557,19 +541,13 @@
   border-color: var(--color-accent);
 }
 
-/* 手札（広い画面だけ）。3 枚を扇に重ね、話している 1 枚が起き上がり、隣はよける */
 @media (width >= 64rem) {
-  /*
-   * 吹き出しの裏に --tuck だけ差し込み、吹き出しの上端より下は切り抜く。
-   * 隠すだけだと、吹き出しがフェードで半透明になる間に裏が透けて見える
-   */
   [data-fan] {
     --tuck: 6rem;
     margin-bottom: calc(var(--tuck) * -1);
     clip-path: inset(-100vh -100vw var(--tuck) -100vw);
   }
 
-  /* SNS のアイコンも、吹き出しの上端（入れ物の下端から 0.75rem 下）で切る */
   [data-card]:not([data-fan]) {
     clip-path: inset(-100vh -100vw -0.75rem -100vw);
   }
@@ -580,9 +558,7 @@
     left: 50%;
     width: 10rem;
     margin-left: -5rem;
-    /* 入場は、カードの deal が代わりに受け持つ */
     animation: none;
-    /* 箱は 3 つとも同じ場所に重なっているので、クリックはカードへ素通りさせる */
     pointer-events: none;
   }
 
@@ -596,7 +572,6 @@
     translate: var(--fan-x) var(--fan-y);
     rotate: var(--fan-r);
     scale: var(--fan-s);
-    /* ease-spring は出だしで行き過ぎて「ぱっ」と見える。ease-bounce は終わり際だけ行き過ぎる */
     transition:
       translate var(--duration-slow) var(--ease-bounce),
       rotate var(--duration-slow) var(--ease-bounce),
@@ -618,7 +593,6 @@
     --fan-r: 8deg;
   }
 
-  /* 話している 1 枚 */
   :is(
       [data-fan][data-card="0"] > [data-index="0"],
       [data-fan][data-card="1"] > [data-index="1"],
@@ -643,7 +617,6 @@
     --fan-x: 5.5rem;
   }
 
-  /* リンクのカードだけ、ホバーとフォーカスで持ち上げて前に出す。押せないカードが動くと押せそうに見える */
   [data-fan] > [data-index]:has(a.hand-card:is(:hover, :focus-visible)) {
     z-index: 2;
   }
@@ -651,7 +624,6 @@
     top: -0.5rem;
   }
 
-  /* 隣はよける */
   [data-fan][data-card="0"] > [data-index="1"] .hand-card {
     --fan-x: 1.5rem;
   }
@@ -666,17 +638,12 @@
   }
 }
 
-/*
- * 縦の短い画面では深く差し込み、持ち上がったカードを舞台の上にはみ出させない。
- * (height < 760px) と書くと、変換で not (min-height) にされてブラウザに捨てられる
- */
 @media (min-width: 64rem) and (max-height: 759px) {
   [data-fan] {
     --tuck: 7rem;
   }
 }
 
-/* to を書かないので、そのときの扇の位置まで配られる */
 @keyframes deal {
   from {
     translate: 0rem 6rem;
@@ -685,11 +652,6 @@
   }
 }
 
-/*
- * 「まとめて読む」「会話にもどる」のラベルを、流れる向きに切り抜いて入れ替える。
- * ease-out だと出だしで進みきって、流れる途中が見えない。
- * clip-path は両端とも inset() で書く。片側を省くと補間されずにぱっと切り替わる
- */
 @keyframes label-out-right {
   from {
     clip-path: inset(0 0 0 0);
@@ -744,7 +706,6 @@
   animation: label-in-from-right var(--duration-slow) var(--ease-in-out) both;
 }
 
-/* 「次へ」の印 */
 @keyframes hop {
   0%,
   100% {
@@ -765,10 +726,6 @@
   }
 }
 
-/*
- * 動きを減らす設定では待たせない。全体の設定は長さだけを縮めるので、待ち時間が残る。
- * 残すと、選択肢は触れるようになってもまだ透明なまま（反応し始めるのは 0ms 後）
- */
 @media (prefers-reduced-motion: reduce) {
   .anim-iris,
   .anim-iris-ring,

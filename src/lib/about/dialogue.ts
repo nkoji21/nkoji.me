@@ -1,9 +1,3 @@
-/**
- * About の会話の台本。「〜」「！！」「...!!」などは本人の話し方なので、整えない。
- * 1 要素が吹き出し 1 つ。全角 60 文字以内（スマホで 3 行）、選択肢は全角 12 文字以内。
- * card を付けた文の間は、その番号のカードを持ち上げる
- */
-
 export type TopicPanel = "skills" | "activities" | "socials" | "none";
 
 export type ScriptLine = string | { text: string; card: number };
@@ -13,7 +7,6 @@ export type Topic = {
   choice: string;
   panel: TopicPanel;
   lines: ScriptLine[];
-  /** いつも選択肢の最後に残す */
   pinned?: boolean;
 };
 
@@ -23,11 +16,17 @@ export const DIALOGUE = {
     "デザインが好きなソフトウェアエンジニアで、普段は Web を中心にいろんなものを作ってるよ。",
     "せっかく来てくれたんだし、ちょっと話していかない？",
   ],
-  /** 2 回目以降に来た人へのあいさつ。毎回 opening から聞かせない */
   returning: ["あ、また来てくれたんだ！！"],
   prompt: "何か聞きたいことある？",
   afterTopic: "ほかにも聞きたいことある？",
-  /** 残りの話題を付け足す前の返事 */
+  welcomeBack: {
+    greeting: "おかえり！",
+    resume: "おかえり！さっきの続きね。",
+  },
+  allHeard: {
+    thanks: "え、全部聞いてくれたの！？ありがとう！！",
+    invite: "ここで話してないことも、直接ならなんでも話せるよ〜！",
+  },
   more: {
     choice: "ほかのことも聞いていい？",
     reply: "もちろん！",
@@ -66,7 +65,6 @@ export const DIALOGUE = {
           text: "42 Tokyo では、プログラミングやコンピュータの仕組みについて学んでる。",
           card: 1,
         },
-        // 学校名はカードに出ているので、ここでは言わない
         {
           text: "あとは、IT系の専門学校にも通ってるよ。",
           card: 2,
@@ -78,7 +76,6 @@ export const DIALOGUE = {
       id: "values",
       choice: "大切にしてることは？",
       panel: "none",
-      // 「こだわり」とは言わない。語らずに、触って感じてもらう
       lines: [
         "使っていて心地よくて、また使いたいと思ってもらえるものを作りたいなぁと思ってる。",
         "このページも、普通に自己紹介を並べるだけじゃ面白くないなぁと思って、こんな形にしてみたよ！！",

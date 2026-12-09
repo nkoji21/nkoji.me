@@ -2,7 +2,6 @@ import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
 
 type Skill = {
   title: string;
-  /** 見出しにない内容を足すときだけ書く */
   description?: string;
 };
 
@@ -22,7 +21,6 @@ export const SKILLS: Skill[] = [
   },
 ];
 
-/** 重要度順。時系列ではない */
 export const ACTIVITIES = [
   {
     name: "Yamada UI",
@@ -40,7 +38,6 @@ export const ACTIVITIES = [
   },
   {
     name: "東京デザインテクノロジーセンター専門学校",
-    /** 手札のカードは狭いので、学校自身が名乗る略称で出す（読み上げは正式名） */
     shortName: "TECH.C.",
     role: "Student",
     since: "2023.04",

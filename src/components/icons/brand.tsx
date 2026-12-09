@@ -62,7 +62,6 @@ export function BrandDiscord({ className }: BrandIconProps) {
   );
 }
 
-/** LinkedIn の「in」のマーク。色はブランドガイドラインの LinkedIn Blue */
 export function BrandLinkedIn({ className }: BrandIconProps) {
   return (
     <svg
@@ -90,7 +89,6 @@ export function BrandVRChat({ className }: BrandIconProps) {
   );
 }
 
-/** Yamada UI のマーク。配布元の favicon.svg（ライトモードの色）のまま */
 export function BrandYamadaUI({ className }: BrandIconProps) {
   return (
     <svg
@@ -104,7 +102,6 @@ export function BrandYamadaUI({ className }: BrandIconProps) {
   );
 }
 
-/** 42 のロゴ。公式サイトのヘッダーは白抜きなので、単色の黒版で出す */
 export function Brand42({ className }: BrandIconProps) {
   return (
     <svg
@@ -120,7 +117,6 @@ export function Brand42({ className }: BrandIconProps) {
   );
 }
 
-/** TECH.C. のマーク。ラスターしかないので、apple-touch-icon から文字を除いた格子だけを切り出した */
 export function BrandTechC({ className }: BrandIconProps) {
   return (
     <Image

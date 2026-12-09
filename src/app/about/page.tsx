@@ -33,10 +33,6 @@ const TILTS = [
 const peek = (i: number) =>
   ({ "--i": i, "--tilt-lg": TILTS[i % TILTS.length] }) as CSSProperties;
 
-/*
- * 手札は外側の箱が入場し、内側のカードが扇に開く。
- * 1 つの要素にすると、入場の animation が扇の translate・rotate を上書きする
- */
 const slot = (i: number) => ({ "--i": i }) as CSSProperties;
 const SLOT = "anim-peek-up w-full lg:w-auto";
 const HAND_CARD = [
@@ -76,7 +72,6 @@ function ActivitiesPanel() {
         >
           <Mark className="size-6 shrink-0 object-contain lg:mb-2 lg:size-5" />
           <span className="block min-w-0">
-            {/* 年は右上の角に置く。下に書くと、名前が折り返したときに吹き出しの裏へ押し出される */}
             <span
               aria-hidden="true"
               className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
@@ -105,7 +100,6 @@ function ActivitiesPanel() {
   );
 }
 
-/** 広い画面ではアイコンだけにし、名前はホバーとフォーカスで出す（title だとキーボードで出ない） */
 const SOCIAL =
   "group relative flex h-12 items-center gap-3 rounded-2xl px-4 text-sm transition-[background-color,scale] duration-(--duration-fast) ease-out hover:scale-105 lg:size-12 lg:justify-center lg:gap-0 lg:px-0";
 
@@ -137,7 +131,6 @@ function SocialsPanel() {
           <Tooltip>{label}</Tooltip>
         </a>
       ))}
-      {/* 新しいタブで開き、戻れば会話が残っているようにする */}
       <a
         href="/contact"
         target="_blank"
@@ -173,7 +166,6 @@ function Summary() {
                   <span className="size-1.5 rounded-full bg-accent" />
                 </span>
                 <div>
-                  {/* Activities の名前と同じ大きさにして、左右の列の高さをそろえる */}
                   <h3 className="font-bold text-foreground-strong text-sm md:text-base">
                     <Phrases text={title} />
                   </h3>
@@ -236,6 +228,14 @@ export default function AboutPage() {
           returning={DIALOGUE.returning.map(toLine)}
           prompt={toLine(DIALOGUE.prompt)}
           afterTopic={toLine(DIALOGUE.afterTopic)}
+          welcomeBack={{
+            greeting: toLine(DIALOGUE.welcomeBack.greeting),
+            resume: toLine(DIALOGUE.welcomeBack.resume),
+          }}
+          allHeard={{
+            thanks: toLine(DIALOGUE.allHeard.thanks),
+            invite: toLine(DIALOGUE.allHeard.invite),
+          }}
           more={{
             choice: DIALOGUE.more.choice,
             reply: toLine(DIALOGUE.more.reply),
