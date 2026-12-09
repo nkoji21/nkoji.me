@@ -61,7 +61,7 @@ export default function RootLayout({
         <HeaderBar>
           <SiteHeader />
         </HeaderBar>
-        <main className="flex flex-1 flex-col">{children}</main>
+        <main className="flex flex-1 flex-col pb-28 md:pb-16">{children}</main>
         <LeaveReset />
         <MobileNav />
       </body>
