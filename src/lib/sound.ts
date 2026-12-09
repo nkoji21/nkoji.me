@@ -169,6 +169,29 @@ function play(name: SoundName) {
   decode(name).then(() => start(name));
 }
 
+/**
+ * 文字送りの音。ホバー音を高く・小さく鳴らし、サイトのほかの音と質感をそろえる。
+ * 毎回同じ高さだと機械的に聞こえるので、少しだけ揺らす。
+ *
+ * まだ一度も触られていないページでは鳴らさない（AudioContext を作らない）。
+ * 文字送りは読み込んだ直後から始まるが、そこで音のために機器を掴みたくない
+ */
+export function playTypeSound() {
+  if (!enabled || context?.state !== "running") return;
+  const buffer = decoded.get("hover");
+  if (!buffer) return;
+
+  const source = context.createBufferSource();
+  source.buffer = buffer;
+  source.playbackRate.value = 1.45 + Math.random() * 0.2;
+
+  const gain = context.createGain();
+  gain.gain.value = 0.1;
+
+  source.connect(gain).connect(context.destination);
+  source.start();
+}
+
 export function playSound(name: SoundName) {
   // 押した瞬間に鳴らしていれば、その操作の click では鳴らさない
   if (handledByPointer) {
