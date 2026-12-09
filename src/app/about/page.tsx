@@ -39,23 +39,29 @@ const ACTIVITIES = [
 export default function AboutPage() {
   return (
     <>
-      {/* 全幅の帯。モバイルはヘッダーがないので画面の上端から始める */}
-      <div className="anim-fade-in relative aspect-[25/16] w-full overflow-hidden md:mt-16 md:aspect-auto md:h-110">
-        <Image
-          src="/about/vrchat.webp"
-          alt=""
-          width={2560}
-          height={1440}
-          preload
-          sizes="(min-width: 48rem) 100vw, 152vw"
-          className={[
-            // モバイルは横幅が狭く、そのまま cover すると顔が右に寄る。
-            // 画像の右寄り（横 34〜100%・縦 10〜85%）を切り出して顔を中央に置く。
-            // 幅 = 1 / 0.659、左 = -0.34 × 幅、上 = -0.1 × 画像の高さ ÷ 帯の高さ
-            "absolute top-[-13.3%] left-[-51.6%] h-auto w-[151.7%] max-w-none",
-            "md:inset-0 md:size-full md:object-cover",
-          ].join(" ")}
-        />
+      {/*
+       * モバイルはヘッダーがないので、画面の上端から全幅で敷く。
+       * デスクトップは本文と左右の端をそろえ、比率も固定する。
+       * 全幅のままだと、画面が広いほど上下が切れて顔のアップになっていく
+       */}
+      <div className="anim-fade-in w-full md:mx-auto md:max-w-300 md:px-5">
+        <div className="relative aspect-[25/16] w-full overflow-hidden md:aspect-[30/11]">
+          <Image
+            src="/about/vrchat.webp"
+            alt=""
+            width={2560}
+            height={1440}
+            preload
+            sizes="(min-width: 75rem) 72.5rem, (min-width: 48rem) 100vw, 152vw"
+            className={[
+              // モバイルは横幅が狭く、そのまま cover すると顔が右に寄る。
+              // 画像の右寄り（横 34〜100%・縦 10〜85%）を切り出して顔を中央に置く。
+              // 幅 = 1 / 0.659、左 = -0.34 × 幅、上 = -0.1 × 画像の高さ ÷ 帯の高さ
+              "absolute top-[-13.3%] left-[-51.6%] h-auto w-[151.7%] max-w-none",
+              "md:inset-0 md:size-full md:object-cover",
+            ].join(" ")}
+          />
+        </div>
       </div>
 
       <div className="anim-stagger mx-auto w-full max-w-300 flex-1 px-5 pt-8 md:pt-16">
