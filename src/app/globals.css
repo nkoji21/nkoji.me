@@ -31,6 +31,7 @@
   --brand-discord: #5865f2;
   --brand-speakerdeck: #009287;
   --brand-linkedin: #0a66c2;
+  --brand-yamada-ui: #141414;
 }
 
 @theme inline {
@@ -62,6 +63,7 @@
   --color-brand-mark-discord: var(--brand-discord);
   --color-brand-mark-speakerdeck: var(--brand-speakerdeck);
   --color-brand-mark-linkedin: var(--brand-linkedin);
+  --color-brand-mark-yamada-ui: var(--brand-yamada-ui);
 
   --font-sans: var(--font-mplus), sans-serif;
   /* Tailwind の preflight が html に当てる既定フォントも揃える */
