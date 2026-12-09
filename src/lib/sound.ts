@@ -140,7 +140,7 @@ const getServerSnapshot = () => true;
  */
 let handledByPointer = false;
 
-function start(name: SoundName) {
+function start(name: SoundName, rate = 1, volume = VOLUME[name]) {
   const ctx = getContext();
   const buffer = decoded.get(name);
   if (!ctx || !buffer) return;
@@ -148,9 +148,10 @@ function start(name: SoundName) {
   // 使い捨ての音源を都度作る。前の音を止めないので連打しても重なって鳴る
   const source = ctx.createBufferSource();
   source.buffer = buffer;
+  source.playbackRate.value = rate;
 
   const gain = ctx.createGain();
-  gain.gain.value = VOLUME[name];
+  gain.gain.value = volume;
 
   source.connect(gain).connect(ctx.destination);
   source.start();
@@ -170,26 +171,12 @@ function play(name: SoundName) {
 }
 
 /**
- * 文字送りの音。ホバー音を高く・小さく鳴らし、サイトのほかの音と質感をそろえる。
- * 毎回同じ高さだと機械的に聞こえるので、少しだけ揺らす。
- *
- * まだ一度も触られていないページでは鳴らさない（AudioContext を作らない）。
- * 文字送りは読み込んだ直後から始まるが、そこで音のために機器を掴みたくない
+ * 文字送りの音。ホバー音を高く小さく鳴らす。同じ高さだと機械的に聞こえるので少し揺らす。
+ * 一度も触られていないページでは鳴らさない（読み込んだ直後に AudioContext を作らない）
  */
 export function playTypeSound() {
   if (!enabled || context?.state !== "running") return;
-  const buffer = decoded.get("hover");
-  if (!buffer) return;
-
-  const source = context.createBufferSource();
-  source.buffer = buffer;
-  source.playbackRate.value = 1.45 + Math.random() * 0.2;
-
-  const gain = context.createGain();
-  gain.gain.value = 0.1;
-
-  source.connect(gain).connect(context.destination);
-  source.start();
+  start("hover", 1.45 + Math.random() * 0.2, 0.1);
 }
 
 export function playSound(name: SoundName) {
