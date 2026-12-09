@@ -30,6 +30,7 @@
   --brand-github: #181717;
   --brand-discord: #5865f2;
   --brand-speakerdeck: #009287;
+  --brand-linkedin: #0a66c2;
 }
 
 @theme inline {
@@ -60,6 +61,7 @@
   --color-brand-mark-github: var(--brand-github);
   --color-brand-mark-discord: var(--brand-discord);
   --color-brand-mark-speakerdeck: var(--brand-speakerdeck);
+  --color-brand-mark-linkedin: var(--brand-linkedin);
 
   --font-sans: var(--font-mplus), sans-serif;
   /* Tailwind の preflight が html に当てる既定フォントも揃える */

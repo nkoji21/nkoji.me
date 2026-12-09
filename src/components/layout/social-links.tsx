@@ -1,7 +1,7 @@
 import {
   BrandDiscord,
   BrandGitHub,
-  BrandInstagram,
+  BrandLinkedIn,
   BrandSpeakerDeck,
   BrandVRChat,
   BrandX,
@@ -14,9 +14,18 @@ type SocialLink = {
   isWide?: boolean;
 };
 
-/** メールは含めない。連絡手段は Contact に一本化している */
+/**
+ * メールは含めない。連絡手段は Contact に一本化している。
+ * 仕事の話をしに来る人が多いので、仕事に近い順に並べる。
+ * コード → 経歴 → 登壇 → 日常 → コミュニティ → 遊び
+ */
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/nkoji21", icon: BrandGitHub },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/nkoji21/",
+    icon: BrandLinkedIn,
+  },
   {
     label: "Speaker Deck",
     href: "https://speakerdeck.com/nkoji21",
@@ -27,11 +36,6 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: "Discord",
     href: "https://discord.com/users/nkoji21",
     icon: BrandDiscord,
-  },
-  {
-    label: "Instagram",
-    href: "https://www.instagram.com/nkoji21",
-    icon: BrandInstagram,
   },
   {
     label: "VRChat",
