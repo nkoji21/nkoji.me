@@ -16,13 +16,11 @@ export const metadata: Metadata = {
     "デザインが好きなソフトウェアエンジニア。Webを中心にプロダクトをつくっています。",
 };
 
-/** 文節に分けるのはサーバーで済ませる（BudouX をブラウザに送らないため） */
 const toLine = (line: ScriptLine): Line => {
   const { text, card } = typeof line === "string" ? { text: line } : line;
   return { text, phrases: splitPhrases(text), card };
 };
 
-/** 吹き出しの裏から顔を出すカード。--i で順にずらし、--tilt で少し傾けて止める */
 const TILTS = [
   "-3deg",
   "2deg",
@@ -35,43 +33,28 @@ const TILTS = [
 const peek = (i: number) =>
   ({ "--i": i, "--tilt-lg": TILTS[i % TILTS.length] }) as CSSProperties;
 
-const CARD = "anim-peek-up rounded-2xl border border-line bg-surface";
-
-/**
- * 手札のカード。外側の箱が吹き出しの裏から顔を出し（入場）、内側のカードが扇に開く。
- * 動きを分けておかないと、入場の animation が扇の translate・rotate を上書きしてしまう
+/*
+ * 手札は外側の箱が入場し、内側のカードが扇に開く。
+ * 1 つの要素にすると、入場の animation が扇の translate・rotate を上書きする
  */
 const slot = (i: number) => ({ "--i": i }) as CSSProperties;
 const SLOT = "anim-peek-up w-full lg:w-auto";
-/*
- * 広い画面ではトランプのような縦長のカードにする。
- * 内側にもう 1 本線を入れた二重の枠と影で、印刷されたカードの質感を出す。
- * 下半分は吹き出しの裏に差し込むので、見出しは上に寄せる
- */
 const HAND_CARD = [
   "hand-card relative block rounded-2xl border border-line bg-surface px-4 py-3",
   "lg:min-h-50 lg:px-3.5 lg:pt-3",
   "lg:shadow-[0_8px_18px_-8px_rgb(0_0_0/0.22),inset_0_0_0_4px_var(--color-surface),inset_0_0_0_5px_var(--color-line)]",
 ].join(" ");
 
-/** カードの左上の印。トランプのマークの代わり */
-function Suit() {
-  return (
-    <span
-      aria-hidden="true"
-      className="mb-1.5 hidden text-accent text-xs leading-none lg:block"
-    >
-      ◆
-    </span>
-  );
-}
-
-/** 中身は見出しだけ。詳しいことは吹き出しで話す */
 function SkillsPanel() {
   return SKILLS.map(({ title }, i) => (
     <div key={title} data-index={i} style={slot(i)} className={SLOT}>
       <div className={HAND_CARD}>
-        <Suit />
+        <span
+          aria-hidden="true"
+          className="mb-1.5 hidden text-accent text-xs leading-none lg:block"
+        >
+          ◆
+        </span>
         <span className="font-bold text-foreground-strong text-sm leading-relaxed">
           <Phrases text={title} />
         </span>
@@ -91,13 +74,9 @@ function ActivitiesPanel() {
           data-hover-sound
           className={`${HAND_CARD} group flex items-center gap-3 hover:bg-surface-hover lg:block`}
         >
-          {/* ◆ の代わりに、リンク先のマークを角に置く。狭い画面では名前の左に並べる */}
           <Mark className="size-6 shrink-0 object-contain lg:mb-2 lg:size-5" />
           <span className="block min-w-0">
-            {/*
-             * 始めた年は、トランプの数字のように右上の角に置く。◆ と同じ行なので名前とは重ならない。
-             * 名前が長く折り返しても隠れない（下に書くと、吹き出しの裏に押し出される）
-             */}
+            {/* 年は右上の角に置く。下に書くと、名前が折り返したときに吹き出しの裏へ押し出される */}
             <span
               aria-hidden="true"
               className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
@@ -126,11 +105,7 @@ function ActivitiesPanel() {
   );
 }
 
-/**
- * スマホでは名前を見せた 44px 以上のボタンを 2 列に並べる（指で押せる大きさ）。
- * 広い画面ではアイコンのカードにして、名前はホバーとキーボードのフォーカスで吹き出しに出す。
- * title だとキーボードでは出ないため
- */
+/** 広い画面ではアイコンだけにし、名前はホバーとフォーカスで出す（title だとキーボードで出ない） */
 const SOCIAL =
   "group relative flex h-12 items-center gap-3 rounded-2xl px-4 text-sm transition-[background-color,scale] duration-(--duration-fast) ease-out hover:scale-105 lg:size-12 lg:justify-center lg:gap-0 lg:px-0";
 
@@ -155,17 +130,14 @@ function SocialsPanel() {
           target="_blank"
           rel="noopener noreferrer"
           style={peek(i)}
-          className={`${CARD} ${SOCIAL} w-[calc(50%-0.25rem)] hover:bg-surface-hover`}
+          className={`anim-peek-up ${SOCIAL} w-[calc(50%-0.25rem)] border border-line bg-surface hover:bg-surface-hover`}
         >
           <Icon className={isWide ? "w-9 shrink-0" : "size-5 shrink-0"} />
           <span className="lg:sr-only">{label}</span>
           <Tooltip>{label}</Tooltip>
         </a>
       ))}
-      {/*
-       * Contact は新しいタブで開く。会話の途中で連絡先を見に行っても、ここに戻れば会話が残っている。
-       * クリック音はサイト全体の仕組み（押せるものの pointerdown）で鳴る
-       */}
+      {/* 新しいタブで開き、戻れば会話が残っているようにする */}
       <a
         href="/contact"
         target="_blank"
@@ -185,15 +157,12 @@ function SocialsPanel() {
   );
 }
 
-/** 会話を飛ばして、一覧でまとめて読む */
 function Summary() {
   return (
     <div className="anim-stagger mx-auto w-full max-w-300 px-5 pt-10 md:pt-14">
-      {/* 広い画面では Skills と Activities を並べる。タブレットより狭いと縦に積む */}
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <section>
           <SectionHeading eyebrow="できること">Skills</SectionHeading>
-          {/* 技術名は並べない。何ができるかを、見出しと 1 文で伝える */}
           <ul className="mt-5 flex flex-col gap-5">
             {SKILLS.map(({ title, description }) => (
               <li key={title} className="flex gap-2.5">
@@ -204,7 +173,7 @@ function Summary() {
                   <span className="size-1.5 rounded-full bg-accent" />
                 </span>
                 <div>
-                  {/* 見出しは Activities の名前と同じ大きさにそろえ、左右の列の高さを合わせる */}
+                  {/* Activities の名前と同じ大きさにして、左右の列の高さをそろえる */}
                   <h3 className="font-bold text-foreground-strong text-sm md:text-base">
                     <Phrases text={title} />
                   </h3>

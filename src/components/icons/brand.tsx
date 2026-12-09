@@ -120,11 +120,7 @@ export function Brand42({ className }: BrandIconProps) {
   );
 }
 
-/**
- * TECH.C. のマーク。配布されているのはラスターだけなので画像で出す。
- * apple-touch-icon から、下の「TECH.C.」の文字を除いた格子の部分だけを切り出している
- * （小さく出すと文字は読めないため）
- */
+/** TECH.C. のマーク。ラスターしかないので、apple-touch-icon から文字を除いた格子だけを切り出した */
 export function BrandTechC({ className }: BrandIconProps) {
   return (
     <Image

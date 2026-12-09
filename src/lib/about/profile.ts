@@ -1,11 +1,5 @@
 import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
 
-/**
- * About の会話と「まとめて読む」の両方で使う、プロフィールの事実。
- * About は頻繁に書き換えないページにしたいので、使える技術の一覧ではなく
- * 「何ができるか」を、実際の経験から言える範囲で書く
- */
-
 type Skill = {
   title: string;
   /** 見出しにない内容を足すときだけ書く */
@@ -14,7 +8,6 @@ type Skill = {
 
 export const SKILLS: Skill[] = [
   {
-    // 見出しで言い切れているので説明は付けない
     title: "Web プロダクトの設計・開発・運用",
   },
   {
@@ -29,7 +22,7 @@ export const SKILLS: Skill[] = [
   },
 ];
 
-/** 重要度順。時系列ではない。どれも今も続いている */
+/** 重要度順。時系列ではない */
 export const ACTIVITIES = [
   {
     name: "Yamada UI",
