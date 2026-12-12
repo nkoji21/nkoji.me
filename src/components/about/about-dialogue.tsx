@@ -132,20 +132,6 @@ function TypedLine({ phrases, count }: { phrases: string[]; count: number }) {
 const REPLY =
   "min-h-11 rounded-2xl rounded-br-sm px-4 font-bold text-sm transition-[background-color,scale,opacity] duration-(--duration-fast) ease-out active:scale-97 lg:min-h-9";
 
-function Expanding({ children }: { children: ReactNode }) {
-  const [ref, height] = useContentHeight<HTMLDivElement>();
-  return (
-    <div
-      style={{ height }}
-      className="-mx-1 overflow-clip px-1 transition-[height] duration-(--duration-slow) ease-in-out"
-    >
-      <div ref={ref} className="pb-1">
-        {children}
-      </div>
-    </div>
-  );
-}
-
 export function AboutDialogue({
   opening,
   returning,
@@ -286,9 +272,8 @@ export function AboutDialogue({
     ...others.filter((topic) => !heard.has(topic.id)),
     ...others.filter((topic) => heard.has(topic.id)),
   ];
-  const first = ordered.slice(0, SUGGESTED);
-  const added = ordered.slice(SUGGESTED);
-  const hasMore = added.length > 0;
+  const offered = isExpanded ? ordered : ordered.slice(0, SUGGESTED);
+  const hasMore = offered.length < ordered.length;
 
   function choose(topic: DialogueTopic, fromKeyboard: boolean) {
     if (isChoiceLeaving) return;
@@ -550,66 +535,48 @@ export function AboutDialogue({
                       aria-label="聞きたいこと"
                       onKeyDown={moveFocus}
                       inert={isChoiceLeaving || !areChoicesReady}
-                      className={`flex flex-col items-end gap-2 px-1 pt-3 pb-1 lg:gap-1.5 transition-opacity duration-(--duration-fast) ease-out ${isChoiceLeaving ? "opacity-0" : ""}`}
+                      className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 lg:gap-1.5 transition-opacity duration-(--duration-fast) ease-out ${isChoiceLeaving ? "opacity-0" : ""}`}
                     >
-                      {first.map((topic, i) => (
-                        <li
-                          key={topic.id}
-                          className="anim-choice-in"
-                          style={{ "--i": i } as CSSProperties}
-                        >
-                          {topicButton(topic)}
-                        </li>
-                      ))}
+                      {offered.map((topic, i) => {
+                        const isAdded = i >= SUGGESTED;
+                        return (
+                          <li
+                            key={topic.id}
+                            className="anim-choice-in"
+                            style={
+                              {
+                                "--i": isAdded ? i - SUGGESTED : i,
+                              } as CSSProperties
+                            }
+                            inert={isAdded && isAdding}
+                          >
+                            {topicButton(topic, isAdded)}
+                          </li>
+                        );
+                      })}
 
                       {hasMore ? (
                         <li
-                          className="anim-choice-in self-stretch"
-                          style={{ "--i": first.length } as CSSProperties}
+                          className="anim-choice-in"
+                          style={{ "--i": offered.length } as CSSProperties}
+                          inert={isAskingMore}
                         >
-                          <Expanding>
-                            {isExpanded ? (
-                              <ul
-                                aria-label="ほかの話題"
-                                className="flex flex-col items-end gap-2 lg:gap-1.5"
-                              >
-                                {added.map((topic, i) => (
-                                  <li
-                                    key={topic.id}
-                                    className="anim-choice-in"
-                                    style={{ "--i": i } as CSSProperties}
-                                    inert={isAdding}
-                                  >
-                                    {topicButton(topic, true)}
-                                  </li>
-                                ))}
-                              </ul>
-                            ) : (
-                              <div
-                                className="flex justify-end"
-                                inert={isAskingMore}
-                              >
-                                <button
-                                  type="button"
-                                  data-hover-sound
-                                  onClick={(event) =>
-                                    askMore(event.detail === 0)
-                                  }
-                                  className={`${REPLY} border border-accent bg-surface text-accent hover:bg-surface-hover ${isAskingMore ? "opacity-50" : ""}`}
-                                >
-                                  {more.choice}
-                                </button>
-                              </div>
-                            )}
-                          </Expanding>
+                          <button
+                            type="button"
+                            data-hover-sound
+                            onClick={(event) => askMore(event.detail === 0)}
+                            className={`${REPLY} border border-accent bg-surface text-accent hover:bg-surface-hover ${isAskingMore ? "opacity-50" : ""}`}
+                          >
+                            {more.choice}
+                          </button>
                         </li>
                       ) : null}
 
                       {pinned.map((topic) => (
                         <li
                           key={topic.id}
-                          className="anim-choice-in"
-                          style={{ "--i": first.length + 1 } as CSSProperties}
+                          className="anim-choice-in flex basis-full justify-end"
+                          style={{ "--i": SUGGESTED + 1 } as CSSProperties}
                         >
                           {topicButton(topic)}
                         </li>
