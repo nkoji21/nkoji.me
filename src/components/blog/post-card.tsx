@@ -8,7 +8,7 @@ export function formatDate(date: string) {
 }
 
 /** 3 カラム → 2 カラム → 1 カラムで切り替わる一覧に合わせる */
-const CARD_SIZES = "(min-width: 64rem) 24rem, (min-width: 48rem) 50vw, 100vw";
+const CARD_SIZES = "(min-width: 64rem) 37rem, (min-width: 48rem) 77vw, 153vw";
 
 export function PostCard({ post }: { post: PostMeta }) {
   return (
