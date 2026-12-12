@@ -58,45 +58,71 @@ function SkillsPanel() {
   ));
 }
 
-function ActivitiesPanel() {
-  return ACTIVITIES.map(
-    ({ name, shortName, role, since, href, icon: Mark }, i) => (
-      <div key={name} data-index={i} style={slot(i)} className={SLOT}>
-        <a
-          href={href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-hover-sound
-          className={`${HAND_CARD} group flex items-center gap-3 hover:bg-surface-hover lg:block`}
-        >
-          <Mark className="size-6 shrink-0 object-contain lg:mb-2 lg:size-5" />
-          <span className="block min-w-0">
+type HandLinkProps = {
+  index: number;
+  order?: number;
+  name: string;
+  shortName?: string;
+  role: string;
+  since?: string;
+  href: string;
+  icon: (props: { className?: string }) => React.JSX.Element;
+};
+
+function HandLink({
+  index,
+  order = index,
+  name,
+  shortName,
+  role,
+  since,
+  href,
+  icon: Mark,
+}: HandLinkProps) {
+  return (
+    <div data-index={index} style={slot(order)} className={SLOT}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-hover-sound
+        className={`${HAND_CARD} group flex items-center gap-3 hover:bg-surface-hover lg:block`}
+      >
+        <Mark className="size-6 shrink-0 object-contain lg:mb-2 lg:size-5" />
+        <span className="block min-w-0">
+          {since ? (
             <span
               aria-hidden="true"
               className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
             >
               {since.slice(0, 4)}
             </span>
-            <span className="block font-bold text-foreground-strong text-sm leading-relaxed">
-              {shortName ? (
-                <>
-                  <span aria-hidden="true">{shortName}</span>
-                  <span className="sr-only">{name}</span>
-                </>
-              ) : (
-                <Phrases text={name} />
-              )}
-              <IconArrowUpRight className="ml-1 inline size-3.5 align-middle text-accent lg:size-3" />
-            </span>
-            <span className="mt-0.5 block text-xs">
-              {role}
-              <span className="sr-only">（{since} から）</span>
-            </span>
+          ) : null}
+          <span className="block font-bold text-foreground-strong text-sm leading-relaxed">
+            {shortName ? (
+              <>
+                <span aria-hidden="true">{shortName}</span>
+                <span className="sr-only">{name}</span>
+              </>
+            ) : (
+              <Phrases text={name} />
+            )}
+            <IconArrowUpRight className="ml-1 inline size-3.5 align-middle text-accent lg:size-3" />
           </span>
-        </a>
-      </div>
-    ),
+          <span className="mt-0.5 block text-xs">
+            {role}
+            {since ? <span className="sr-only">（{since} から）</span> : null}
+          </span>
+        </span>
+      </a>
+    </div>
   );
+}
+
+function ActivitiesPanel() {
+  return ACTIVITIES.map((activity, i) => (
+    <HandLink key={activity.name} index={i} {...activity} />
+  ));
 }
 
 const SOCIAL =
