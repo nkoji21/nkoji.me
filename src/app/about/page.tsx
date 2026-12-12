@@ -6,7 +6,7 @@ import { SOCIAL_LINKS, SocialTiles } from "@/components/layout/social-links";
 import { Phrases } from "@/components/ui/phrases";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { DIALOGUE, type ScriptLine } from "@/lib/about/dialogue";
-import { ACTIVITIES, SKILLS } from "@/lib/about/profile";
+import { ACTIVITIES, BOOKSHELF, SKILLS } from "@/lib/about/profile";
 import { splitPhrases } from "@/lib/phrases";
 
 export const metadata: Metadata = {
@@ -123,6 +123,10 @@ function ActivitiesPanel() {
   return ACTIVITIES.map((activity, i) => (
     <HandLink key={activity.name} index={i} {...activity} />
   ));
+}
+
+function BooksPanel() {
+  return <HandLink index={1} order={0} {...BOOKSHELF} />;
 }
 
 const SOCIAL =
@@ -272,6 +276,7 @@ export default function AboutPage() {
           panels={{
             skills: <SkillsPanel />,
             activities: <ActivitiesPanel />,
+            books: <BooksPanel />,
             socials: <SocialsPanel />,
           }}
           summary={<Summary />}
