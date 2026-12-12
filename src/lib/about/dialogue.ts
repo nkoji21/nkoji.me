@@ -1,4 +1,4 @@
-export type TopicPanel = "skills" | "activities" | "socials" | "none";
+export type TopicPanel = "skills" | "activities" | "books" | "socials" | "none";
 
 export type ScriptLine = string | { text: string; card: number };
 
@@ -101,6 +101,18 @@ export const DIALOGUE = {
         "どういうことを考えて、どんな気持ちでこの歌詞を書いたんだろう、とか。",
         "人が何を考えているのか、どんな気持ちなのかを知ることが好きなんだと思う。",
         "言葉にメロディがついて、それが誰かの気持ちに届くって、なんかいいよね。",
+      ],
+    },
+    {
+      id: "books",
+      choice: "どんな本を読むの？",
+      panel: "books",
+      lines: [
+        "技術書をよく読むよ〜！",
+        {
+          text: "読んだ本はブクログの本棚に並べてるから、よかったら覗いてみてね！！",
+          card: 1,
+        },
       ],
     },
     {

@@ -1,3 +1,4 @@
+import { IconBooks } from "@/components/icons";
 import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
 
 type Skill = {
@@ -45,3 +46,10 @@ export const ACTIVITIES = [
     icon: BrandTechC,
   },
 ];
+
+export const BOOKSHELF = {
+  name: "ブクログ",
+  role: "読んだ本の本棚",
+  href: "https://booklog.jp/users/nkoji21",
+  icon: IconBooks,
+};
