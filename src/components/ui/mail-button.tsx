@@ -8,7 +8,9 @@ import { playSound } from "@/lib/sound";
  * mailto: を href に書くとスパムボットに収集されるため。
  */
 const USER = "nka21dev";
+const TAG = "site";
 const DOMAIN = "gmail.com";
+const SUBJECT = "nkoji.me からのお問い合わせ";
 
 export function MailButton() {
   return (
@@ -17,7 +19,8 @@ export function MailButton() {
       data-hover-sound
       onClick={() => {
         playSound("click");
-        window.location.href = `mailto:${USER}@${DOMAIN}`;
+        const address = `${encodeURIComponent(`${USER}+${TAG}`)}@${DOMAIN}`;
+        window.location.href = `mailto:${address}?subject=${encodeURIComponent(SUBJECT)}`;
       }}
       className="inline-flex w-full items-center justify-center gap-3.5 rounded-xl bg-accent py-4 font-bold text-on-accent transition-[background-color,transform] duration-fast ease-out hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:scale-97"
     >
