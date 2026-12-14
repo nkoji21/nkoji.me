@@ -1,22 +1,16 @@
 import type { Metadata } from "next";
-import { M_PLUS_1, Titan_One } from "next/font/google";
+import localFont from "next/font/local";
 import { HeaderBar } from "@/components/layout/header-bar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LeaveReset } from "@/components/ui/leave-reset";
+import "@fontsource-variable/m-plus-1/wght.css";
 import "./globals.css";
 import { SITE_URL } from "@/lib/site";
 
-const mplus = M_PLUS_1({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-mplus",
-});
-
-const titanOne = Titan_One({
+const titanOne = localFont({
+  src: "../../node_modules/@fontsource/titan-one/files/titan-one-latin-400-normal.woff2",
   weight: "400",
-  subsets: ["latin"],
   display: "swap",
   variable: "--font-titan-one",
 });
@@ -56,7 +50,7 @@ export default function RootLayout({
 }>) {
   return (
     // フォント変数は html に置く。Tailwind の preflight が html で参照するため
-    <html lang="ja" className={`${mplus.variable} ${titanOne.variable}`}>
+    <html lang="ja" className={titanOne.variable}>
       <body className="flex min-h-dvh flex-col">
         <HeaderBar>
           <SiteHeader />
