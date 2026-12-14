@@ -6,7 +6,7 @@ import { IconX } from "@/components/icons";
 import { playSound } from "@/lib/sound";
 
 /** 本文の幅いっぱいには広げず、読みやすい大きさに抑える */
-const MAX_WIDTH = 420;
+const MAX_WIDTH = 560;
 
 /**
  * 本文中の画像。width/height は rehype-image-size が実寸を入れる。
