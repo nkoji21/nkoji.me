@@ -791,8 +791,20 @@
       line-height: 1.7;
     }
 
+    & h4 {
+      margin-top: 2rem;
+      color: var(--color-foreground-strong);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
     & :is(h2, h3) + * {
       margin-top: 1rem;
+    }
+
+    & h4 + * {
+      margin-top: 0.75rem;
     }
 
     /* ふだんは点線の下線。カーソルを合わせると色が濃くなり、実線に変わる */

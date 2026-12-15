@@ -1,15 +1,17 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
 
+const HEADINGS = new Set(["h2", "h3", "h4"]);
+
 /**
- * 本文の見出し（h2・h3）に、リンクをコピーするボタン（heading-link）を足す。
+ * 本文の見出し（h2〜h4）に、リンクをコピーするボタン（heading-link）を足す。
  * ボタンは見出しを基準に左の余白へ出すので、見出しを relative と group にしておく。
  * rehype-slug が付けた id を使うので、それより後に置くこと
  */
 export function rehypeHeadingLink() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element) => {
-      if (node.tagName !== "h2" && node.tagName !== "h3") return;
+      if (!HEADINGS.has(node.tagName)) return;
 
       const id = node.properties.id;
       if (typeof id !== "string") return;

@@ -3,7 +3,7 @@ import { SKIP, visit } from "unist-util-visit";
 import { splitPhrases } from "@/lib/phrases";
 
 /** 見出し。短いので、どの幅でも文節の切れ目でだけ折り返す */
-const HEADINGS = new Set(["h2", "h3"]);
+const HEADINGS = new Set(["h2", "h3", "h4"]);
 
 /**
  * 段落など。1 行が 28 字ほどのモバイルで文節でしか折り返せないと、
