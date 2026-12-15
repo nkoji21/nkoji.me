@@ -24,6 +24,7 @@ import { rehypePhrases } from "./rehype-phrases";
 import { rehypeTableScroll } from "./rehype-table-scroll";
 import { remarkCallout } from "./remark-callout";
 import { remarkQuiz } from "./remark-quiz";
+import { remarkTableCaption } from "./remark-table-caption";
 import { remarkTweet } from "./remark-tweet";
 
 export async function renderMarkdown(body: string) {
@@ -33,8 +34,9 @@ export async function renderMarkdown(body: string) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkDirective)
-    // :::quiz を先に要素へ変え、remark-callout に元の文字へ戻されないようにする
+    // :::quiz と :::table を先に要素へ変え、remark-callout に元の文字へ戻されないようにする
     .use(remarkQuiz)
+    .use(remarkTableCaption)
     // 戻した文字の改行も remark-breaks に拾わせたいので、それより前に置く
     .use(remarkCallout)
     // 記事は意味の切れ目で改行して書くので、改行をそのまま保つ（content/blog/_README.md の「改行」）

@@ -791,8 +791,20 @@
       line-height: 1.7;
     }
 
+    & h4 {
+      margin-top: 2rem;
+      color: var(--color-foreground-strong);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.8;
+    }
+
     & :is(h2, h3) + * {
       margin-top: 1rem;
+    }
+
+    & h4 + * {
+      margin-top: 0.75rem;
     }
 
     /* ふだんは点線の下線。カーソルを合わせると色が濃くなり、実線に変わる */
@@ -1040,6 +1052,25 @@
       background: var(--color-surface);
     }
 
+    & .table-figure {
+      overflow: hidden;
+      border: 1px solid var(--color-line);
+      border-radius: 0.75rem;
+      background: var(--color-surface);
+
+      & .table-scroll {
+        border: none;
+        border-radius: 0;
+      }
+
+      & figcaption {
+        padding: 0.75rem 1rem;
+        color: var(--color-foreground-strong);
+        font-weight: 700;
+        line-height: 1.6;
+      }
+    }
+
     & table {
       width: 100%;
       font-size: 0.9375rem;
@@ -1055,8 +1086,11 @@
     }
 
     & th {
+      background: var(--color-background-hover);
+      padding-block: 0.375rem;
       color: var(--color-foreground-strong);
       font-weight: 700;
+      font-size: 0.875rem;
       white-space: nowrap;
     }
 
@@ -1073,6 +1107,10 @@
     & .table-scroll :not(pre) > code {
       background: var(--color-background);
       white-space: nowrap;
+    }
+
+    & .table-scroll th code {
+      background: var(--color-surface);
     }
 
     & img {

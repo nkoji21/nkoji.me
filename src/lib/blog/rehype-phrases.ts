@@ -3,13 +3,16 @@ import { SKIP, visit } from "unist-util-visit";
 import { splitPhrases } from "@/lib/phrases";
 
 /** 見出し。短いので、どの幅でも文節の切れ目でだけ折り返す */
-const HEADINGS = new Set(["h2", "h3"]);
+const HEADINGS = new Set(["h2", "h3", "h4"]);
 
 /**
  * 段落など。1 行が 28 字ほどのモバイルで文節でしか折り返せないと、
  * 行末の空きが目立ち行も増えたので、本文の幅が広い md 以上だけにする
  */
-const BLOCKS = new Set(["p", "li", "th", "td", "figcaption"]);
+const BLOCKS = new Set(["p", "li", "figcaption"]);
+
+/** 表のセル。モバイルでは列を文節より狭くせず、入りきらない分は横に流す */
+const CELLS = new Set(["th", "td"]);
 
 /** 中の文字を分けない要素。コードは 1 文字ずつ意味があり、文節で区切れない */
 const UNTOUCHED = new Set(["code", "pre", "kbd", "samp", "svg", "math"]);
@@ -50,14 +53,15 @@ export function rehypePhrases() {
     visit(tree, "element", (node: Element) => {
       if (UNTOUCHED.has(node.tagName)) return SKIP;
       const isHeading = HEADINGS.has(node.tagName);
-      if (!isHeading && !BLOCKS.has(node.tagName)) return;
+      const isCell = CELLS.has(node.tagName);
+      if (!isHeading && !isCell && !BLOCKS.has(node.tagName)) return;
 
       splitChildren(node);
       const className = node.properties.className;
       node.properties.className = [
         ...(Array.isArray(className) ? className : []),
-        isHeading ? "break-keep" : "md:break-keep",
-        "wrap-anywhere",
+        isHeading || isCell ? "break-keep" : "md:break-keep",
+        isCell ? "md:wrap-anywhere" : "wrap-anywhere",
       ];
       // 中はもう分けたので、入れ子の li や p をもう一度分けない
       return SKIP;
