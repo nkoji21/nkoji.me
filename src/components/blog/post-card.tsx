@@ -23,12 +23,8 @@ export function PostCard({ post }: { post: PostMeta }) {
             alt=""
             fill
             sizes={CARD_SIZES}
-            /*
-             * 枠は動かさず中の画像だけ寄る。はみ出しは overflow で切る。
-             * 序盤で一気に寄ってから減速しきる ease-settle にして、
-             * 止まる瞬間に速度が残らないようにする（急に止まって見えない）
-             */
-            className="object-cover transition-transform duration-1000 ease-settle group-hover:scale-109"
+            /* 枠は動かさず中の画像だけ寄る。はみ出しは overflow で切る */
+            className="object-cover transition-transform duration-(--duration-slow) ease-out group-hover:scale-105"
           />
         ) : (
           <span className="text-xs">画像</span>
