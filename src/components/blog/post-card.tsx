@@ -14,7 +14,7 @@ export function PostCard({ post }: { post: PostMeta }) {
   return (
     <SoundLink
       href={`/blog/${post.slug}`}
-      className="group flex flex-col gap-3 active:scale-99"
+      className="group flex flex-col gap-3 transition-transform duration-(--duration-fast) ease-out active:scale-99"
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-surface">
         {post.image ? (
