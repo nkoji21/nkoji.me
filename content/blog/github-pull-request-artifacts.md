@@ -26,7 +26,7 @@ description: Pull Request Artifactsを実際に使ってみて、PRのDescriptio
 
 フロントエンドの開発では、PRのDescriptionにUIの変更前後のスクリーンショットや、動作確認時に撮影した動画を添付することがあります。
 
-2026年9月1日には、GitHub CLI v2.99.0で `--attach` フラグが追加され、CLIからも画像や動画を添付できるようになりました。
+この添付は、CLIからもできるようになりました。2026年9月1日に、GitHub CLI v2.99.0で `--attach` フラグが追加されています。
 
 [GitHub CLI: Media in issues, pull requests, and comments](https://blog.github.com/changelog/2026-09-01-github-cli-media-in-issues-pull-requests-and-comments/)
 
