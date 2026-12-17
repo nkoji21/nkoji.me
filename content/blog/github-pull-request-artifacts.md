@@ -103,22 +103,9 @@ gh extension install github/gh-pr-artifact
 
 ### Markdown Artifactを公開する
 
-まずは簡単なMarkdownファイルを用意し、Artifactとして公開してみます。
+まずはMarkdownのArtifactを公開してみます。
 
-```bash
-gh pr-artifact publish \
-  https://github.com/nkoji21/nkoji.me/pull/61 \
-  --name verification-report \
-  --body-file /tmp/pr-artifact-report.md
-```
-
-今回は既にマージ済みの [PR #61](https://github.com/nkoji21/nkoji.me/pull/61) を指定してみたのですが、マージ済みのPRにも後からArtifactを公開できました！
-
-![マージ済みのPRに公開したMarkdown Artifact](/blog/github-pull-request-artifacts/merged-pr.png)
-
-Markdown Artifactには、`--attach` フラグを使って画像を添付することもできます。
-
-PR #61のDescriptionに掲載していたOGP画像の変更前後の比較を、Artifactとして公開してみました。
+[PR #61](https://github.com/nkoji21/nkoji.me/pull/61) のDescriptionに掲載していたOGP画像の変更前後の比較を、Markdownファイルにまとめました。画像は `--attach` フラグで添付できます。
 
 ```bash
 gh pr-artifact publish \
@@ -130,6 +117,8 @@ gh pr-artifact publish \
 ```
 
 ![Markdown ArtifactでOGP画像の変更前後を比較](/blog/github-pull-request-artifacts/markdown-artifact.png)
+
+PR #61は既にマージ済みだったのですが、マージ済みのPRにも後からArtifactを公開できました！
 
 ### HTML Artifactを公開する
 
