@@ -477,5 +477,6 @@ Artifactに掲載されたデモや計測結果から判断できる範囲は、
 - [Attaching files with GitHub CLI - GitHub Docs](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli)
 - [github/pr-artifacts-getting-started](https://github.com/github/pr-artifacts-getting-started)
 - [Pull request artifacts are now in public preview - GitHub Community](https://github.com/orgs/community/discussions/214960)
+- [azuさん（@azu_re）のポスト - X](https://x.com/azu_re/status/2133025575820546259)
 - [Reporters - Playwright](https://playwright.dev/docs/test-reporters)
 - [GitHub Copilotアプリ – エージェントネイティブなデスクトップ体験 - GitHubブログ](https://github.blog/jp/2026-06-04-github-copilot-app-the-agent-native-desktop-experience/)
