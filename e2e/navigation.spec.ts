@@ -28,5 +28,5 @@ test("ホームから Blog の記事を開ける", async ({ page }) => {
 test("古い URL の /works はホームの Activity へ移動する", async ({ page }) => {
   await page.goto("/works");
 
-  await expect(page).toHaveURL("/activity");
+  await expect(page).toHaveURL("/#activity");
 });
