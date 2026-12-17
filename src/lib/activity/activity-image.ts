@@ -42,7 +42,7 @@ export async function resolveActivityImage({
 
   const deck = speakerDeckSlug(href);
   if (deck) {
-    const src = `${SPEAKERDECK_COVER_DIR}/${deck}.jpg`;
+    const src = `${SPEAKERDECK_COVER_DIR}/${deck}.webp`;
     try {
       return measure(src);
     } catch {
