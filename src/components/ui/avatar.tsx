@@ -11,8 +11,8 @@ export function Avatar({
     <ProtectedImage
       src="/na.webp"
       alt="nkoji"
-      width={256}
-      height={256}
+      width={512}
+      height={512}
       className={`rounded-full ${className ?? ""}`}
       style={style}
     />
