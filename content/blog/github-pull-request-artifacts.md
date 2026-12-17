@@ -94,7 +94,7 @@ GitHub ActionsにもArtifactsという機能がありますが、今回紹介す
 
 GitHubの右上にあるプロフィールアイコンから `Feature preview` を開き、`Pull Request Artifacts` を有効にします。
 
-![Pull Request Artifactsの有効化](/blog/github-pull-request-artifacts/feature-preview.png)
+![Pull Request Artifactsの有効化](/blog/github-pull-request-artifacts/feature-preview.webp)
 
 GitHub CLIからArtifactを公開するために、拡張機能の `gh-pr-artifact` をインストールします。
 
@@ -117,7 +117,7 @@ gh pr-artifact publish \
   --attach ./after.png
 ```
 
-![Markdown ArtifactでOGP画像の変更前後を比較](/blog/github-pull-request-artifacts/markdown-artifact.png)
+![Markdown ArtifactでOGP画像の変更前後を比較](/blog/github-pull-request-artifacts/markdown-artifact.webp)
 
 PR #61は既にマージ済みだったのですが、マージ済みのPRにも後からArtifactを公開できました！
 
@@ -135,7 +135,7 @@ gh pr-artifact publish \
   ogp-interactive.html
 ```
 
-![HTML ArtifactでOGP画像の変更前後をスライダーで比較](/blog/github-pull-request-artifacts/html-artifact.png)
+![HTML ArtifactでOGP画像の変更前後をスライダーで比較](/blog/github-pull-request-artifacts/html-artifact.webp)
 
 #### HTML ArtifactでのJavaScriptの実行
 
@@ -231,7 +231,7 @@ Artifactを公開するステップを抜粋すると、以下のようになり
 PRのHEADコミットをチェックアウトしてテストを実行し、そのコミットを `--commit` フラグで指定しています。
 テストの実行中に新しいコミットがpushされた場合でも、実際にテストしたコミットにレポートを紐づけるためです。
 
-![GitHub Actionsから公開されたMarkdown形式のテストレポート](/blog/github-pull-request-artifacts/playwright-markdown-artifact.png)
+![GitHub Actionsから公開されたMarkdown形式のテストレポート](/blog/github-pull-request-artifacts/playwright-markdown-artifact.webp)
 
 https://github.com/nkoji21/nkoji.me/pull/84/artifacts/2
 
@@ -249,9 +249,9 @@ GitHub Actionsでは、デフォルトでは前のステップや依存するジ
 
 実際にテストを1件失敗させてみました。
 
-![テスト失敗時に公開されたMarkdown Artifact](/blog/github-pull-request-artifacts/playwright-failed-artifact.png)
+![テスト失敗時に公開されたMarkdown Artifact](/blog/github-pull-request-artifacts/playwright-failed-artifact.webp)
 
-![失敗したテストのエラー詳細](/blog/github-pull-request-artifacts/playwright-error-detail.png)
+![失敗したテストのエラー詳細](/blog/github-pull-request-artifacts/playwright-error-detail.webp)
 
 テストを実行するジョブは失敗、Artifactを公開するジョブは成功となり、テストの失敗を成功として扱うことなくレポートを公開できました。
 
@@ -306,7 +306,7 @@ GitHub Actionsのステップやジョブの実行条件については、公式
 
 また、個人的に便利だと感じたのが、Artifactとコミットを紐づけられる点です。
 
-![最新のコミットから3コミット前のArtifact](/blog/github-pull-request-artifacts/artifact-commit.png)
+![最新のコミットから3コミット前のArtifact](/blog/github-pull-request-artifacts/artifact-commit.webp)
 
 実際に [PR #82](https://github.com/nkoji21/nkoji.me/pull/82/artifacts) で古いコミットを指定してArtifactを公開してみたところ、`3 commits behind` と表示されました。
 
