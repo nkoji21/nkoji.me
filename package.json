@@ -47,6 +47,7 @@
     "babel-plugin-react-compiler": "1.0.0",
     "lefthook": "^2.1.10",
     "mdast-util-directive": "^3.2.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

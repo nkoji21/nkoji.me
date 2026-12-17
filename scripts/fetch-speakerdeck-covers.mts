@@ -5,8 +5,9 @@
  * 一度保存してコミットする。すでにある表紙は取り直さない（取り直すときは消してから）
  */
 import { existsSync } from "node:fs";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir } from "node:fs/promises";
 import path from "node:path";
+import sharp from "sharp";
 import {
   ACTIVITIES,
   SPEAKERDECK_COVER_DIR,
@@ -34,7 +35,7 @@ for (const { href } of ACTIVITIES) {
   const slug = href ? speakerDeckSlug(href) : null;
   if (!href || !slug) continue;
 
-  const file = path.join(outDir, `${slug}.jpg`);
+  const file = path.join(outDir, `${slug}.webp`);
   if (existsSync(file)) {
     console.log(`skip  ${slug}`);
     continue;
@@ -48,6 +49,8 @@ for (const { href } of ACTIVITIES) {
   const image = await fetch(ogImage);
   if (!image.ok)
     throw new Error(`${ogImage} を読めませんでした（${image.status}）`);
-  await writeFile(file, Buffer.from(await image.arrayBuffer()));
+  await sharp(Buffer.from(await image.arrayBuffer()))
+    .webp({ quality: 85, effort: 6 })
+    .toFile(file);
   console.log(`saved ${slug}`);
 }
