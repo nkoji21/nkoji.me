@@ -3,6 +3,7 @@ title: GitHubの新機能「Pull Request Artifacts」を使ってみた
 date: 2026-12-16
 topic: GitHub
 draft: false
+image: /blog/github-pull-request-artifacts/cover.webp
 description: Pull Request Artifactsを実際に使ってみて、PRのDescriptionとの使い分けや活用方法を考えてみました。
 ---
 
