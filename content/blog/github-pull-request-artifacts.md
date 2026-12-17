@@ -14,7 +14,7 @@ description: Pull Request Artifactsを実際に使ってみて、PRのDescriptio
 
 個人的に気になったのが、HTMLを使ってPR上でインタラクティブなレポートを閲覧できるという点ですね。
 
-![スライダーを操作してUIの変更前後を比較する様子](/blog/github-pull-request-artifacts/ui-comparison.png)
+![スライダーを操作してUIの変更前後を比較する様子](/blog/github-pull-request-artifacts/ui-comparison.gif)
 
 今回は、実際にPull Request Artifactsを使いながら、普段の開発やコードレビューにどう活用できるのかを見ていきましょー！！
 
