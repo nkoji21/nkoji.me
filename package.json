@@ -11,6 +11,7 @@
     "format": "biome format --write",
     "typecheck": "tsc --noEmit",
     "test:e2e": "playwright test",
+    "test:e2e:report": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/create-e2e-report.mts test-results/results.json test-results/report.md",
     "activity:covers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-speakerdeck-covers.mts",
     "prepare": "lefthook install"
   },
