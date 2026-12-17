@@ -3,6 +3,7 @@ title: GitHubの新機能「Pull Request Artifacts」を使ってみた
 date: 2026-12-16
 topic: GitHub
 draft: false
+image: /blog/github-pull-request-artifacts/cover.webp
 description: Pull Request Artifactsを実際に使ってみて、PRのDescriptionとの使い分けや活用方法を考えてみました。
 ---
 
@@ -93,7 +94,7 @@ GitHub ActionsにもArtifactsという機能がありますが、今回紹介す
 
 GitHubの右上にあるプロフィールアイコンから `Feature preview` を開き、`Pull Request Artifacts` を有効にします。
 
-![Pull Request Artifactsの有効化](/blog/github-pull-request-artifacts/feature-preview.png)
+![Pull Request Artifactsの有効化](/blog/github-pull-request-artifacts/feature-preview.webp)
 
 GitHub CLIからArtifactを公開するために、拡張機能の `gh-pr-artifact` をインストールします。
 
@@ -116,7 +117,7 @@ gh pr-artifact publish \
   --attach ./after.png
 ```
 
-![Markdown ArtifactでOGP画像の変更前後を比較](/blog/github-pull-request-artifacts/markdown-artifact.png)
+![Markdown ArtifactでOGP画像の変更前後を比較](/blog/github-pull-request-artifacts/markdown-artifact.webp)
 
 PR #61は既にマージ済みだったのですが、マージ済みのPRにも後からArtifactを公開できました！
 
@@ -134,7 +135,7 @@ gh pr-artifact publish \
   ogp-interactive.html
 ```
 
-![HTML ArtifactでOGP画像の変更前後をスライダーで比較](/blog/github-pull-request-artifacts/html-artifact.png)
+![HTML ArtifactでOGP画像の変更前後をスライダーで比較](/blog/github-pull-request-artifacts/html-artifact.webp)
 
 #### HTML ArtifactでのJavaScriptの実行
 
@@ -153,7 +154,7 @@ gh pr-artifact publish \
 
 ちなみに、[GitHub公式のHTMLレポート生成処理](https://github.com/github/pr-artifacts-getting-started/blob/main/recipes/visual-diff-report/render-html.mjs)でも、`oninput` や `onclick` 属性を使ってイベント処理を実装していました。
 
-同様の現象は [GitHub Community](https://github.com/orgs/community/discussions/214960) でも報告されていますが、現時点では意図された仕様なのか不具合なのかは分かっていません。
+同様の現象は [GitHub Community](https://github.com/orgs/community/discussions/214960#discussioncomment-20440771) でも報告されていますが、現時点では意図された仕様なのか不具合なのかは分かっていません。
 
 また、azuさんがHTML Artifactの実行環境やファイルサイズの制約についても検証されているので、気になる方はこちらも参考にしてみてください。
 
@@ -197,6 +198,8 @@ https://github.com/nkoji21/nkoji.me/pull/84
 
 実際に試してみたところ、Artifactの公開自体には成功したものの、GitHub上のプレビューは真っ白になってしまいました。
 
+先ほどのスライダーと同じく、`<script>` タグ内のJavaScriptが実行されなかったようですね。
+
 そこで、[JSON Reporter](https://playwright.dev/docs/test-reporters#json-reporter) を併用し、以下のような構成にしてみました。
 
 - HTMLレポートはWorkflow Artifactsに保存する
@@ -228,7 +231,7 @@ Artifactを公開するステップを抜粋すると、以下のようになり
 PRのHEADコミットをチェックアウトしてテストを実行し、そのコミットを `--commit` フラグで指定しています。
 テストの実行中に新しいコミットがpushされた場合でも、実際にテストしたコミットにレポートを紐づけるためです。
 
-![GitHub Actionsから公開されたMarkdown形式のテストレポート](/blog/github-pull-request-artifacts/playwright-markdown-artifact.png)
+![GitHub Actionsから公開されたMarkdown形式のテストレポート](/blog/github-pull-request-artifacts/playwright-markdown-artifact.webp)
 
 https://github.com/nkoji21/nkoji.me/pull/84/artifacts/2
 
@@ -246,9 +249,9 @@ GitHub Actionsでは、デフォルトでは前のステップや依存するジ
 
 実際にテストを1件失敗させてみました。
 
-![テスト失敗時に公開されたMarkdown Artifact](/blog/github-pull-request-artifacts/playwright-failed-artifact.png)
+![テスト失敗時に公開されたMarkdown Artifact](/blog/github-pull-request-artifacts/playwright-failed-artifact.webp)
 
-![失敗したテストのエラー詳細](/blog/github-pull-request-artifacts/playwright-error-detail.png)
+![失敗したテストのエラー詳細](/blog/github-pull-request-artifacts/playwright-error-detail.webp)
 
 テストを実行するジョブは失敗、Artifactを公開するジョブは成功となり、テストの失敗を成功として扱うことなくレポートを公開できました。
 
@@ -285,21 +288,25 @@ GitHub Actionsのステップやジョブの実行条件については、公式
 
 ### PRのDescriptionではダメなのか？
 
-ここまでいろいろと検証してきましたが、正直なところ、PRのDescriptionで良くない？と思う場面も多かったですw
+ここまでいろいろと検証してきましたが、正直なところ、PRのDescriptionで良くない？と思う場面も多かったです。
 
 例えば、今回検証したOGP画像の変更前後の比較であれば、Descriptionに画像を2枚並べておくだけでも十分だと思います。
 
 変更の背景や目的を読みながら、そのまま変更前後の画像を確認できる方が、レビュアーにとっても自然ではないでしょうか？
 
-実際に、[GitHub Community](https://github.com/orgs/community/discussions/214960)でも、普段OverviewやDescriptionを中心にレビューしているため、Artifactsタブを見落としてしまう可能性があるという意見や、Description内にArtifactを埋め込めるようにしてほしいという要望が寄せられています。
+実際に、[GitHub Community](https://github.com/orgs/community/discussions/214960#discussioncomment-20450318)でも、普段OverviewやDescriptionを中心にレビューしているため、Artifactsタブを見落としてしまう可能性があるという意見や、Description内にArtifactを埋め込めるようにしてほしいという要望が寄せられています。
 
-一方で、複数のチームが開発するモノレポを管理している方からは、共通のレポートを掲載する場所として期待する声もありました。
+> One ask: our reviewers live in the Overview tab and the PR description, so in practice we'd just miss the Artifacts tab during review. Could you add a way to show an artifact right in the PR description / Overview tab (for example, embedding one by name)?
+
+一方で、複数のチームが開発するモノレポを管理している方からは、[共通のレポートを掲載する場所として期待する声](https://github.com/orgs/community/discussions/214960#discussioncomment-20444737)もありました。
+
+> I maintain the core functionality of a mono-repo my company uses (many teams own different subparts). There are some core information about PRs that would be good to have a place for core reports and such to live, without needing everyone to individually opt in.
 
 確かに、複数のツールやエージェントがそれぞれ異なるレポートを生成・更新するような環境であれば、Descriptionを共同で編集するよりも、それぞれ独立したArtifactとして管理できる方が扱いやすそうです。
 
 また、個人的に便利だと感じたのが、Artifactとコミットを紐づけられる点です。
 
-![最新のコミットから3コミット前のArtifact](/blog/github-pull-request-artifacts/artifact-commit.png)
+![最新のコミットから3コミット前のArtifact](/blog/github-pull-request-artifacts/artifact-commit.webp)
 
 実際に [PR #82](https://github.com/nkoji21/nkoji.me/pull/82/artifacts) で古いコミットを指定してArtifactを公開してみたところ、`3 commits behind` と表示されました。
 
@@ -344,7 +351,7 @@ Artifactの生成を自動化する場合は、その生成にかかるコスト
 
 [GitHubの公式ドキュメント](https://docs.github.com/en/pull-requests/how-tos/review-pull-requests/adding-artifacts-to-a-pull-request#using-an-agent-with-github-mcp-server)でも、エージェントが実際に何を確認したのか、どのコミットを検証したのかを確認するように説明されています。
 
-レビューの負担を減らすために生成したレポートの妥当性を、さらにレビューする必要があるというのも、少し皮肉な話ですねw
+レビューを楽にするために作ったレポートを、またレビューする。なんだか本末転倒な気もします。
 
 **そのArtifactがあることで、レビュアーは何を判断しやすくなるのか。**
 
@@ -356,13 +363,11 @@ GitHubの新機能「Pull Request Artifacts」を実際に使ってみました�
 
 コーディングエージェントに変更内容に応じたインタラクティブなレポートを生成してもらえるのは、個人的にかなり面白かったです。
 
-ただ、普段の開発で頻繁に使うかと聞かれると、正直なところ、今の自分の開発ではあまり使わないかもしれません
+ただ、普段の開発で頻繁に使うかと聞かれると、正直なところ、今の自分の開発ではあまり使わないかもしれません。
 
 Descriptionへの画像や動画の添付で十分な場面も多いですし、HTMLの実行環境にもまだ制約があります。
 
-とはいえ、コーディングエージェントによってコードを生成するコストが下がっていく中で、生成されたコードを人間がどのように理解し、検証するのかという課題には興味があります。
-
-Pull Request Artifactsが今後どのように進化していくのか、引き続き注目していきたいと思います！
+とはいえ、Pull Request Artifactsが今後どのように進化していくのか、引き続き注目していきたいと思います！
 
 ## 理解度チェック
 
@@ -473,5 +478,6 @@ Artifactに掲載されたデモや計測結果から判断できる範囲は、
 - [Attaching files with GitHub CLI - GitHub Docs](https://docs.github.com/en/github-cli/github-cli/attaching-files-with-github-cli)
 - [github/pr-artifacts-getting-started](https://github.com/github/pr-artifacts-getting-started)
 - [Pull request artifacts are now in public preview - GitHub Community](https://github.com/orgs/community/discussions/214960)
+- [azuさん（@azu_re）のポスト - X](https://x.com/azu_re/status/2133025575820546259)
 - [Reporters - Playwright](https://playwright.dev/docs/test-reporters)
 - [GitHub Copilotアプリ – エージェントネイティブなデスクトップ体験 - GitHubブログ](https://github.blog/jp/2026-06-04-github-copilot-app-the-agent-native-desktop-experience/)
