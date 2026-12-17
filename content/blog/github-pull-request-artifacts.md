@@ -15,7 +15,7 @@ description: Pull Request Artifactsを実際に使ってみて、PRのDescriptio
 
 個人的に気になったのが、HTMLを使ってPR上でインタラクティブなレポートを閲覧できるという点ですね。
 
-![スライダーを操作してUIの変更前後を比較する様子](/blog/github-pull-request-artifacts/ui-comparison.gif)
+![スライダーを操作してUIの変更前後を比較する様子](/blog/github-pull-request-artifacts/ui-comparison.webp)
 
 今回は、実際にPull Request Artifactsを使いながら、普段の開発やコードレビューにどう活用できるのかを見ていきましょー！！
 
@@ -170,7 +170,7 @@ https://github.com/nkoji21/nkoji.me/pull/83
 
 Claude Codeが作成したHTML Artifactがこちらです！
 
-![変更前後のカードのホバーを、速さを切り替えながら比較できるHTML Artifact](/blog/github-pull-request-artifacts/agent-hover-comparison.gif)
+![変更前後のカードのホバーを、速さを切り替えながら比較できるHTML Artifact](/blog/github-pull-request-artifacts/agent-hover-comparison.webp)
 
 https://github.com/nkoji21/nkoji.me/pull/83/artifacts/1
 
