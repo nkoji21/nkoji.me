@@ -120,7 +120,7 @@ export function Brand42({ className }: BrandIconProps) {
 export function BrandTechC({ className }: BrandIconProps) {
   return (
     <Image
-      src="/about/activities/techc.png"
+      src="/about/activities/techc.webp"
       alt=""
       aria-hidden="true"
       width={86}
