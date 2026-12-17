@@ -197,6 +197,8 @@ https://github.com/nkoji21/nkoji.me/pull/84
 
 実際に試してみたところ、Artifactの公開自体には成功したものの、GitHub上のプレビューは真っ白になってしまいました。
 
+先ほどのスライダーと同じく、`<script>` タグ内のJavaScriptが実行されなかったようですね。
+
 そこで、[JSON Reporter](https://playwright.dev/docs/test-reporters#json-reporter) を併用し、以下のような構成にしてみました。
 
 - HTMLレポートはWorkflow Artifactsに保存する
