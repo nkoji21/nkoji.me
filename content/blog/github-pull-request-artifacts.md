@@ -153,7 +153,7 @@ gh pr-artifact publish \
 
 ちなみに、[GitHub公式のHTMLレポート生成処理](https://github.com/github/pr-artifacts-getting-started/blob/main/recipes/visual-diff-report/render-html.mjs)でも、`oninput` や `onclick` 属性を使ってイベント処理を実装していました。
 
-同様の現象は [GitHub Community](https://github.com/orgs/community/discussions/214960) でも報告されていますが、現時点では意図された仕様なのか不具合なのかは分かっていません。
+同様の現象は [GitHub Community](https://github.com/orgs/community/discussions/214960#discussioncomment-20440771) でも報告されていますが、現時点では意図された仕様なのか不具合なのかは分かっていません。
 
 また、azuさんがHTML Artifactの実行環境やファイルサイズの制約についても検証されているので、気になる方はこちらも参考にしてみてください。
 
@@ -293,9 +293,13 @@ GitHub Actionsのステップやジョブの実行条件については、公式
 
 変更の背景や目的を読みながら、そのまま変更前後の画像を確認できる方が、レビュアーにとっても自然ではないでしょうか？
 
-実際に、[GitHub Community](https://github.com/orgs/community/discussions/214960)でも、普段OverviewやDescriptionを中心にレビューしているため、Artifactsタブを見落としてしまう可能性があるという意見や、Description内にArtifactを埋め込めるようにしてほしいという要望が寄せられています。
+実際に、[GitHub Community](https://github.com/orgs/community/discussions/214960#discussioncomment-20450318)でも、普段OverviewやDescriptionを中心にレビューしているため、Artifactsタブを見落としてしまう可能性があるという意見や、Description内にArtifactを埋め込めるようにしてほしいという要望が寄せられています。
 
-一方で、複数のチームが開発するモノレポを管理している方からは、共通のレポートを掲載する場所として期待する声もありました。
+> One ask: our reviewers live in the Overview tab and the PR description, so in practice we'd just miss the Artifacts tab during review. Could you add a way to show an artifact right in the PR description / Overview tab (for example, embedding one by name)?
+
+一方で、複数のチームが開発するモノレポを管理している方からは、[共通のレポートを掲載する場所として期待する声](https://github.com/orgs/community/discussions/214960#discussioncomment-20444737)もありました。
+
+> I maintain the core functionality of a mono-repo my company uses (many teams own different subparts). There are some core information about PRs that would be good to have a place for core reports and such to live, without needing everyone to individually opt in.
 
 確かに、複数のツールやエージェントがそれぞれ異なるレポートを生成・更新するような環境であれば、Descriptionを共同で編集するよりも、それぞれ独立したArtifactとして管理できる方が扱いやすそうです。
 
