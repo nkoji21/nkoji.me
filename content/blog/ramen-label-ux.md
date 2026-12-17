@@ -3,6 +3,7 @@ title: ラーメン屋の調味料から考えるユーザー体験
 date: 2026-12-17
 topic: UX
 draft: true
+image: /blog/ramen-label-ux/cover.webp
 description: ラーメン屋の調味料のラベルを見ながら、あれこれ考えていた話。
 ---
 
