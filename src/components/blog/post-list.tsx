@@ -1,5 +1,4 @@
-import { usePageQuery } from "@void/react";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { PostCard } from "@/components/blog/post-card";
 import { IconMagnifyingGlass } from "@/components/icons";
 import { Dropdown, type DropdownOption } from "@/components/ui/dropdown";
@@ -27,10 +26,16 @@ function toOptions(
   ];
 }
 
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+const readTopic = () => new URLSearchParams(location.search).get("topic");
+
 export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
-  const { topic } = usePageQuery<{ topic?: string }>();
-  const known =
-    topic !== undefined && posts.some((post) => post.topic === topic);
+  const topic = useSyncExternalStore(subscribeToHistory, readTopic, () => null);
+  const known = topic !== null && posts.some((post) => post.topic === topic);
   return (
     <PostList
       key={known ? topic : ALL}
