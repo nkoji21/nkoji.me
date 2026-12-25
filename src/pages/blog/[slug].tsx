@@ -1,6 +1,7 @@
 import { ArticleBody } from "@/components/blog/article-body";
 import { AuthorCard } from "@/components/blog/author-card";
 import { BlogNav } from "@/components/blog/blog-nav";
+import { LikeButton } from "@/components/blog/like-button";
 import { formatDate } from "@/components/blog/post-card";
 import { PostNav } from "@/components/blog/post-nav";
 import { ShareButton } from "@/components/blog/share-button";
@@ -69,6 +70,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
 
         <div className="mt-8 flex flex-col gap-10">
           <div className="flex flex-wrap items-center gap-3">
+            <LikeButton key={meta.slug} slug={meta.slug} />
             <ShareButton title={meta.title} slug={meta.slug} />
             <a
               href={`${CONTENT_REPO_EDIT_BASE}/${meta.slug}.md`}
