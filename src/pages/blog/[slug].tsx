@@ -1,6 +1,7 @@
 import { ArticleBody } from "@/components/blog/article-body";
 import { AuthorCard } from "@/components/blog/author-card";
 import { BlogNav } from "@/components/blog/blog-nav";
+import { EditableArticle } from "@/components/blog/editable-article";
 import { LikeButton } from "@/components/blog/like-button";
 import { formatDate } from "@/components/blog/post-card";
 import { PostNav } from "@/components/blog/post-nav";
@@ -61,8 +62,12 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
             <TableOfContents items={toc} />
           </div>
 
-          <div className="prose mt-10">
-            <ArticleBody nodes={post.nodes} />
+          <div className="mt-10">
+            <EditableArticle post={post}>
+              <div className="prose">
+                <ArticleBody nodes={post.nodes} />
+              </div>
+            </EditableArticle>
           </div>
         </article>
 
