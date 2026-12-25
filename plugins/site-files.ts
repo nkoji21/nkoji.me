@@ -11,14 +11,41 @@ function sitemap(posts: PostMeta[]) {
   const entries = [
     ...STATIC_PATHS.map((path) => `<url><loc>${SITE_URL}${path}</loc></url>`),
     ...posts.map(
-      ({ slug, date }) =>
-        `<url><loc>${SITE_URL}/blog/${slug}</loc><lastmod>${date}</lastmod></url>`,
+      ({ slug, date, updated }) =>
+        `<url><loc>${SITE_URL}/blog/${slug}</loc><lastmod>${updated ?? date}</lastmod></url>`,
     ),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${entries.join("\n")}
 </urlset>
+`;
+}
+
+const escapeXml = (text: string) =>
+  text.replace(/[<>&"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+function feed(posts: PostMeta[]) {
+  const items = posts.map(({ slug, title, description, date }) => {
+    const url = `${SITE_URL}/blog/${slug}`;
+    return `<item>
+<title>${escapeXml(title)}</title>
+<link>${url}</link>
+<guid isPermaLink="true">${url}</guid>
+${description ? `<description>${escapeXml(description)}</description>\n` : ""}<pubDate>${new Date(date).toUTCString()}</pubDate>
+</item>`;
+  });
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>nkoji</title>
+<link>${SITE_URL}/blog</link>
+<description>つくったものや学んだことの記録。</description>
+<language>ja</language>
+<atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>
+${items.join("\n")}
+</channel>
+</rss>
 `;
 }
 
@@ -30,6 +57,10 @@ async function listSiteFiles(): Promise<Map<string, SiteFile>> {
     [
       "/sitemap.xml",
       { type: "application/xml", render: async () => sitemap(posts) },
+    ],
+    [
+      "/feed.xml",
+      { type: "application/rss+xml", render: async () => feed(posts) },
     ],
     ...posts.map((post): [string, SiteFile] => [
       ogImagePath(post.slug),
@@ -44,7 +75,7 @@ export function siteFilesPlugin(): Plugin {
     configureServer(server) {
       server.middlewares.use(async (request, response, next) => {
         const pathname = request.url?.split("?")[0] ?? "";
-        if (!/^\/(?:og\/|sitemap\.xml$)/.test(pathname)) return next();
+        if (!/^\/(?:og\/|(?:sitemap|feed)\.xml$)/.test(pathname)) return next();
         const file = (await listSiteFiles()).get(pathname);
         if (!file) return next();
         response.setHeader("content-type", file.type);

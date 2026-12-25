@@ -25,6 +25,12 @@ export default defineConfig({
       { rel: "icon", href: "/favicon.ico", sizes: "256x256" },
       { rel: "icon", href: "/icon.png", type: "image/png" },
       { rel: "apple-touch-icon", href: "/apple-icon.png" },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "nkoji",
+        href: "/feed.xml",
+      },
     ],
   },
 });
