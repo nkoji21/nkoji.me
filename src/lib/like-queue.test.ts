@@ -43,6 +43,23 @@ test("押し続けていても 3 秒ごとに送る", async () => {
   expect(total).toBe(70);
 });
 
+test("送信を待つ間に押された分は、次にまとめて送る", async () => {
+  const { queue, send } = setup(
+    vi.fn<Send>(async (count) => {
+      await new Promise((resolve) => setTimeout(resolve, 300));
+      return count;
+    }),
+  );
+  queue.add();
+  await vi.advanceTimersByTimeAsync(1100);
+  queue.add();
+  await vi.advanceTimersByTimeAsync(300);
+  queue.add();
+  await vi.advanceTimersByTimeAsync(2000);
+
+  expect(send.mock.calls).toEqual([[1], [2]]);
+});
+
 test("1 回に送れる数を超えた分は分けて送る", async () => {
   const { queue, send } = setup();
   for (let i = 0; i < MAX_LIKES_PER_REQUEST + 5; i++) queue.add();
