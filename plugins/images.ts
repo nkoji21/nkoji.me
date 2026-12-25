@@ -1,10 +1,12 @@
 import type { Plugin } from "vite";
+
 import {
   describeImage,
   listPublicImages,
   listVariants,
   renderVariant,
 } from "../src/lib/images";
+import { serveAsset } from "./serve";
 
 const PREFIX = "virtual:image/";
 const RESOLVED_PREFIX = `\0${PREFIX}`;
@@ -21,16 +23,16 @@ export function imagesPlugin(): Plugin {
       return `export default ${JSON.stringify(image)}`;
     },
     configureServer(server) {
-      server.middlewares.use(async (request, response, next) => {
-        const pathname = request.url?.split("?")[0].slice(1);
-        if (!pathname?.startsWith("assets/images/")) return next();
-        const variant = listPublicImages()
-          .flatMap(listVariants)
-          .find(({ fileName }) => fileName === pathname);
-        if (!variant) return next();
-        response.setHeader("content-type", "image/webp");
-        response.end(await renderVariant(variant));
-      });
+      server.middlewares.use(
+        serveAsset(async (pathname) => {
+          if (!pathname.startsWith("/assets/images/")) return null;
+          const variant = listPublicImages()
+            .flatMap(listVariants)
+            .find(({ fileName }) => `/${fileName}` === pathname);
+          if (!variant) return null;
+          return { type: "image/webp", content: await renderVariant(variant) };
+        }),
+      );
     },
     async generateBundle() {
       if (this.environment.name !== "client") return;

@@ -1,10 +1,13 @@
 import type { Plugin } from "vite";
+
 import { getAllPostMeta } from "../src/lib/blog";
 import type { PostMeta } from "../src/lib/blog/schema";
 import { ogImagePath } from "../src/lib/seo";
 import { SITE_URL } from "../src/lib/site";
 import { renderOgImage } from "./og-image";
+import { serveAsset } from "./serve";
 
+const SITE_FILE = /^\/(?:og\/|(?:sitemap|feed)\.xml$)/;
 const STATIC_PATHS = ["/", "/about", "/blog", "/contact"];
 
 function sitemap(posts: PostMeta[]) {
@@ -73,14 +76,15 @@ export function siteFilesPlugin(): Plugin {
   return {
     name: "nkoji:site-files",
     configureServer(server) {
-      server.middlewares.use(async (request, response, next) => {
-        const pathname = request.url?.split("?")[0] ?? "";
-        if (!/^\/(?:og\/|(?:sitemap|feed)\.xml$)/.test(pathname)) return next();
-        const file = (await listSiteFiles()).get(pathname);
-        if (!file) return next();
-        response.setHeader("content-type", file.type);
-        response.end(await file.render());
-      });
+      server.middlewares.use(
+        serveAsset(async (pathname) => {
+          if (!SITE_FILE.test(pathname)) return null;
+          const file = (await listSiteFiles()).get(pathname);
+          return file
+            ? { type: file.type, content: await file.render() }
+            : null;
+        }),
+      );
     },
     async generateBundle() {
       if (this.environment.name !== "client") return;
