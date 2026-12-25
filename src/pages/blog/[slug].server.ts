@@ -19,6 +19,6 @@ export const head = defineHead<{ post: CompiledPost }>(
       title: meta.title,
       description: meta.description,
       path: `/blog/${meta.slug}`,
-      article: { slug: meta.slug, publishedTime: meta.date },
+      article: meta,
     }),
 );
