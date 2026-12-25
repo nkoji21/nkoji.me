@@ -5,6 +5,7 @@ import { normalizePath, type Plugin } from "vite";
 import { getPost } from "../src/lib/blog";
 import { compileMarkdown } from "../src/lib/blog/compile";
 import { splitPhrases } from "../src/lib/phrases";
+import { isWrittenByEditor } from "./own-writes";
 
 const POST = /\/content\/blog\/([^/]+)\.md\?post$/;
 const CONTENT_DIR = normalizePath(path.resolve("content/blog"));
@@ -34,7 +35,9 @@ export function contentPlugin(): Plugin {
       for (const module of modules) {
         this.environment.moduleGraph.invalidateModule(module);
       }
-      if (this.environment.name === "client") return [];
+      if (this.environment.name === "client" || isWrittenByEditor(file)) {
+        return [];
+      }
       server.environments.client.hot.send({ type: "full-reload" });
       return [];
     },
