@@ -1,6 +1,3 @@
-"use client";
-
-import Script from "next/script";
 import { useEffect } from "react";
 
 declare global {
@@ -9,9 +6,19 @@ declare global {
   }
 }
 
+const WIDGETS_URL = "https://platform.twitter.com/widgets.js";
+
 export function TweetEmbed({ url }: { url: string }) {
   useEffect(() => {
-    window.twttr?.widgets.load();
+    if (window.twttr) {
+      window.twttr.widgets.load();
+      return;
+    }
+    if (document.querySelector(`script[src="${WIDGETS_URL}"]`)) return;
+    const script = document.createElement("script");
+    script.src = WIDGETS_URL;
+    script.async = true;
+    document.body.appendChild(script);
   }, []);
 
   return (
@@ -19,10 +26,6 @@ export function TweetEmbed({ url }: { url: string }) {
       <blockquote className="twitter-tweet" data-lang="ja" data-dnt="true">
         <a href={url}>{url}</a>
       </blockquote>
-      <Script
-        src="https://platform.twitter.com/widgets.js"
-        strategy="lazyOnload"
-      />
     </div>
   );
 }

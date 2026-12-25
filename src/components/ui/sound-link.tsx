@@ -1,15 +1,21 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import type { ComponentProps } from "react";
+import { Link, useRouter } from "@void/react";
+import type { MouseEventHandler, ReactNode } from "react";
 import { playSound } from "@/lib/sound";
 
 const LEAVE_MS = 600;
 
-export function SoundLink({ onClick, ...props }: ComponentProps<typeof Link>) {
+type SoundLinkProps = {
+  href: string;
+  className?: string;
+  children: ReactNode;
+  onClick?: MouseEventHandler<HTMLElement>;
+  "aria-current"?: "page";
+  "data-hover-sound"?: boolean;
+};
+
+export function SoundLink({ onClick, ...props }: SoundLinkProps) {
   const router = useRouter();
-  const pathname = usePathname();
+  const { pathname } = router.url;
 
   return (
     <Link
@@ -18,13 +24,10 @@ export function SoundLink({ onClick, ...props }: ComponentProps<typeof Link>) {
         playSound("click");
         onClick?.(event);
 
-        const href = typeof props.href === "string" ? props.href : null;
+        const { href } = props;
 
         if (
           event.defaultPrevented ||
-          !href ||
-          !href.startsWith("/") ||
-          props.target === "_blank" ||
           event.metaKey ||
           event.ctrlKey ||
           event.shiftKey ||
@@ -54,7 +57,7 @@ export function SoundLink({ onClick, ...props }: ComponentProps<typeof Link>) {
 
         event.preventDefault();
         document.documentElement.dataset.leaving = "true";
-        window.setTimeout(() => router.push(href), LEAVE_MS);
+        window.setTimeout(() => router.visit(href), LEAVE_MS);
       }}
     />
   );

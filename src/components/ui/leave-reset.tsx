@@ -1,10 +1,8 @@
-"use client";
-
-import { usePathname } from "next/navigation";
+import { useRouter } from "@void/react";
 import { useEffect } from "react";
 
 export function LeaveReset() {
-  const pathname = usePathname();
+  const { pathname } = useRouter().url;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: 遷移の検知が目的
   useEffect(() => {

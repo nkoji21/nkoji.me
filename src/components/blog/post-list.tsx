@@ -1,6 +1,4 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
+import { usePageQuery } from "@void/react";
 import { useMemo, useState } from "react";
 import { PostCard } from "@/components/blog/post-card";
 import { IconMagnifyingGlass } from "@/components/icons";
@@ -30,8 +28,9 @@ function toOptions(
 }
 
 export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
-  const topic = useSearchParams().get("topic");
-  const known = topic !== null && posts.some((post) => post.topic === topic);
+  const { topic } = usePageQuery<{ topic?: string }>();
+  const known =
+    topic !== undefined && posts.some((post) => post.topic === topic);
   return (
     <PostList
       key={known ? topic : ALL}
