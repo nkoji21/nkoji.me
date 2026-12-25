@@ -1,12 +1,6 @@
-import type { Metadata } from "next";
 import { BrandDiscord, BrandX } from "@/components/icons/brand";
 import { Avatar } from "@/components/ui/avatar";
 import { MailButton } from "@/components/ui/mail-button";
-
-export const metadata: Metadata = {
-  title: "Contact",
-  description: "お仕事のご相談・お問い合わせはこちらから。",
-};
 
 const DM_CHANNELS = [
   { label: "X", href: "https://x.com/nkoji21", icon: BrandX },
