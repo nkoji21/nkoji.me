@@ -40,6 +40,11 @@ export default function ContactPage() {
           </ul>
         </div>
       </div>
+
+      <p className="max-w-90 text-center text-xs">
+        どの記事が読まれているかを知るために、Cloudflare Web Analytics
+        を使っています。Cookie は使っていません。
+      </p>
     </div>
   );
 }
