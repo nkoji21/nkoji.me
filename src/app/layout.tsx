@@ -22,7 +22,6 @@ export const metadata: Metadata = {
     template: "%s / nkoji",
   },
   description: "Personal website of nkoji.",
-  // metadataBase からの相対解決。各ページで上書きすれば個別の正規 URL になる
   alternates: {
     canonical: "/",
   },
@@ -36,8 +35,6 @@ export const metadata: Metadata = {
     icon: "/icon.png",
     apple: "/apple-icon.png",
   },
-  // OGP はアイコンそのものなので正方形。X では小さいサムネイルと
-  // テキストが並ぶ summary で出したい（既定の large_image だと余白が出る）
   twitter: {
     card: "summary",
   },
@@ -49,7 +46,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // フォント変数は html に置く。Tailwind の preflight が html で参照するため
     <html lang="ja" className={titanOne.variable}>
       <body className="flex min-h-dvh flex-col">
         <HeaderBar>

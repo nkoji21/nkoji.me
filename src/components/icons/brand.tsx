@@ -1,11 +1,5 @@
 import Image from "next/image";
 
-/**
- * 各社のブランドマーク。形も色も改変しないこと。
- * いずれもガイドラインでロゴの改変・色変更が禁じられているため、
- * currentColor を使わず fill を直接指定してテーマから切り離している。
- */
-
 type BrandIconProps = {
   className?: string;
 };
@@ -75,7 +69,6 @@ export function BrandLinkedIn({ className }: BrandIconProps) {
   );
 }
 
-/** 横長のロックアップ。クロップと引き伸ばしが禁じられている */
 export function BrandVRChat({ className }: BrandIconProps) {
   return (
     <svg

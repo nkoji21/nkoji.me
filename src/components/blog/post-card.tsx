@@ -7,7 +7,6 @@ export function formatDate(date: string) {
   return date.replaceAll("-", ".");
 }
 
-/** 3 カラム → 2 カラム → 1 カラムで切り替わる一覧に合わせる */
 const CARD_SIZES = "(min-width: 64rem) 37rem, (min-width: 48rem) 77vw, 153vw";
 
 export function PostCard({ post }: { post: PostMeta }) {
@@ -23,7 +22,6 @@ export function PostCard({ post }: { post: PostMeta }) {
             alt=""
             fill
             sizes={CARD_SIZES}
-            /* 枠は動かさず中の画像だけ寄る。はみ出しは overflow で切る */
             className="object-cover transition-transform duration-(--duration-slow) ease-out group-hover:scale-105"
           />
         ) : (

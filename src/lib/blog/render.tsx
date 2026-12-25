@@ -34,18 +34,14 @@ export async function renderMarkdown(body: string) {
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkDirective)
-    // :::quiz と :::table を先に要素へ変え、remark-callout に元の文字へ戻されないようにする
     .use(remarkQuiz)
     .use(remarkTableCaption)
-    // 戻した文字の改行も remark-breaks に拾わせたいので、それより前に置く
     .use(remarkCallout)
-    // 記事は意味の切れ目で改行して書くので、改行をそのまま保つ（content/blog/_README.md の「改行」）
     .use(remarkBreaks)
     .use(remarkTweet)
     .use(remarkRehype)
     .use(rehypeSlug)
     .use(rehypeExtractToc, toc)
-    // もくじの文字を拾ったあとで、見出しに文節の切れ目を入れる
     .use(rehypePhrases)
     .use(rehypeImageSize)
     .use(rehypeFigure)
@@ -54,13 +50,11 @@ export async function renderMarkdown(body: string) {
     .use(rehypeHeadingLink)
     .use(rehypePrettyCode, {
       theme: "github-dark-dimmed",
-      // 背景はサイトのトークン（--color-code-surface）に合わせる
       keepBackground: false,
       defaultLang: "plaintext",
     })
     .use(rehypeCodeBlock);
 
-  // remark-callout が元の Markdown を読めるよう、run にも本文を渡す
   const tree = (await processor.run(processor.parse(body), body)) as Root;
   const content = toJsxRuntime(tree, {
     Fragment,

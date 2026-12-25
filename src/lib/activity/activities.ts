@@ -1,27 +1,13 @@
-/*
- * データだけを置く。scripts/fetch-speakerdeck-covers.mts が Node で直接読むので、
- * ここでは @/ のエイリアスも、ほかのファイルの import も使わない
- */
-
 export type Activity = {
-  /** 2026.12 / 2026.03 – / 2024.08 – 2025.04 / 2012 の形で書く */
   period: string;
   name: string;
   href?: string;
   role: string;
   isOngoing: boolean;
   body: string;
-  /**
-   * カードに出す画像。省略すると href から決める（activity-image.ts）。
-   * 資料とブログ以外で見せたい画像があるときだけ書く。false で出さない
-   */
   image?: string | false;
 };
 
-/**
- * 仕事（インターン・アルバイト・業務委託）は載せない。
- * 業務委託の取引先を載せないのは、読み手に「自社も載る」と思わせないため
- */
 export const ACTIVITIES: Activity[] = [
   {
     period: "2026.12",
@@ -106,10 +92,8 @@ export const ACTIVITIES: Activity[] = [
   },
 ];
 
-/** Speaker Deck の表紙を置く場所。public からのパス */
 export const SPEAKERDECK_COVER_DIR = "/activity/speakerdeck";
 
-/** Speaker Deck の資料なら、URL の末尾のスラッグを返す */
 export function speakerDeckSlug(href: string) {
   if (!href.startsWith("https://speakerdeck.com/")) return null;
   return new URL(href).pathname.split("/").filter(Boolean).at(-1) ?? null;

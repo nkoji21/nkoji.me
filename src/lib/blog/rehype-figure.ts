@@ -1,11 +1,6 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
 
-/**
- * 画像だけの段落を figure にして、alt をキャプションとして見せる。
- * Markdown には画像の説明を書く場所が alt しかないため、
- * 記事を素の .md に保ったままキャプションを出せるようにする。
- */
 export function rehypeFigure() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element, index, parent) => {
@@ -25,7 +20,6 @@ export function rehypeFigure() {
       parent.children[index] = {
         type: "element",
         tagName: "figure",
-        // rehype-pretty-code もコードブロックを figure で包むので、画像の figure を区別する
         properties: { className: ["image-figure"] },
         children: alt
           ? [

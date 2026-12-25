@@ -13,7 +13,6 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
 
   return (
     <nav aria-label="もくじ" className="overflow-hidden rounded-2xl bg-surface">
-      {/* 見出しの行すべてを押せるようにする */}
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}

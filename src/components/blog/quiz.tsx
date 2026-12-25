@@ -17,10 +17,6 @@ function useQuiz(): QuizState {
   return state;
 }
 
-/**
- * 記事の :::quiz。remark-quiz が組み立てた問題文・選択肢・解説を受け取る。
- * 答えは 1 度だけ選べる。何度も押して正解を探せないようにするため。
- */
 export function Quiz({ children }: { children?: ReactNode }) {
   const [answer, setAnswer] = useState<Answer | null>(null);
 
@@ -35,7 +31,6 @@ export function Quiz({ children }: { children?: ReactNode }) {
   );
 }
 
-/** 選択肢 1 つ。答えたあとは、正解を緑に、選んだ不正解を赤にする */
 export function QuizChoice({
   index,
   correct,
@@ -72,7 +67,6 @@ export function QuizChoice({
   );
 }
 
-/** 答えるまでは隠しておき、答えたら結果と解説を出す */
 export function QuizExplanation({ children }: { children?: ReactNode }) {
   const { answer } = useQuiz();
 

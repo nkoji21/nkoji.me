@@ -9,7 +9,6 @@ import type { PostMeta } from "@/lib/blog";
 
 const ALL = "all";
 
-/** 出現順を保ったまま値ごとの件数を数える */
 function countBy(posts: PostMeta[], pick: (p: PostMeta) => string) {
   const counts = new Map<string, number>();
   for (const post of posts) {
@@ -30,14 +29,9 @@ function toOptions(
   ];
 }
 
-/**
- * URL の ?topic= で絞り込んだ状態から始める。記事ページの左ナビのトピックから来たとき用。
- * useSearchParams は Suspense の内側でしか使えないので、読むだけの層を分けている
- */
 export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
   const topic = useSearchParams().get("topic");
   const known = topic !== null && posts.some((post) => post.topic === topic);
-  // トピックが変わったら作り直して、絞り込みを URL に合わせる
   return (
     <PostList
       key={known ? topic : ALL}

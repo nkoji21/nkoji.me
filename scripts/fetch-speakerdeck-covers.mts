@@ -1,9 +1,3 @@
-/*
- * Activity に載せた Speaker Deck の資料の表紙（OGP）を public に保存する。
- *   pnpm activity:covers
- * ビルドのたびに取りに行くと、先方の都合で見た目が変わったり消えたりするので、
- * 一度保存してコミットする。すでにある表紙は取り直さない（取り直すときは消してから）
- */
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";

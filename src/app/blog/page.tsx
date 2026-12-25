@@ -17,7 +17,6 @@ export default async function BlogPage() {
       <SectionHeading as="h1" eyebrow="かんがえたこと">
         Blog
       </SectionHeading>
-      {/* 静的に書き出す HTML には絞り込みなしの一覧を入れ、読み込み後に ?topic= を反映する */}
       <Suspense fallback={<PostList posts={posts} />}>
         <PostListFromParams posts={posts} />
       </Suspense>

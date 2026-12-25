@@ -5,13 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 import { IconX } from "@/components/icons";
 import { playSound } from "@/lib/sound";
 
-/** 本文の幅いっぱいには広げず、読みやすい大きさに抑える */
 const MAX_WIDTH = 560;
 
-/**
- * 本文中の画像。width/height は rehype-image-size が実寸を入れる。
- * クリックで原寸に近い大きさまで拡大する。
- */
 export function PostImage({
   src,
   alt,
@@ -25,8 +20,6 @@ export function PostImage({
 }) {
   const [zoomed, setZoomed] = useState(false);
 
-  // 開閉の入口が複数あるので、音は各所に書かずここへ集約する。
-  // Escape の購読が毎レンダーで張り直されないよう、関数の同一性を保つ
   const open = useCallback(() => {
     playSound("click");
     setZoomed(true);
@@ -44,7 +37,6 @@ export function PostImage({
     };
     document.addEventListener("keydown", onKeyDown);
 
-    // 背後の記事がスクロールしないようにする
     const { overflow } = document.body.style;
     document.body.style.overflow = "hidden";
 
@@ -86,14 +78,12 @@ export function PostImage({
           aria-label={alt || "拡大画像"}
           className="fixed inset-0 z-50 flex size-full max-h-full max-w-full items-center justify-center bg-background/95 p-4"
         >
-          {/* 画像の外どこを押しても閉じる。Escape でも閉じられる */}
           <button
             type="button"
             onClick={close}
             aria-label="閉じる"
             className="absolute inset-0"
           />
-          {/* 画面に収まる範囲で最大化する。w-auto のままだと元の表示幅から広がらない */}
           <div className="pointer-events-none relative flex max-h-full w-full max-w-240 items-center justify-center">
             <Image
               src={src}
@@ -101,7 +91,6 @@ export function PostImage({
               width={width}
               height={height}
               sizes="100vw"
-              // prose の img に角丸が当たるので、拡大時は打ち消す
               className="h-auto max-h-[90dvh] w-full rounded-none object-contain"
             />
           </div>

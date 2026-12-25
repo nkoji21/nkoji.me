@@ -2,7 +2,6 @@ type IconProps = {
   className?: string;
 };
 
-/** Phosphor Icons (MIT) Regular */
 function Icon({
   className,
   children,
@@ -131,7 +130,6 @@ export function IconEnvelope({ className }: IconProps) {
   );
 }
 
-/** メニューを示す独自の記号。アバターのピースサインに由来する */
 export function IconPeace({ className }: IconProps) {
   return (
     <svg
@@ -167,7 +165,6 @@ export function IconLink({ className }: IconProps) {
   );
 }
 
-/** Phosphor の arrow-u-down-left。コードの折り返しに使う */
 export function IconTextWrap({ className }: IconProps) {
   return (
     <Icon className={className}>

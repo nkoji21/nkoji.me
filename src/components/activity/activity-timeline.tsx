@@ -10,7 +10,6 @@ function isExternal(href: string) {
   return href.startsWith("http");
 }
 
-/** リンクがある項目はカード全体を押せるようにする */
 function Card({
   href,
   children,
@@ -22,14 +21,6 @@ function Card({
 
   if (!href) return <div className={className}>{children}</div>;
 
-  /*
-   * キャラをカードの「裏」に隠すための重なり作り。
-   * 要素自身の背景はいちばん奥に塗られるので、-z-10 の子は必ず隠れてしまう。
-   * そこで背景を ::before に逃がし、キャラをさらにその後ろへ置く。
-   *   ::before（背景, -z-10） > キャラ（-z-20）
-   * isolate で基準を閉じ、ページ背景まで突き抜けないようにする。
-   * 角丸で切られないよう overflow は広げたままにする
-   */
   const hoverClassName = [
     "group relative isolate mt-2 block px-5 py-5 md:px-5.5",
     "before:absolute before:inset-0 before:-z-10 before:rounded-2xl",
@@ -61,7 +52,6 @@ function Card({
   );
 }
 
-/** 年をまたぐものは開始年に置く */
 function groupByYear<T extends { period: string }>(items: T[]) {
   const groups: { year: string; items: T[] }[] = [];
   for (const item of items) {
@@ -73,7 +63,6 @@ function groupByYear<T extends { period: string }>(items: T[]) {
   return groups;
 }
 
-/** 年ごとのタイムライン。ホームのファーストビューの下に続ける */
 export async function ActivityTimeline({
   className = "",
 }: {
@@ -90,7 +79,6 @@ export async function ActivityTimeline({
     <div className={`flex flex-col gap-7 ${className}`}>
       {groupByYear(activities).map(({ year, items }) => (
         <section key={year}>
-          {/* ホームでは「Activity」が h2 なので、年はその下の h3 にする */}
           <h3 className="font-bold text-foreground-strong text-sm tracking-wider">
             {year}
           </h3>
@@ -99,7 +87,6 @@ export async function ActivityTimeline({
             {items.map(
               ({ period, name, href, role, isOngoing, body, cover }, index) => (
                 <li key={name} className="flex gap-4">
-                  {/* 左のレール。ドットは日付行に合わせる */}
                   <div
                     aria-hidden="true"
                     className="relative flex w-2 shrink-0 justify-center"
@@ -119,7 +106,6 @@ export async function ActivityTimeline({
                   <div
                     className={`min-w-0 flex-1 ${index === items.length - 1 ? "" : "pb-5"}`}
                   >
-                    {/* 年は見出しにあるので、ここは月から書く */}
                     <div className="flex items-center gap-2.5">
                       <span className="font-bold text-accent text-xs">
                         {formatPeriod(period)}
@@ -132,7 +118,6 @@ export async function ActivityTimeline({
                     </div>
 
                     <Card href={href}>
-                      {/* アイコンは inline で置く。flex にすると長い名前が折り返せない */}
                       <p className="font-bold text-foreground-strong text-lg md:text-xl">
                         {name}
                         {href ? (
