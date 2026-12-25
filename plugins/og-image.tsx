@@ -15,13 +15,14 @@ const COLOR = {
   accent: "#007187",
 } as const;
 
-const readAsset = (name: string) => readFile(`src/assets/${name}`);
+const BOLD_FONT =
+  "node_modules/@expo-google-fonts/m-plus-1/700Bold/MPLUS1_700Bold.ttf";
 
 export async function renderOgImage({ title, topic }: PostMeta) {
   const titleLayout = layoutOgTitle(title, 944);
   const [fontBold, avatar] = await Promise.all([
-    readAsset("MPLUS1-Bold.ttf"),
-    readAsset("avatar.jpg"),
+    readFile(BOLD_FONT),
+    readFile("src/assets/avatar.jpg"),
   ]);
 
   const svg = await satori(
