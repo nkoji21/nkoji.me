@@ -1,6 +1,3 @@
-import { IconBooks } from "@/components/icons";
-import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
-
 type Skill = {
   title: string;
   description?: string;
@@ -28,14 +25,12 @@ export const ACTIVITIES = [
     role: "OSS Maintainer",
     since: "2026.03",
     href: "https://yamada-ui.com/ja/docs/community",
-    icon: BrandYamadaUI,
   },
   {
     name: "42 Tokyo",
     role: "Student",
     since: "2025.04",
     href: "https://42tokyo.jp/",
-    icon: Brand42,
   },
   {
     name: "東京デザインテクノロジーセンター専門学校",
@@ -43,7 +38,6 @@ export const ACTIVITIES = [
     role: "Student",
     since: "2023.04",
     href: "https://www.tech.ac.jp/",
-    icon: BrandTechC,
   },
 ];
 
@@ -51,5 +45,4 @@ export const BOOKSHELF = {
   name: "ブクログ",
   role: "読んだ本の本棚",
   href: "https://booklog.jp/users/nkoji21",
-  icon: IconBooks,
 };

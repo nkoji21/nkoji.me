@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { IconArrowUpRight, IconCaretRight } from "@/components/icons";
+import { Image } from "@/components/ui/image";
 import { PeekChara } from "@/components/ui/peek-chara";
 import { SoundLink } from "@/components/ui/sound-link";
-import { ACTIVITIES } from "@/lib/activity/activities";
-import { resolveActivityImage } from "@/lib/activity/activity-image";
+import { data as activities } from "@/lib/activity/activity.data";
 import { formatPeriod } from "@/lib/activity/format-period";
 
 function isExternal(href: string) {
@@ -63,18 +62,7 @@ function groupByYear<T extends { period: string }>(items: T[]) {
   return groups;
 }
 
-export async function ActivityTimeline({
-  className = "",
-}: {
-  className?: string;
-}) {
-  const activities = await Promise.all(
-    ACTIVITIES.map(async (activity) => ({
-      ...activity,
-      cover: await resolveActivityImage(activity),
-    })),
-  );
-
+export function ActivityTimeline({ className = "" }: { className?: string }) {
   return (
     <div className={`flex flex-col gap-7 ${className}`}>
       {groupByYear(activities).map(({ year, items }) => (
@@ -132,10 +120,8 @@ export async function ActivityTimeline({
                       <p className="mt-2 text-sm leading-relaxed">{body}</p>
                       {cover ? (
                         <Image
-                          src={cover.src}
+                          image={cover}
                           alt=""
-                          width={cover.width}
-                          height={cover.height}
                           sizes="(min-width: 50rem) 43rem, 100vw"
                           className="mt-3.5 h-auto w-full rounded-xl border border-line"
                         />

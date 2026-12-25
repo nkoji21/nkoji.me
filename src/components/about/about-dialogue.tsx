@@ -1,6 +1,4 @@
-"use client";
-
-import Image from "next/image";
+import vrchat from "virtual:image/about/vrchat.webp";
 import {
   type CSSProperties,
   Fragment,
@@ -12,26 +10,12 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
-import type { Topic, TopicPanel } from "@/lib/about/dialogue";
+import { Image } from "@/components/ui/image";
+import type { AboutData, DialogueTopic, Line } from "@/lib/about/about.data";
+import type { TopicPanel } from "@/lib/about/dialogue";
 import { playTypeSound } from "@/lib/sound";
 
-export type Line = {
-  text: string;
-  phrases: string[];
-  card?: number;
-};
-
-export type DialogueTopic = Omit<Topic, "lines"> & { lines: Line[] };
-
-type Props = {
-  opening: Line[];
-  returning: Line[];
-  prompt: Line;
-  afterTopic: Line;
-  welcomeBack: { greeting: Line; resume: Line };
-  allHeard: { thanks: Line; invite: Line };
-  more: { choice: string; reply: Line };
-  topics: DialogueTopic[];
+type Props = AboutData["dialogue"] & {
   panels: Record<Exclude<TopicPanel, "none">, ReactNode>;
   summary: ReactNode;
 };
@@ -410,11 +394,9 @@ export function AboutDialogue({
           >
             <div className="anim-iris absolute inset-0">
               <Image
-                src="/about/vrchat.webp"
+                image={vrchat}
                 alt=""
-                width={2560}
-                height={1440}
-                preload
+                priority
                 sizes="(min-width: 75rem) 72.5rem, (min-width: 48rem) 100vw, 152vw"
                 className={[
                   "absolute top-[-13.3%] left-[-51.6%] h-auto w-[151.7%] max-w-none",
