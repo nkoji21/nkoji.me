@@ -16,9 +16,11 @@ export function createLikeQueue({ send, onSaved, onFailed }: LikeQueueOptions) {
 
   async function flush() {
     clearTimeout(timer);
-    while (queued > 0) {
-      const count = Math.min(queued, MAX_LIKES_PER_REQUEST);
-      queued -= count;
+    let remaining = queued;
+    queued = 0;
+    while (remaining > 0) {
+      const count = Math.min(remaining, MAX_LIKES_PER_REQUEST);
+      remaining -= count;
       try {
         onSaved(await send(count), count);
       } catch {
