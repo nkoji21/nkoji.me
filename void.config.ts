@@ -3,6 +3,16 @@ import { defineConfig } from "void/config";
 export default defineConfig({
   sourceDir: "src",
   output: "static",
+  cloudflare: {
+    name: "nkoji-me",
+    ratelimits: [
+      {
+        name: "LIKE_LIMITER",
+        namespace_id: "1001",
+        simple: { limit: 40, period: 60 },
+      },
+    ],
+  },
   head: {
     title: "nkoji",
     titleTemplate: "%s / nkoji",

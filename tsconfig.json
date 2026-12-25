@@ -13,7 +13,8 @@
     "jsx": "react-jsx",
     "types": ["void/env", "vite/client", "node"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@schema": ["./src/db/schema.ts"]
     }
   },
   "include": [".void/**/*.d.ts", "**/*.ts", "**/*.tsx", "**/*.mts"],
