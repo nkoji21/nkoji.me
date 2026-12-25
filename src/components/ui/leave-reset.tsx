@@ -3,10 +3,9 @@ import { useEffect } from "react";
 
 export function LeaveReset() {
   const { pathname } = useRouter().url;
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: 遷移の検知が目的
   useEffect(() => {
     delete document.documentElement.dataset.leaving;
+    // oxlint-disable-next-line react/exhaustive-effect-dependencies -- 遷移の検知が目的
   }, [pathname]);
 
   useEffect(() => {

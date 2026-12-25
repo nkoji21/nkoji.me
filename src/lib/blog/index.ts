@@ -1,6 +1,8 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
+
 import matter from "gray-matter";
+
 import { describeImage } from "../images";
 import { type Frontmatter, frontmatterSchema, type PostMeta } from "./schema";
 
@@ -55,7 +57,7 @@ async function readAllPosts(): Promise<RawPost[]> {
     .filter(
       (p) => process.env.NODE_ENV === "development" || !p.frontmatter.draft,
     )
-    .sort((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
+    .toSorted((a, b) => b.frontmatter.date.localeCompare(a.frontmatter.date));
 }
 
 export async function getAllPostMeta(): Promise<PostMeta[]> {

@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+
 import { PhraseText } from "@/components/ui/phrase-text";
 import type { TocItem } from "@/lib/blog";
 
@@ -71,11 +72,11 @@ export function TocRail({ items }: { items: TocItem[] }) {
   return (
     <nav aria-label="もくじ" className="text-sm">
       <p className="pb-2 text-xs">もくじ</p>
-      <ul ref={listRef} className="relative border-line border-l">
+      <ul ref={listRef} className="relative border-l border-line">
         {marker ? (
           <span
             aria-hidden="true"
-            className="-left-px absolute top-0 w-0.5 bg-foreground-strong transition-[transform,height] duration-base ease-out"
+            className="duration-base absolute top-0 -left-px w-0.5 bg-foreground-strong transition-[transform,height] ease-out"
             style={{
               transform: `translateY(${marker.top}px)`,
               height: marker.height,
@@ -88,7 +89,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
               href={`#${item.id}`}
               data-toc-id={item.id}
               aria-current={item.id === activeId ? "location" : undefined}
-              className="block py-2 pl-4 text-foreground/70 transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
+              className="duration-base block py-2 pl-4 text-foreground/70 transition-colors ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
               <PhraseText phrases={item.phrases} />
             </a>

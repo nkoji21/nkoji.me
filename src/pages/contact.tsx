@@ -13,7 +13,7 @@ const DM_CHANNELS = [
 
 export default function ContactPage() {
   return (
-    <div className="anim-stagger flex flex-1 flex-col items-center justify-center gap-9 px-5 py-16">
+    <div className="flex flex-1 anim-stagger flex-col items-center justify-center gap-9 px-5 py-16">
       <Avatar className="size-37 md:size-63" />
 
       <div className="flex flex-col items-center gap-5">
@@ -30,7 +30,7 @@ export default function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex h-11 items-center justify-center gap-2 rounded-xl border border-line transition-colors duration-fast ease-out hover:bg-surface-hover"
+                  className="duration-fast flex h-11 items-center justify-center gap-2 rounded-xl border border-line transition-colors ease-out hover:bg-surface-hover"
                 >
                   <Icon className="size-4.5" />
                   <span className="text-sm">{label}</span>

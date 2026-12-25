@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer } from "react";
+
 import { IconHeart } from "@/components/icons";
 import { createLikeQueue } from "@/lib/like-queue";
 import { playSound } from "@/lib/sound";
@@ -104,7 +105,7 @@ export function LikeButton({ slug }: { slug: string }) {
           queue.add();
           dispatch({ type: "liked" });
         }}
-        className="relative inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-foreground-strong text-xs transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-97"
+        className="duration-fast relative inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-xs text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
       >
         <span
           key={presses}
@@ -118,7 +119,7 @@ export function LikeButton({ slug }: { slug: string }) {
           <span
             key={`plus-${presses}`}
             aria-hidden="true"
-            className="anim-like-float pointer-events-none absolute -top-2 right-3 font-bold text-accent"
+            className="pointer-events-none absolute -top-2 right-3 anim-like-float font-bold text-accent"
           >
             +1
           </span>

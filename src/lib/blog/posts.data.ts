@@ -1,5 +1,5 @@
-import { defineLoader } from "../../../plugins/build-data";
 import { getAllPostMeta } from ".";
+import { defineLoader } from "../../../plugins/build-data";
 import type { PostMeta } from "./schema";
 
 declare const data: PostMeta[];

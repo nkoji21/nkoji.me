@@ -13,14 +13,14 @@ function NavCard({
   return (
     <SoundLink
       href={`/blog/${post.slug}`}
-      className="flex flex-col gap-2 rounded-2xl border border-line px-5 py-4 transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-99"
+      className="duration-fast flex flex-col gap-2 rounded-2xl border border-line px-5 py-4 transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-99"
     >
       <span
-        className={`text-accent text-xs ${align === "end" ? "self-end" : ""}`}
+        className={`text-xs text-accent ${align === "end" ? "self-end" : ""}`}
       >
         {label}
       </span>
-      <span className="text-foreground-strong text-sm">{post.title}</span>
+      <span className="text-sm text-foreground-strong">{post.title}</span>
     </SoundLink>
   );
 }

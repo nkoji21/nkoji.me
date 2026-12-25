@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
+
 import {
   IconCaretDown,
   IconGear,
@@ -96,7 +97,7 @@ export function MobileNav() {
                 <SoundLink
                   href={href}
                   onClick={startClose}
-                  className="flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors duration-fast ease-out hover:bg-white/10 active:scale-97"
+                  className="duration-fast flex items-center justify-between rounded-xl px-3.5 py-3 transition-colors ease-out hover:bg-white/10 active:scale-97"
                 >
                   <span className="font-display text-lg">{label}</span>
                   <Icon className="size-5 opacity-70" />
@@ -105,7 +106,7 @@ export function MobileNav() {
             ))}
           </ul>
 
-          <div className="my-1 border-white/15 border-t" />
+          <div className="my-1 border-t border-white/15" />
 
           <button
             type="button"
@@ -114,21 +115,21 @@ export function MobileNav() {
               setIsSettingsOpen((prev) => !prev);
             }}
             aria-expanded={isSettingsOpen}
-            className="flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm opacity-70 transition-colors duration-fast ease-out hover:bg-white/10"
+            className="duration-fast flex w-full items-center justify-between rounded-xl px-3.5 py-3 text-sm opacity-70 transition-colors ease-out hover:bg-white/10"
           >
             <span className="flex items-center gap-2.5">
               <IconGear className="size-4.5" />
               Settings
             </span>
             <IconCaretDown
-              className={`size-4 transition-transform duration-fast ease-out ${
+              className={`duration-fast size-4 transition-transform ease-out ${
                 isSettingsOpen ? "" : "-rotate-90"
               }`}
             />
           </button>
 
           <div
-            className={`grid text-sm opacity-70 transition-[grid-template-rows] duration-base ease-out ${
+            className={`duration-base grid text-sm opacity-70 transition-[grid-template-rows] ease-out ${
               isSettingsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
             }`}
           >
@@ -138,7 +139,7 @@ export function MobileNav() {
                 onClick={toggleSound}
                 data-sound-toggle
                 aria-pressed={isSoundEnabled}
-                className="flex w-full items-center justify-between rounded-xl py-2.5 pr-3.5 pl-8.5 transition-colors duration-fast ease-out hover:bg-white/10 active:scale-97"
+                className="duration-fast flex w-full items-center justify-between rounded-xl py-2.5 pr-3.5 pl-8.5 transition-colors ease-out hover:bg-white/10 active:scale-97"
               >
                 Sound
                 {isSoundEnabled ? (
@@ -154,7 +155,7 @@ export function MobileNav() {
             type="button"
             onClick={close}
             aria-label="メニューを閉じる"
-            className="mt-1 flex w-full justify-center rounded-full bg-white/8 py-2.5 transition-[background-color,transform] duration-fast ease-out hover:bg-white/15 active:scale-97"
+            className="duration-fast mt-1 flex w-full justify-center rounded-full bg-white/8 py-2.5 transition-[background-color,transform] ease-out hover:bg-white/15 active:scale-97"
           >
             <IconCaretDown className="size-5 opacity-70" />
           </button>
@@ -165,7 +166,7 @@ export function MobileNav() {
           onClick={open}
           aria-expanded={false}
           aria-controls={panelId}
-          className="anim-pop-in flex items-center gap-2.5 rounded-full bg-code-surface/60 py-3.5 pr-5 pl-5.5 text-surface shadow-md backdrop-blur-xl transition-transform duration-fast ease-out active:scale-96"
+          className="duration-fast flex anim-pop-in items-center gap-2.5 rounded-full bg-code-surface/60 py-3.5 pr-5 pl-5.5 text-surface shadow-md backdrop-blur-xl transition-transform ease-out active:scale-96"
         >
           <span className="font-display text-base">menu</span>
           <IconPeace className="size-5.5" />

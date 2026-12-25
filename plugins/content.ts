@@ -1,5 +1,7 @@
 import path from "node:path";
+
 import { normalizePath, type Plugin } from "vite";
+
 import { getPost } from "../src/lib/blog";
 import { compileMarkdown } from "../src/lib/blog/compile";
 import { splitPhrases } from "../src/lib/phrases";

@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "sortImports": {},
+  "sortTailwindcss": { "stylesheet": "./src/styles/globals.css" },
+  "ignorePatterns": ["content", "src/db/migrations", "void.lock.json"]
+}

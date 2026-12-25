@@ -33,7 +33,7 @@ export function PostCard({ post }: { post: PostMeta }) {
         <span className="ml-2">{post.readingMinutes} min</span>
       </p>
 
-      <h2 className="font-bold text-[1.0625rem] text-foreground-strong leading-[1.55] transition-colors duration-fast ease-out group-hover:text-accent">
+      <h2 className="duration-fast text-[1.0625rem] leading-[1.55] font-bold text-foreground-strong transition-colors ease-out group-hover:text-accent">
         {post.title}
       </h2>
 

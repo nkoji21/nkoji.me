@@ -4,7 +4,7 @@ import { data as posts } from "@/lib/blog/posts.data";
 
 export default function BlogPage() {
   return (
-    <div className="anim-stagger mx-auto flex w-full max-w-300 flex-1 flex-col gap-10 px-5 pt-12">
+    <div className="mx-auto flex w-full max-w-300 flex-1 anim-stagger flex-col gap-10 px-5 pt-12">
       <SectionHeading as="h1" eyebrow="かんがえたこと">
         Blog
       </SectionHeading>

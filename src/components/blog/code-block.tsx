@@ -1,4 +1,5 @@
 import { type ComponentProps, useEffect, useRef, useState } from "react";
+
 import { IconCheck, IconCopy, IconTextWrap } from "@/components/icons";
 import { playSound } from "@/lib/sound";
 
@@ -21,7 +22,7 @@ export function CodeBlock({ children, ...props }: ComponentProps<"figure">) {
   return (
     <figure {...props} ref={ref} data-wrap={wrap} className="group relative">
       {children}
-      <div className="absolute top-0 right-0 flex gap-1 rounded-tr-xl rounded-bl-xl bg-code-surface p-2 transition-opacity duration-fast ease-out focus-within:opacity-100 group-hover:opacity-100 [@media(hover:hover)]:opacity-0">
+      <div className="duration-fast absolute top-0 right-0 flex gap-1 rounded-tr-xl rounded-bl-xl bg-code-surface p-2 transition-opacity ease-out group-hover:opacity-100 focus-within:opacity-100 [@media(hover:hover)]:opacity-0">
         <button
           type="button"
           aria-label="折り返して表示"

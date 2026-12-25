@@ -9,7 +9,7 @@ export function SectionHeading({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <p className="font-bold text-accent text-xs tracking-[0.16em]">
+      <p className="text-xs font-bold tracking-[0.16em] text-accent">
         {eyebrow}
       </p>
       <Heading className="font-display text-2xl text-foreground-strong">

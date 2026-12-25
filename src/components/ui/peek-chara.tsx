@@ -1,4 +1,5 @@
 import chara from "virtual:image/chara.webp";
+
 import { Image } from "@/components/ui/image";
 
 export function PeekChara() {

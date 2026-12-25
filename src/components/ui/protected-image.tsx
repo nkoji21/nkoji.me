@@ -1,14 +1,15 @@
 import type { ComponentProps, MouseEvent } from "react";
+
 import { Image } from "@/components/ui/image";
+
+function preventContextMenu(event: MouseEvent) {
+  event.preventDefault();
+}
 
 export function ProtectedImage({
   className,
   ...props
 }: ComponentProps<typeof Image>) {
-  const handleContextMenu = (e: MouseEvent) => {
-    e.preventDefault();
-  };
-
   return (
     <div className={`relative overflow-hidden ${className || ""}`}>
       <Image
@@ -18,7 +19,7 @@ export function ProtectedImage({
       />
       <div
         className="absolute inset-0 z-10"
-        onContextMenu={handleContextMenu}
+        onContextMenu={preventContextMenu}
         aria-hidden="true"
       />
     </div>

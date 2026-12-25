@@ -1,7 +1,9 @@
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
+
 import sharp from "sharp";
+
 import {
   ACTIVITIES,
   SPEAKERDECK_COVER_DIR,

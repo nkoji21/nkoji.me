@@ -35,13 +35,19 @@ jobs:
         run: pnpm install --frozen-lockfile --ignore-scripts
 
       - name: Lint
-        run: pnpm biome ci .
+        run: pnpm lint
+
+      - name: Format
+        run: pnpm format:check
 
       - name: Check comments
         run: pnpm lint:comments
 
       - name: Typecheck
         run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
 
       - name: Build
         run: pnpm build

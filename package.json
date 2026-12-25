@@ -2,17 +2,19 @@
   "name": "nkoji.me",
   "version": "0.1.0",
   "private": true,
-  "packageManager": "pnpm@11.17.0",
+  "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "start": "vite preview",
-    "lint": "biome check",
-    "format": "biome format --write",
+    "lint": "oxlint",
+    "format": "oxfmt",
     "lint:comments": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-comments.mts",
     "typecheck": "void prepare && tsc --noEmit",
     "activity:covers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-speakerdeck-covers.mts",
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "format:check": "oxfmt --check .",
+    "test": "vitest run"
   },
   "dependencies": {
     "@fontsource/titan-one": "5.3.1",
@@ -38,7 +40,6 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.2.0",
     "@expo-google-fonts/m-plus-1": "^0.4.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.5",
@@ -49,12 +50,15 @@
     "hast-util-to-html": "^9.0.7",
     "lefthook": "^2.1.10",
     "mdast-util-directive": "^3.2.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
     "subset-font": "^2.10.0",
     "tailwindcss": "^4",
     "typescript": "^5.9.3",
-    "vite": "^8.4.6"
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
   },
-  "type": "module"
+  "packageManager": "pnpm@11.17.0"
 }

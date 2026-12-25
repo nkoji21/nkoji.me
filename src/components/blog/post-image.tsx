@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+
 import { IconX } from "@/components/icons";
 import { Image } from "@/components/ui/image";
 import { playSound } from "@/lib/sound";
@@ -60,7 +61,7 @@ export function PostImage({
         type="button"
         onClick={open}
         aria-label={alt ? `${alt}を拡大する` : "画像を拡大する"}
-        className="block transition-opacity duration-fast ease-out hover:opacity-85"
+        className="duration-fast block transition-opacity ease-out hover:opacity-85"
         style={{ maxWidth: Math.min(width, MAX_WIDTH) }}
       >
         <Image
@@ -95,7 +96,7 @@ export function PostImage({
             type="button"
             onClick={close}
             aria-label="閉じる"
-            className="absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-surface text-foreground-strong transition-colors duration-fast ease-out hover:bg-surface-hover"
+            className="duration-fast absolute top-4 right-4 flex size-9 items-center justify-center rounded-full bg-surface text-foreground-strong transition-colors ease-out hover:bg-surface-hover"
           >
             <IconX className="size-4.5" />
           </button>

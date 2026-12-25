@@ -1,6 +1,7 @@
 import type { Element, Nodes } from "hast";
 import { toHtml } from "hast-util-to-html";
 import { toJsxRuntime } from "hast-util-to-jsx-runtime";
+
 import type { ArticleNode } from "./article-node";
 
 const INTERACTIVE_TAGS = new Set([

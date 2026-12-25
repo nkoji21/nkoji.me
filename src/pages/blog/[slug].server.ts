@@ -1,4 +1,5 @@
 import { defineHandler, defineHead } from "void";
+
 import { type CompiledPost, getCompiledPost } from "@/lib/blog/compiled-posts";
 import { data as posts } from "@/lib/blog/posts.data";
 import { pageHead } from "@/lib/seo";

@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+
 import { AboutDialogue } from "@/components/about/about-dialogue";
 import {
   IconArrowUpRight,
@@ -50,11 +51,11 @@ function SkillsPanel() {
       <div className={HAND_CARD}>
         <span
           aria-hidden="true"
-          className="mb-1.5 hidden text-accent text-xs leading-none lg:block"
+          className="mb-1.5 hidden text-xs leading-none text-accent lg:block"
         >
           ◆
         </span>
-        <span className="font-bold text-foreground-strong text-sm leading-relaxed">
+        <span className="text-sm leading-relaxed font-bold text-foreground-strong">
           <PhraseText phrases={title} />
         </span>
       </div>
@@ -99,12 +100,12 @@ function HandLink({
           {since ? (
             <span
               aria-hidden="true"
-              className="absolute top-3 right-3.5 font-display text-accent text-sm leading-none"
+              className="absolute top-3 right-3.5 font-display text-sm leading-none text-accent"
             >
               {since.slice(0, 4)}
             </span>
           ) : null}
-          <span className="block font-bold text-foreground-strong text-sm leading-relaxed">
+          <span className="block text-sm leading-relaxed font-bold text-foreground-strong">
             {shortName ? (
               <>
                 <span aria-hidden="true">{shortName}</span>
@@ -142,7 +143,7 @@ function Tooltip({ children }: { children: React.ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 whitespace-nowrap rounded-full bg-foreground-strong px-2.5 py-1 font-bold text-background text-xs opacity-0 transition-opacity duration-(--duration-fast) ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
+      className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-full bg-foreground-strong px-2.5 py-1 text-xs font-bold whitespace-nowrap text-background opacity-0 transition-opacity duration-(--duration-fast) ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
     >
       {children}
     </span>
@@ -187,7 +188,7 @@ function SocialsPanel() {
 
 function Summary() {
   return (
-    <div className="anim-stagger mx-auto w-full max-w-300 px-5 pt-10 md:pt-14">
+    <div className="mx-auto w-full max-w-300 anim-stagger px-5 pt-10 md:pt-14">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <section>
           <SectionHeading eyebrow="できること">Skills</SectionHeading>
@@ -201,7 +202,7 @@ function Summary() {
                   <span className="size-1.5 rounded-full bg-accent" />
                 </span>
                 <div>
-                  <h3 className="font-bold text-foreground-strong text-sm md:text-base">
+                  <h3 className="text-sm font-bold text-foreground-strong md:text-base">
                     <PhraseText phrases={title} />
                   </h3>
                   {description.length > 0 ? (
@@ -225,13 +226,13 @@ function Summary() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="-mx-3 group flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
+                    className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
                   >
                     <Mark className="size-6 shrink-0 object-contain" />
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="font-bold text-foreground-strong text-sm md:text-base">
+                      <span className="text-sm font-bold text-foreground-strong md:text-base">
                         <PhraseText phrases={phrases} />
-                        <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                        <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                       <span className="text-xs">
                         {role} · {since}–
