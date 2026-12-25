@@ -3,7 +3,7 @@ import path from "node:path";
 
 import matter from "gray-matter";
 
-import { describeImage } from "../images";
+import { describeImageInDraft } from "../images";
 import { type Frontmatter, frontmatterSchema, type PostMeta } from "./schema";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
@@ -21,10 +21,11 @@ function readingMinutes(body: string) {
 }
 
 function toMeta({ slug, frontmatter, body }: RawPost): PostMeta {
-  const { image, ...rest } = frontmatter;
+  const { image: source, ...rest } = frontmatter;
+  const image = source && describeImageInDraft(source);
   return {
     ...rest,
-    ...(image && { image: describeImage(image) }),
+    ...(image && { image }),
     slug,
     readingMinutes: readingMinutes(body),
   };
