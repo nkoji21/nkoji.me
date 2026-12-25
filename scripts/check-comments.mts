@@ -59,7 +59,7 @@ function findComments(file: string, source: string): Comment[] {
   return findInScript(file, source);
 }
 
-const args = process.argv.slice(2);
+const args: string[] = process.argv.slice(2);
 const files = (args.length > 0 ? args : trackedFiles()).filter(
   (file) => TARGET.test(file) && !EXCLUDED.test(file),
 );
