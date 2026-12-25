@@ -37,6 +37,9 @@ jobs:
       - name: Lint
         run: pnpm biome ci .
 
+      - name: Check comments
+        run: pnpm lint:comments
+
       - name: Typecheck
         run: pnpm tsc --noEmit
 
