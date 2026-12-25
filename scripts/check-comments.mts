@@ -1,12 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
+
 import ts from "typescript";
 
 type Comment = { index: number; text: string };
 
 const TARGET = /\.(?:[cm]?[jt]sx?|css|ya?ml)$/;
 const EXCLUDED = /(?:^|\/)pnpm-lock\.yaml$/;
-const DIRECTIVE = /biome-ignore|@ts-expect-error|^\/\/\/\s*</;
+const DIRECTIVE = /oxlint-disable|@ts-expect-error|^\/\/\/\s*</;
 const ACTION_VERSION = /^# v\d+(?:\.\d+)*$/;
 
 function trackedFiles() {
