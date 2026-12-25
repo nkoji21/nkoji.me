@@ -8,6 +8,7 @@ const dateString = z
 export const frontmatterSchema = z.object({
   title: z.string().min(1),
   date: dateString,
+  updated: dateString.optional(),
   topic: z.string().min(1),
   draft: z.boolean().default(false),
   image: z.string().optional(),

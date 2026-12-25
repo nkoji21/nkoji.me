@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Analytics } from "@/components/layout/analytics";
 import { HeaderBar } from "@/components/layout/header-bar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { RouteAnnouncer } from "@/components/layout/route-announcer";
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
       </HeaderBar>
       <main className="flex flex-1 flex-col pb-28 md:pb-16">{children}</main>
+      <Analytics />
       <RouteAnnouncer />
       <LeaveReset />
       <MobileNav />

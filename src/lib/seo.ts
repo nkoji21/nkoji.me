@@ -1,4 +1,5 @@
-import { SITE_URL } from "./site";
+import type { PostMeta } from "./blog/schema";
+import { SITE_AUTHOR, SITE_URL } from "./site";
 
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
 
@@ -8,10 +9,13 @@ type PageHead = {
   title?: string;
   description?: string;
   path: string;
-  article?: { slug: string; publishedTime: string };
+  article?: PostMeta;
 };
 
 const SITE_DESCRIPTION = "Personal website of nkoji.";
+
+const toJsonLd = (value: unknown) =>
+  JSON.stringify(value).replaceAll("<", "\\u003c");
 
 export function pageHead({
   title,
@@ -27,6 +31,28 @@ export function pageHead({
   return {
     ...(title && { title }),
     link: [{ rel: "canonical", href: url }],
+    ...(article && {
+      script: [
+        {
+          type: "application/ld+json",
+          innerHTML: toJsonLd({
+            "@context": "https://schema.org",
+            "@type": "BlogPosting",
+            headline: article.title,
+            description,
+            image: image.url,
+            datePublished: article.date,
+            dateModified: article.updated ?? article.date,
+            mainEntityOfPage: url,
+            author: {
+              "@type": "Person",
+              name: SITE_AUTHOR.name,
+              url: `${SITE_URL}/about`,
+            },
+          }),
+        },
+      ],
+    }),
     meta: [
       { name: "description", content: description },
       { property: "og:title", content: title ?? "nkoji" },
@@ -42,8 +68,16 @@ export function pageHead({
         ? [
             {
               property: "article:published_time",
-              content: article.publishedTime,
+              content: article.date,
             },
+            ...(article.updated
+              ? [
+                  {
+                    property: "article:modified_time",
+                    content: article.updated,
+                  },
+                ]
+              : []),
           ]
         : []),
       {
