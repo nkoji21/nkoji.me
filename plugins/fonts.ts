@@ -1,6 +1,7 @@
 import { globSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+
 import subsetFont from "subset-font";
 import type { Plugin } from "vite";
 
@@ -32,7 +33,9 @@ async function collectText() {
   const texts = await Promise.all(
     globSync(TEXT_SOURCES).map((file) => readFile(file, "utf8")),
   );
-  return [...new Set([...ALWAYS_INCLUDED, ...texts.join("")])].sort().join("");
+  return [...new Set([...ALWAYS_INCLUDED, ...texts.join("")])]
+    .toSorted()
+    .join("");
 }
 
 async function createFontFiles(): Promise<FontFile[]> {

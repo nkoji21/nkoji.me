@@ -35,12 +35,10 @@ function loadAbout() {
         invite: toLine(allHeard.invite),
       },
       more: { choice: more.choice, reply: toLine(more.reply) },
-      topics: DIALOGUE.topics.map(
-        (topic): DialogueTopic => ({
-          ...topic,
-          lines: topic.lines.map(toLine),
-        }),
-      ),
+      topics: DIALOGUE.topics.map((topic): DialogueTopic => ({
+        ...topic,
+        lines: topic.lines.map(toLine),
+      })),
     },
   };
 }

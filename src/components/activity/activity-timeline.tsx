@@ -67,7 +67,7 @@ export function ActivityTimeline({ className = "" }: { className?: string }) {
     <div className={`flex flex-col gap-7 ${className}`}>
       {groupByYear(activities).map(({ year, items }) => (
         <section key={year}>
-          <h3 className="font-bold text-foreground-strong text-sm tracking-wider">
+          <h3 className="text-sm font-bold tracking-wider text-foreground-strong">
             {year}
           </h3>
 
@@ -95,24 +95,24 @@ export function ActivityTimeline({ className = "" }: { className?: string }) {
                     className={`min-w-0 flex-1 ${index === items.length - 1 ? "" : "pb-5"}`}
                   >
                     <div className="flex items-center gap-2.5">
-                      <span className="font-bold text-accent text-xs">
+                      <span className="text-xs font-bold text-accent">
                         {formatPeriod(period)}
                       </span>
                       {isOngoing ? (
-                        <span className="rounded-xl bg-accent px-2 py-0.5 text-on-accent text-xs">
+                        <span className="rounded-xl bg-accent px-2 py-0.5 text-xs text-on-accent">
                           現在
                         </span>
                       ) : null}
                     </div>
 
                     <Card href={href}>
-                      <p className="font-bold text-foreground-strong text-lg md:text-xl">
+                      <p className="text-lg font-bold text-foreground-strong md:text-xl">
                         {name}
                         {href ? (
                           isExternal(href) ? (
-                            <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-fast ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            <IconArrowUpRight className="duration-fast ml-1.5 inline size-3.5 align-middle text-accent transition-transform ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           ) : (
-                            <IconCaretRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-fast ease-out group-hover:translate-x-0.5" />
+                            <IconCaretRight className="duration-fast ml-1.5 inline size-3.5 align-middle text-accent transition-transform ease-out group-hover:translate-x-0.5" />
                           )
                         ) : null}
                       </p>

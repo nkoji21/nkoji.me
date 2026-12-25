@@ -1,4 +1,5 @@
 import { type ComponentType, createElement, type ElementType } from "react";
+
 import { CodeBlock } from "@/components/blog/code-block";
 import { HeadingLink } from "@/components/blog/heading-link";
 import { PostImage } from "@/components/blog/post-image";

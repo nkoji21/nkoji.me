@@ -18,14 +18,14 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
   return (
     <div className="mx-auto w-full max-w-300 flex-1 px-5 pt-12 xl:grid xl:grid-cols-[11.25rem_45rem_11.25rem] xl:justify-between">
       <aside className="hidden xl:block">
-        <div className="anim-rise sticky top-24 -ml-3 max-h-[calc(100dvh-8rem)] overflow-y-auto pl-3">
+        <div className="sticky top-24 -ml-3 max-h-[calc(100dvh-8rem)] anim-rise overflow-y-auto pl-3">
           <BlogNav currentSlug={meta.slug} />
         </div>
       </aside>
 
-      <div className="mx-auto flex w-full min-w-0 max-w-180 flex-col">
+      <div className="mx-auto flex w-full max-w-180 min-w-0 flex-col">
         <article className="flex flex-col">
-          <header className="anim-rise flex flex-col items-center text-center">
+          <header className="flex anim-rise flex-col items-center text-center">
             <p className="flex gap-3 text-xs">
               <span>
                 {formatDate(meta.date)}
@@ -34,7 +34,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
               <span>{meta.topic}</span>
             </p>
 
-            <h1 className="mt-3 text-balance font-bold text-2xl text-foreground-strong leading-[1.4] md:text-[2rem]">
+            <h1 className="mt-3 text-2xl leading-[1.4] font-bold text-balance text-foreground-strong md:text-[2rem]">
               <PhraseText phrases={post.titlePhrases} />
             </h1>
 
@@ -76,7 +76,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
               href={`${CONTENT_REPO_EDIT_BASE}/${meta.slug}.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center rounded-xl border border-line px-4 py-2.25 text-foreground-strong text-xs transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-97"
+              className="duration-fast inline-flex items-center rounded-xl border border-line px-4 py-2.25 text-xs text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
             >
               この記事を編集する
             </a>
@@ -88,7 +88,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
       </div>
 
       <aside className="hidden xl:block">
-        <div className="anim-rise sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto">
+        <div className="sticky top-24 max-h-[calc(100dvh-8rem)] anim-rise overflow-y-auto">
           <TocRail items={toc} />
         </div>
       </aside>

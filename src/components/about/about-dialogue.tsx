@@ -1,4 +1,3 @@
-import vrchat from "virtual:image/about/vrchat.webp";
 import {
   type CSSProperties,
   Fragment,
@@ -10,6 +9,8 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import vrchat from "virtual:image/about/vrchat.webp";
+
 import { Image } from "@/components/ui/image";
 import type { AboutData, DialogueTopic, Line } from "@/lib/about/about.data";
 import type { TopicPanel } from "@/lib/about/dialogue";
@@ -38,9 +39,9 @@ const SUGGESTED = 2;
 const CHAR_MS = 34;
 const COMMA_MS = 140;
 const STOP_MS = 280;
-const COMMA = new Set([..."、，,"]);
-const STOP = new Set([..."。！？!?…"]);
-const SILENT = new Set([..."、。，．,.！？!?…〜ー ・「」（）"]);
+const COMMA = new Set("、，,");
+const STOP = new Set("。！？!?…");
+const SILENT = new Set("、。，．,.！？!?…〜ー ・「」（）");
 
 function joinLines(a: Line, b: Line): Line {
   return {
@@ -93,13 +94,12 @@ function usePrefersReducedMotion() {
 function TypedLine({ phrases, count }: { phrases: string[]; count: number }) {
   let rest = count;
   return (
-    <span className="break-keep wrap-anywhere">
+    <span className="wrap-anywhere break-keep">
       {phrases.map((phrase, i) => {
         const chars = Array.from(phrase);
         const shown = Math.max(0, Math.min(rest, chars.length));
         rest -= chars.length;
         return (
-          // biome-ignore lint/suspicious/noArrayIndexKey: 同じ文節が 2 回出ることがあり、並びは変わらない
           <Fragment key={i}>
             {i > 0 ? <wbr /> : null}
             {chars.slice(0, shown).join("")}
@@ -386,13 +386,13 @@ export function AboutDialogue({
         <div className="relative">
           <div
             style={{ "--iris-delay": IRIS_DELAY } as CSSProperties}
-            className={`relative aspect-[25/16] w-full overflow-hidden bg-(--cyan-97) @container md:aspect-auto md:transition-[height,min-height] md:duration-(--duration-slow) md:ease-in-out ${
+            className={`@container relative aspect-[25/16] w-full overflow-hidden bg-(--cyan-97) md:aspect-auto md:transition-[height,min-height] md:duration-(--duration-slow) md:ease-in-out ${
               stage === "tall"
                 ? "md:h-[calc((min(100vw,75rem)_-_2.5rem)*9/16)] lg:h-[calc(100dvh_-_12.25rem)] lg:min-h-120"
                 : "md:h-[calc((min(100vw,75rem)_-_2.5rem)*11/30)] md:min-h-0"
             } ${"[--iris-unit:4.7cqw] [--iris-x:50%] [--iris-y:50%] md:[--iris-x:66%]"}`}
           >
-            <div className="anim-iris absolute inset-0">
+            <div className="absolute inset-0 anim-iris">
               <Image
                 image={vrchat}
                 alt=""
@@ -411,7 +411,7 @@ export function AboutDialogue({
             type="button"
             data-hover-sound
             onClick={toggleView}
-            className={`absolute top-3 right-3 z-10 flex min-h-11 items-center rounded-full px-4 font-bold text-foreground-strong text-xs transition-[background-color,transform] duration-(--duration-fast) ease-out hover:bg-surface active:scale-97 md:top-4 md:right-4 lg:min-h-9 border border-line bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75`}
+            className={`absolute top-3 right-3 z-10 flex min-h-11 items-center rounded-full border border-line bg-background/85 px-4 text-xs font-bold text-foreground-strong backdrop-blur-md transition-[background-color,transform] duration-(--duration-fast) ease-out hover:bg-surface active:scale-97 supports-[backdrop-filter]:bg-background/75 md:top-4 md:right-4 lg:min-h-9`}
           >
             <span
               key={stage}
@@ -458,7 +458,7 @@ export function AboutDialogue({
               ) : null}
 
               <div
-                className="anim-bubble-in relative z-10 order-1 rounded-3xl border border-line bg-surface origin-[50%_100%] lg:origin-[100%_30%]"
+                className="relative z-10 order-1 origin-[50%_100%] anim-bubble-in rounded-3xl border border-line bg-surface lg:origin-[100%_30%]"
                 style={
                   {
                     "--delay": switches > 0 ? "0.1s" : BUBBLE_DELAY,
@@ -467,7 +467,7 @@ export function AboutDialogue({
               >
                 <span
                   aria-hidden="true"
-                  className="absolute -top-2.5 right-[30%] size-5 rotate-45 border-line border-t border-l bg-surface lg:top-10 lg:-right-2.5 lg:border-l-0 lg:border-r"
+                  className="absolute -top-2.5 right-[30%] size-5 rotate-45 border-t border-l border-line bg-surface lg:top-10 lg:-right-2.5 lg:border-r lg:border-l-0"
                 />
                 <div
                   style={{ height: bodyHeight }}
@@ -484,7 +484,7 @@ export function AboutDialogue({
                     >
                       <span
                         aria-hidden="true"
-                        className="block text-foreground-strong leading-relaxed"
+                        className="block leading-relaxed text-foreground-strong"
                       >
                         {line ? (
                           <TypedLine phrases={line.phrases} count={typed} />
@@ -493,7 +493,7 @@ export function AboutDialogue({
                       {line && !isTyping && !isLast ? (
                         <span
                           aria-hidden="true"
-                          className="anim-hop absolute right-6 bottom-4 block size-0 border-x-[6px] border-x-transparent border-t-[8px] border-t-accent"
+                          className="absolute right-6 bottom-4 block size-0 anim-hop border-x-[6px] border-t-[8px] border-x-transparent border-t-accent"
                         />
                       ) : null}
                     </button>
@@ -517,7 +517,7 @@ export function AboutDialogue({
                       aria-label="聞きたいこと"
                       onKeyDown={moveFocus}
                       inert={isChoiceLeaving || !areChoicesReady}
-                      className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 lg:gap-1.5 transition-opacity duration-(--duration-fast) ease-out ${isChoiceLeaving ? "opacity-0" : ""}`}
+                      className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 transition-opacity duration-(--duration-fast) ease-out lg:gap-1.5 ${isChoiceLeaving ? "opacity-0" : ""}`}
                     >
                       {offered.map((topic, i) => {
                         const isAdded = i >= SUGGESTED;
@@ -557,7 +557,7 @@ export function AboutDialogue({
                       {pinned.map((topic) => (
                         <li
                           key={topic.id}
-                          className="anim-choice-in flex basis-full justify-end"
+                          className="flex basis-full anim-choice-in justify-end"
                           style={{ "--i": SUGGESTED + 1 } as CSSProperties}
                         >
                           {topicButton(topic)}

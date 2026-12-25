@@ -1,4 +1,5 @@
 import path from "node:path";
+
 import { normalizePath, type Plugin, runnerImport } from "vite";
 
 const DATA_FILE = /\.data\.ts$/;

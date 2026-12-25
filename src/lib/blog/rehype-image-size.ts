@@ -1,5 +1,6 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
+
 import { describeImage } from "../images";
 
 export function rehypeImageSize() {

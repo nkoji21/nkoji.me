@@ -1,4 +1,5 @@
 import avatar from "virtual:image/na.webp";
+
 import { ProtectedImage } from "@/components/ui/protected-image";
 
 export function Avatar({

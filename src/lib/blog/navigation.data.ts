@@ -1,6 +1,6 @@
+import { getAllPostMeta } from ".";
 import { defineLoader } from "../../../plugins/build-data";
 import { splitPhrases } from "../phrases";
-import { getAllPostMeta } from ".";
 
 const RECENT_COUNT = 5;
 

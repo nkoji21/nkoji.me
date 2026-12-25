@@ -1,6 +1,8 @@
 import { readFile } from "node:fs/promises";
+
 import satori from "satori";
 import sharp from "sharp";
+
 import type { PostMeta } from "../src/lib/blog/schema";
 import { layoutOgTitle } from "../src/lib/og-title";
 import { OG_IMAGE_SIZE } from "../src/lib/seo";
@@ -68,7 +70,6 @@ export async function renderOgImage({ title, topic }: PostMeta) {
             }}
           >
             {titleLayout.phrases.map((phrase, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: 並びは変わらない
               <span key={i} style={{ whiteSpace: "pre" }}>
                 {phrase}
               </span>

@@ -1,5 +1,6 @@
 import { Link, useRouter } from "@void/react";
 import type { MouseEventHandler, ReactNode } from "react";
+
 import { playSound } from "@/lib/sound";
 
 const LEAVE_MS = 600;

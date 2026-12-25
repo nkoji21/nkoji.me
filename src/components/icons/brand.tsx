@@ -1,4 +1,5 @@
 import techc from "virtual:image/about/activities/techc.webp";
+
 import { Image } from "@/components/ui/image";
 
 type BrandIconProps = {

@@ -1,6 +1,7 @@
 import type { Element, Root } from "hast";
 import { toString as hastToString } from "hast-util-to-string";
 import { visit } from "unist-util-visit";
+
 import { splitPhrases } from "../phrases";
 
 export type TocItem = {

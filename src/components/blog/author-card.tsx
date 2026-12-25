@@ -6,7 +6,7 @@ export function AuthorCard() {
   return (
     <SoundLink
       href="/about"
-      className="flex items-center gap-5 rounded-2xl bg-surface px-7 py-6.5 transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-99"
+      className="duration-fast flex items-center gap-5 rounded-2xl bg-surface px-7 py-6.5 transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-99"
     >
       <Avatar className="size-21 shrink-0" />
       <div className="flex flex-col gap-1.5">

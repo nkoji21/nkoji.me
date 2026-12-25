@@ -1,5 +1,6 @@
 import type { Element, ElementContent, Root } from "hast";
 import { SKIP, visit } from "unist-util-visit";
+
 import { splitPhrases } from "../phrases";
 
 const HEADINGS = new Set(["h2", "h3", "h4"]);

@@ -1,8 +1,10 @@
 import path from "node:path";
+
 import tailwindcss from "@tailwindcss/vite";
 import { voidReact } from "@void/react/plugin";
 import { defineConfig } from "vite";
 import { voidPlugin } from "void";
+
 import { buildDataPlugin } from "./plugins/build-data";
 import { contentPlugin } from "./plugins/content";
 import { fontsPlugin } from "./plugins/fonts";

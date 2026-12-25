@@ -2,11 +2,11 @@ import { loadDefaultJapaneseParser } from "budoux";
 
 const parser = loadDefaultJapaneseParser();
 
-const NO_LINE_START = new Set([
-  ..."、。，．,.・：；:;！？!?）」』】〕〉》］｝)]}ー々ゝゞヽヾぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ",
-]);
+const NO_LINE_START = new Set(
+  "、。，．,.・：；:;！？!?）」』】〕〉》］｝)]}ー々ゝゞヽヾぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ",
+);
 
-const NO_LINE_END = new Set([..."（「『【〔〈《［｛([{"]);
+const NO_LINE_END = new Set("（「『【〔〈《［｛([{");
 
 export function splitPhrases(text: string): string[] {
   const phrases: string[] = [];
