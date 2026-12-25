@@ -1,14 +1,20 @@
+import fontUrls from "virtual:font-urls";
 import type { ReactNode } from "react";
+import { preload } from "react-dom";
 import { Analytics } from "@/components/layout/analytics";
 import { HeaderBar } from "@/components/layout/header-bar";
 import { MobileNav } from "@/components/layout/mobile-nav";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LeaveReset } from "@/components/ui/leave-reset";
-import "@fontsource-variable/m-plus-1/wght.css";
+import "virtual:fonts.css";
 import "@/styles/fonts.css";
 import "@/styles/globals.css";
 
 export default function RootLayout({ children }: { children: ReactNode }) {
+  for (const url of fontUrls) {
+    preload(url, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
+
   return (
     <div className="flex min-h-dvh flex-col">
       <HeaderBar>
