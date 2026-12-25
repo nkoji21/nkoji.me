@@ -1,11 +1,11 @@
-"use client";
+import type { ComponentProps, MouseEvent } from "react";
+import { Image } from "@/components/ui/image";
 
-import Image, { type ImageProps } from "next/image";
-
-interface ProtectedImageProps extends Omit<ImageProps, "draggable"> {}
-
-export function ProtectedImage({ className, ...props }: ProtectedImageProps) {
-  const handleContextMenu = (e: React.MouseEvent) => {
+export function ProtectedImage({
+  className,
+  ...props
+}: ComponentProps<typeof Image>) {
+  const handleContextMenu = (e: MouseEvent) => {
     e.preventDefault();
   };
 

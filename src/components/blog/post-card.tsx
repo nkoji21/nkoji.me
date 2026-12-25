@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Image } from "@/components/ui/image";
 import { SoundLink } from "@/components/ui/sound-link";
 import { Tag } from "@/components/ui/tag";
 import type { PostMeta } from "@/lib/blog";
@@ -18,11 +18,10 @@ export function PostCard({ post }: { post: PostMeta }) {
       <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-surface">
         {post.image ? (
           <Image
-            src={post.image}
+            image={post.image}
             alt=""
-            fill
             sizes={CARD_SIZES}
-            className="object-cover transition-transform duration-(--duration-slow) ease-out group-hover:scale-105"
+            className="size-full object-cover transition-transform duration-(--duration-slow) ease-out group-hover:scale-105"
           />
         ) : (
           <span className="text-xs">画像</span>
