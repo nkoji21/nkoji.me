@@ -1,19 +1,19 @@
-"use client";
-
-import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { IconX } from "@/components/icons";
+import { Image } from "@/components/ui/image";
 import { playSound } from "@/lib/sound";
 
 const MAX_WIDTH = 560;
 
 export function PostImage({
   src,
+  srcSet,
   alt,
   width,
   height,
 }: {
   src?: string;
+  srcSet?: string;
   alt?: string;
   width?: number;
   height?: number;
@@ -49,9 +49,10 @@ export function PostImage({
   if (!src) return null;
 
   if (!width || !height) {
-    // biome-ignore lint/performance/noImgElement: 実寸が取れない画像のフォールバック
     return <img src={src} alt={alt ?? ""} className="rounded-xl" />;
   }
+
+  const image = { src, srcSet, width, height };
 
   return (
     <>
@@ -63,10 +64,8 @@ export function PostImage({
         style={{ maxWidth: Math.min(width, MAX_WIDTH) }}
       >
         <Image
-          src={src}
+          image={image}
           alt={alt ?? ""}
-          width={width}
-          height={height}
           sizes={`${MAX_WIDTH}px`}
           className="h-auto w-full rounded-xl"
         />
@@ -86,10 +85,8 @@ export function PostImage({
           />
           <div className="pointer-events-none relative flex max-h-full w-full max-w-240 items-center justify-center">
             <Image
-              src={src}
+              image={image}
               alt={alt ?? ""}
-              width={width}
-              height={height}
               sizes="100vw"
               className="h-auto max-h-[90dvh] w-full rounded-none object-contain"
             />

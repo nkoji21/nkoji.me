@@ -1,13 +1,12 @@
-import Image from "next/image";
+import chara from "virtual:image/chara.webp";
+import { Image } from "@/components/ui/image";
 
 export function PeekChara() {
   return (
     <Image
-      src="/chara.webp"
+      image={chara}
       alt=""
       aria-hidden="true"
-      width={240}
-      height={240}
       sizes="96px"
       className={[
         "pointer-events-none -z-20 absolute top-0 right-5 w-16 md:w-20",

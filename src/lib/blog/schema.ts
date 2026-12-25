@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { ResponsiveImage } from "../images";
 
 const dateString = z
   .union([z.iso.date(), z.date()])
@@ -15,7 +16,8 @@ export const frontmatterSchema = z.object({
 
 export type Frontmatter = z.infer<typeof frontmatterSchema>;
 
-export type PostMeta = Frontmatter & {
+export type PostMeta = Omit<Frontmatter, "image"> & {
+  image?: ResponsiveImage;
   slug: string;
   readingMinutes: number;
 };

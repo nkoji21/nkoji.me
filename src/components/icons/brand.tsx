@@ -1,4 +1,5 @@
-import Image from "next/image";
+import techc from "virtual:image/about/activities/techc.webp";
+import { Image } from "@/components/ui/image";
 
 type BrandIconProps = {
   className?: string;
@@ -113,11 +114,10 @@ export function Brand42({ className }: BrandIconProps) {
 export function BrandTechC({ className }: BrandIconProps) {
   return (
     <Image
-      src="/about/activities/techc.webp"
+      image={techc}
       alt=""
       aria-hidden="true"
-      width={86}
-      height={86}
+      sizes="1.5rem"
       className={className}
     />
   );

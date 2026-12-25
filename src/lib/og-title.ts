@@ -1,4 +1,4 @@
-import { splitPhrases } from "@/lib/phrases";
+import { splitPhrases } from "./phrases";
 
 const FONT_SIZES = [64, 56, 48, 40] as const;
 const MAX_LINES = 3;

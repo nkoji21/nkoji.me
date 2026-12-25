@@ -1,5 +1,3 @@
-"use client";
-
 import { IconEnvelope } from "@/components/icons";
 import { playSound } from "@/lib/sound";
 

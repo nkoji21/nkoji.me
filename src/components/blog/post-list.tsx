@@ -1,7 +1,4 @@
-"use client";
-
-import { useSearchParams } from "next/navigation";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { PostCard } from "@/components/blog/post-card";
 import { IconMagnifyingGlass } from "@/components/icons";
 import { Dropdown, type DropdownOption } from "@/components/ui/dropdown";
@@ -29,8 +26,15 @@ function toOptions(
   ];
 }
 
+function subscribeToHistory(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  return () => window.removeEventListener("popstate", onChange);
+}
+
+const readTopic = () => new URLSearchParams(location.search).get("topic");
+
 export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
-  const topic = useSearchParams().get("topic");
+  const topic = useSyncExternalStore(subscribeToHistory, readTopic, () => null);
   const known = topic !== null && posts.some((post) => post.topic === topic);
   return (
     <PostList

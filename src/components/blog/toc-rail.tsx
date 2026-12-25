@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { PhraseText } from "@/components/ui/phrase-text";
 import type { TocItem } from "@/lib/blog";

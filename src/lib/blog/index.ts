@@ -1,6 +1,7 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
+import { describeImage } from "../images";
 import { type Frontmatter, frontmatterSchema, type PostMeta } from "./schema";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
@@ -18,7 +19,13 @@ function readingMinutes(body: string) {
 }
 
 function toMeta({ slug, frontmatter, body }: RawPost): PostMeta {
-  return { ...frontmatter, slug, readingMinutes: readingMinutes(body) };
+  const { image, ...rest } = frontmatter;
+  return {
+    ...rest,
+    ...(image && { image: describeImage(image) }),
+    slug,
+    readingMinutes: readingMinutes(body),
+  };
 }
 
 async function readPost(fileName: string): Promise<RawPost> {

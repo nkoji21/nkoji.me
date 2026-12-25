@@ -1,17 +1,10 @@
 import { readFile } from "node:fs/promises";
-import path from "node:path";
-import { ImageResponse } from "next/og";
-import { getAllPostMeta, getPost } from "@/lib/blog";
-import { layoutOgTitle } from "@/lib/og-title";
-import { SITE_AUTHOR } from "@/lib/site";
-
-export const size = { width: 1200, height: 630 };
-export const contentType = "image/png";
-export const alt = "";
-
-export async function generateStaticParams() {
-  return (await getAllPostMeta()).map(({ slug }) => ({ slug }));
-}
+import satori from "satori";
+import sharp from "sharp";
+import type { PostMeta } from "../src/lib/blog/schema";
+import { layoutOgTitle } from "../src/lib/og-title";
+import { OG_IMAGE_SIZE } from "../src/lib/seo";
+import { SITE_AUTHOR } from "../src/lib/site";
 
 const COLOR = {
   background: "#e1eaeb",
@@ -22,28 +15,19 @@ const COLOR = {
   accent: "#007187",
 } as const;
 
-function readAsset(name: string) {
-  return readFile(path.join(process.cwd(), "src/app/blog/[slug]", name));
-}
+const readAsset = (name: string) => readFile(`src/assets/${name}`);
 
-export default async function Image({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const post = await getPost((await params).slug);
-  const title = post?.meta.title ?? "";
+export async function renderOgImage({ title, topic }: PostMeta) {
   const titleLayout = layoutOgTitle(title, 944);
-  const topic = post?.meta.topic ?? "";
-
   const [fontBold, avatar] = await Promise.all([
     readAsset("MPLUS1-Bold.ttf"),
     readAsset("avatar.jpg"),
   ]);
 
-  return new ImageResponse(
+  const svg = await satori(
     <div
       style={{
+        boxSizing: "border-box",
         display: "flex",
         width: "100%",
         height: "100%",
@@ -99,7 +83,6 @@ export default async function Image({
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
-            {/* biome-ignore lint/performance/noImgElement: Satori は next/image を解釈しない */}
             <img
               src={`data:image/jpeg;base64,${avatar.toString("base64")}`}
               width={72}
@@ -134,10 +117,12 @@ export default async function Image({
       </div>
     </div>,
     {
-      ...size,
+      ...OG_IMAGE_SIZE,
       fonts: [
         { name: "M PLUS 1", data: fontBold, weight: 700, style: "normal" },
       ],
     },
   );
+
+  return sharp(Buffer.from(svg)).png().toBuffer();
 }

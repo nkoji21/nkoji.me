@@ -1,8 +1,6 @@
-import { Phrases } from "@/components/ui/phrases";
+import { PhraseText } from "@/components/ui/phrase-text";
 import { SoundLink } from "@/components/ui/sound-link";
-import type { PostMeta } from "@/lib/blog";
-
-const RECENT_COUNT = 5;
+import { data as navigation } from "@/lib/blog/navigation.data";
 
 function topicHref(topic: string) {
   return `/blog?topic=${encodeURIComponent(topic)}`;
@@ -32,15 +30,8 @@ function GroupLabel({ children }: { children: React.ReactNode }) {
   return <p className="px-3 pt-6 pb-2 text-xs">{children}</p>;
 }
 
-export function BlogNav({
-  posts,
-  currentSlug,
-}: {
-  posts: PostMeta[];
-  currentSlug: string;
-}) {
-  const recent = posts.slice(0, RECENT_COUNT);
-  const topics = [...new Set(posts.map((post) => post.topic))];
+export function BlogNav({ currentSlug }: { currentSlug: string }) {
+  const { recent, topics } = navigation;
 
   return (
     <nav aria-label="ブログ" className="-ml-3 text-sm">
@@ -54,7 +45,7 @@ export function BlogNav({
               href={`/blog/${post.slug}`}
               current={post.slug === currentSlug}
             >
-              <Phrases text={post.title} />
+              <PhraseText phrases={post.titlePhrases} />
             </NavLink>
           </li>
         ))}

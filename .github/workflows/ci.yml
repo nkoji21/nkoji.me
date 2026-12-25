@@ -41,7 +41,7 @@ jobs:
         run: pnpm lint:comments
 
       - name: Typecheck
-        run: pnpm tsc --noEmit
+        run: pnpm typecheck
 
       - name: Build
         run: pnpm build

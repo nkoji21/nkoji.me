@@ -1,4 +1,5 @@
-import { ProtectedImage } from "@/components/ProtectedImage";
+import avatar from "virtual:image/na.webp";
+import { ProtectedImage } from "@/components/ui/protected-image";
 
 export function Avatar({
   className,
@@ -9,10 +10,9 @@ export function Avatar({
 }) {
   return (
     <ProtectedImage
-      src="/na.webp"
+      image={avatar}
       alt="nkoji"
-      width={512}
-      height={512}
+      sizes="(min-width: 48rem) 16rem, 12rem"
       className={`rounded-full ${className ?? ""}`}
       style={style}
     />

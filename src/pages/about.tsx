@@ -1,24 +1,28 @@
-import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { AboutDialogue, type Line } from "@/components/about/about-dialogue";
-import { IconArrowUpRight, IconPaperPlane } from "@/components/icons";
+import { AboutDialogue } from "@/components/about/about-dialogue";
+import {
+  IconArrowUpRight,
+  IconBooks,
+  IconPaperPlane,
+} from "@/components/icons";
+import { Brand42, BrandTechC, BrandYamadaUI } from "@/components/icons/brand";
 import { SOCIAL_LINKS, SocialTiles } from "@/components/layout/social-links";
-import { Phrases } from "@/components/ui/phrases";
+import { PhraseText } from "@/components/ui/phrase-text";
 import { SectionHeading } from "@/components/ui/section-heading";
-import { DIALOGUE, type ScriptLine } from "@/lib/about/dialogue";
-import { ACTIVITIES, BOOKSHELF, SKILLS } from "@/lib/about/profile";
-import { splitPhrases } from "@/lib/phrases";
+import { data as about } from "@/lib/about/about.data";
+import { ACTIVITIES, BOOKSHELF } from "@/lib/about/profile";
 
-export const metadata: Metadata = {
-  title: "About",
-  description:
-    "デザインが好きなソフトウェアエンジニア。Webを中心にプロダクトをつくっています。",
+const ACTIVITY_ICONS: Record<string, HandLinkProps["icon"]> = {
+  "Yamada UI": BrandYamadaUI,
+  "42 Tokyo": Brand42,
+  東京デザインテクノロジーセンター専門学校: BrandTechC,
 };
 
-const toLine = (line: ScriptLine): Line => {
-  const { text, card } = typeof line === "string" ? { text: line } : line;
-  return { text, phrases: splitPhrases(text), card };
-};
+const activities = ACTIVITIES.map((activity, i) => ({
+  ...activity,
+  phrases: about.activityNames[i],
+  icon: ACTIVITY_ICONS[activity.name],
+}));
 
 const TILTS = [
   "-3deg",
@@ -41,8 +45,8 @@ const HAND_CARD = [
 ].join(" ");
 
 function SkillsPanel() {
-  return SKILLS.map(({ title }, i) => (
-    <div key={title} data-index={i} style={slot(i)} className={SLOT}>
+  return about.skills.map(({ title }, i) => (
+    <div key={title.join("")} data-index={i} style={slot(i)} className={SLOT}>
       <div className={HAND_CARD}>
         <span
           aria-hidden="true"
@@ -51,7 +55,7 @@ function SkillsPanel() {
           ◆
         </span>
         <span className="font-bold text-foreground-strong text-sm leading-relaxed">
-          <Phrases text={title} />
+          <PhraseText phrases={title} />
         </span>
       </div>
     </div>
@@ -62,6 +66,7 @@ type HandLinkProps = {
   index: number;
   order?: number;
   name: string;
+  phrases?: string[];
   shortName?: string;
   role: string;
   since?: string;
@@ -73,6 +78,7 @@ function HandLink({
   index,
   order = index,
   name,
+  phrases = [name],
   shortName,
   role,
   since,
@@ -105,7 +111,7 @@ function HandLink({
                 <span className="sr-only">{name}</span>
               </>
             ) : (
-              <Phrases text={name} />
+              <PhraseText phrases={phrases} />
             )}
             <IconArrowUpRight className="ml-1 inline size-3.5 align-middle text-accent lg:size-3" />
           </span>
@@ -120,13 +126,13 @@ function HandLink({
 }
 
 function ActivitiesPanel() {
-  return ACTIVITIES.map((activity, i) => (
+  return activities.map((activity, i) => (
     <HandLink key={activity.name} index={i} {...activity} />
   ));
 }
 
 function BooksPanel() {
-  return <HandLink index={1} order={0} {...BOOKSHELF} />;
+  return <HandLink index={1} order={0} icon={IconBooks} {...BOOKSHELF} />;
 }
 
 const SOCIAL =
@@ -186,8 +192,8 @@ function Summary() {
         <section>
           <SectionHeading eyebrow="できること">Skills</SectionHeading>
           <ul className="mt-5 flex flex-col gap-5">
-            {SKILLS.map(({ title, description }) => (
-              <li key={title} className="flex gap-2.5">
+            {about.skills.map(({ title, description }) => (
+              <li key={title.join("")} className="flex gap-2.5">
                 <span
                   aria-hidden="true"
                   className="flex h-[1lh] shrink-0 items-center text-sm md:text-base"
@@ -196,11 +202,11 @@ function Summary() {
                 </span>
                 <div>
                   <h3 className="font-bold text-foreground-strong text-sm md:text-base">
-                    <Phrases text={title} />
+                    <PhraseText phrases={title} />
                   </h3>
-                  {description ? (
+                  {description.length > 0 ? (
                     <p className="mt-0.5 text-sm leading-relaxed">
-                      <Phrases text={description} />
+                      <PhraseText phrases={description} />
                     </p>
                   ) : null}
                 </div>
@@ -212,27 +218,29 @@ function Summary() {
         <section>
           <SectionHeading eyebrow="いるところ">Activities</SectionHeading>
           <ul className="mt-3 flex flex-col gap-1">
-            {ACTIVITIES.map(({ name, role, since, href, icon: Mark }) => (
-              <li key={name}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="-mx-3 group flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
-                >
-                  <Mark className="size-6 shrink-0 object-contain" />
-                  <span className="flex min-w-0 flex-col gap-0.5">
-                    <span className="font-bold text-foreground-strong text-sm md:text-base">
-                      <Phrases text={name} />
-                      <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            {activities.map(
+              ({ name, phrases, role, since, href, icon: Mark }) => (
+                <li key={name}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="-mx-3 group flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
+                  >
+                    <Mark className="size-6 shrink-0 object-contain" />
+                    <span className="flex min-w-0 flex-col gap-0.5">
+                      <span className="font-bold text-foreground-strong text-sm md:text-base">
+                        <PhraseText phrases={phrases} />
+                        <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                      <span className="text-xs">
+                        {role} · {since}–
+                      </span>
                     </span>
-                    <span className="text-xs">
-                      {role} · {since}–
-                    </span>
-                  </span>
-                </a>
-              </li>
-            ))}
+                  </a>
+                </li>
+              ),
+            )}
           </ul>
         </section>
       </div>
@@ -253,26 +261,7 @@ export default function AboutPage() {
       <h1 className="sr-only">About</h1>
       <div className="flex-1">
         <AboutDialogue
-          opening={DIALOGUE.opening.map(toLine)}
-          returning={DIALOGUE.returning.map(toLine)}
-          prompt={toLine(DIALOGUE.prompt)}
-          afterTopic={toLine(DIALOGUE.afterTopic)}
-          welcomeBack={{
-            greeting: toLine(DIALOGUE.welcomeBack.greeting),
-            resume: toLine(DIALOGUE.welcomeBack.resume),
-          }}
-          allHeard={{
-            thanks: toLine(DIALOGUE.allHeard.thanks),
-            invite: toLine(DIALOGUE.allHeard.invite),
-          }}
-          more={{
-            choice: DIALOGUE.more.choice,
-            reply: toLine(DIALOGUE.more.reply),
-          }}
-          topics={DIALOGUE.topics.map((topic) => ({
-            ...topic,
-            lines: topic.lines.map(toLine),
-          }))}
+          {...about.dialogue}
           panels={{
             skills: <SkillsPanel />,
             activities: <ActivitiesPanel />,
