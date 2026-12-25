@@ -25,7 +25,22 @@
           "period": 60
         }
       }
+    ],
+    "account_id": "cd8bab4982cfd45e9efbe784d1c8947d",
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "nkoji-me-db",
+        "database_id": "50801b0a-679a-4855-a967-dd6cd552cbf4",
+        "migrations_dir": "./src/db/migrations"
+      }
+    ],
+    "kv_namespaces": [
+      {
+        "binding": "ISR_CACHE",
+        "id": "2b63d99e35cc458cb523ef60eeeba1e4"
+      }
     ]
   },
-  "text": "{\n  \"compatibility_date\": \"2026-03-24\",\n  \"name\": \"nkoji-me\",\n  \"ratelimits\": [\n    {\n      \"name\": \"LIKE_LIMITER\",\n      \"namespace_id\": \"1001\",\n      \"simple\": {\n        \"limit\": 40,\n        \"period\": 60\n      }\n    }\n  ]\n}\n"
+  "text": "{\n  \"compatibility_date\": \"2026-03-24\",\n  \"name\": \"nkoji-me\",\n  \"ratelimits\": [\n    {\n      \"name\": \"LIKE_LIMITER\",\n      \"namespace_id\": \"1001\",\n      \"simple\": {\n        \"limit\": 40,\n        \"period\": 60\n      }\n    }\n  ],\n  \"account_id\": \"cd8bab4982cfd45e9efbe784d1c8947d\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"nkoji-me-db\",\n      \"database_id\": \"50801b0a-679a-4855-a967-dd6cd552cbf4\",\n      \"migrations_dir\": \"./src/db/migrations\"\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"ISR_CACHE\",\n      \"id\": \"2b63d99e35cc458cb523ef60eeeba1e4\"\n    }\n  ]\n}\n"
 }
