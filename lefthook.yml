@@ -7,3 +7,8 @@ pre-commit:
     - name: comments
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,css,yml,yaml}"
       run: pnpm lint:comments {staged_files}
+
+pre-push:
+  jobs:
+    - name: typecheck
+      run: pnpm typecheck
