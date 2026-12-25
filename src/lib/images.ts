@@ -48,6 +48,9 @@ export function listVariants(source: string): ImageVariant[] {
 }
 
 export function describeImage(source: string): ResponsiveImage {
+  if (path.extname(source) !== ".webp") {
+    throw new Error(`${source} を WebP に変換してください`);
+  }
   const { width, height } = inspect(source);
   const variants = listVariants(source);
   const fallback =

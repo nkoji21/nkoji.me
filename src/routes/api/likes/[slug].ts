@@ -21,6 +21,10 @@ export const POST = defineHandler(async (c) => {
   const slug = toPublishedSlug(c.req.param("slug"));
   if (!slug) return c.notFound();
 
+  if (!c.req.header("content-type")?.startsWith("application/json")) {
+    return c.json({ error: "Unsupported media type" }, 415);
+  }
+
   const { success } = await c.env.LIKE_LIMITER.limit({
     key: c.req.header("cf-connecting-ip") ?? "local",
   });

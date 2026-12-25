@@ -11,9 +11,7 @@ export function rehypeImageSize() {
       const src = node.properties?.src;
       if (typeof src !== "string" || !src.startsWith("/")) return;
 
-      try {
-        Object.assign(node.properties, describeImage(src));
-      } catch {}
+      Object.assign(node.properties, describeImage(src));
     });
   };
 }
