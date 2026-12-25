@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { globSync, readFileSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 import { imageSize } from "image-size";
@@ -64,6 +64,12 @@ export function describeImage(source: string): ResponsiveImage {
     width,
     height,
   };
+}
+
+export function describeImageInDraft(source: string): ResponsiveImage | null {
+  const isWriting = process.env.NODE_ENV === "development";
+  if (isWriting && !existsSync(path.join(PUBLIC_DIR, source))) return null;
+  return describeImage(source);
 }
 
 export function listPublicImages() {

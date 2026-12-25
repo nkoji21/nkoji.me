@@ -1,7 +1,7 @@
 import type { Element, Root } from "hast";
 import { visit } from "unist-util-visit";
 
-import { describeImage } from "../images";
+import { describeImageInDraft } from "../images";
 
 export function rehypeImageSize() {
   return (tree: Root) => {
@@ -11,7 +11,7 @@ export function rehypeImageSize() {
       const src = node.properties?.src;
       if (typeof src !== "string" || !src.startsWith("/")) return;
 
-      Object.assign(node.properties, describeImage(src));
+      Object.assign(node.properties, describeImageInDraft(src));
     });
   };
 }
