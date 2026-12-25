@@ -9,6 +9,7 @@
     "start": "next start",
     "lint": "biome check",
     "format": "biome format --write",
+    "lint:comments": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-comments.mts",
     "typecheck": "tsc --noEmit",
     "activity:covers": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/fetch-speakerdeck-covers.mts",
     "prepare": "lefthook install"
