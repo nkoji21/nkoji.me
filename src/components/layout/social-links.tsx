@@ -14,7 +14,6 @@ type SocialLink = {
   isWide?: boolean;
 };
 
-/** メールは含めない。連絡手段は Contact に一本化している */
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: "GitHub", href: "https://github.com/nkoji21", icon: BrandGitHub },
   {

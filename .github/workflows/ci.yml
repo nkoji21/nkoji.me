@@ -5,11 +5,9 @@ on:
     branches: [main]
   pull_request:
 
-# Least privilege: this workflow only needs to read the repository.
 permissions:
   contents: read
 
-# Cancel superseded runs on the same ref to avoid redundant/racing jobs.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -19,8 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      # Actions are pinned to full commit SHAs: tags are mutable and can be
-      # repointed to malicious code by a compromised upstream account.
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -35,8 +31,6 @@ jobs:
           node-version: 24
           cache: pnpm
 
-      # --ignore-scripts blocks arbitrary postinstall code from dependencies.
-      # CI only lints, typechecks and builds, so no package needs its scripts.
       - name: Install dependencies
         run: pnpm install --frozen-lockfile --ignore-scripts
 

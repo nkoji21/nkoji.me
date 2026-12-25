@@ -21,17 +21,12 @@
   --gray-22: oklch(22% 0.008 200);
   --cyan-50: oklch(50.6% 0.091 217.5);
   --cyan-43: oklch(43% 0.1 217.5);
-  /*
-   * 記事の囲み（:::info / :::warn / :::alert）の地の色と文字の色。
-   * 地は彩度を抑え、ページの青みがかったグレーになじませる。囲みの輪郭は破線が担う
-   */
   --cyan-97: oklch(96.5% 0.012 217.5);
   --amber-97: oklch(96.5% 0.018 85);
   --amber-50: oklch(50% 0.11 70);
   --red-97: oklch(96.5% 0.012 25);
   --red-96: oklch(96% 0.025 25);
   --red-50: oklch(50% 0.17 25);
-  /* 記事の問題（:::quiz）の正解の色 */
   --green-96: oklch(96% 0.04 150);
   --green-45: oklch(45% 0.12 150);
   --white: #fff;
@@ -48,7 +43,6 @@
   --color-background: var(--gray-93);
   --color-surface: var(--gray-97);
   --color-surface-hover: var(--gray-95);
-  /* 背景そのものの上に重ねる用。surface-hover より暗い */
   --color-background-hover: var(--gray-89);
   --color-line: var(--gray-85);
   --color-foreground: var(--gray-47);
@@ -76,37 +70,18 @@
   --color-brand-mark-yamada-ui: var(--brand-yamada-ui);
 
   --font-sans: var(--font-mplus), sans-serif;
-  /* Tailwind の preflight が html に当てる既定フォントも揃える */
   --default-font-family: var(--font-sans);
   --font-display: var(--font-titan-one), sans-serif;
 
   --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  /*
-   * 入場の着地用。序盤で一気に進み、残りの長い時間をかけて減速しきる。
-   * 半分まで 3% で到達し、そこから 97% を惰性で流すので、
-   * 止まる瞬間が来ても速度がほぼ 0 になっていて「急に止まった」と感じない。
-   * 参考: danimarustudio.com（yui540）
-   */
   --ease-settle: cubic-bezier(0, 0.83, 0.11, 0.99);
-  /*
-   * ばねのように行って戻って落ち着く。
-   * 35% で 101% まで行き過ぎ、80% あたりで 91.5% まで沈み、そこから 100% へ収まる。
-   * 弾む動きだが跳ね幅は 1% 前後なので、派手になりすぎない。
-   * danimarustudio.com（yui540）が最も多く使っている値をそのまま借りている
-   */
   --ease-spring: cubic-bezier(0.19, 1.74, 0.47, 0.62);
 
   --duration-fast: 150ms;
   --duration-base: 300ms;
   --duration-slow: 600ms;
-  /* 入場用。1 回しか出ないので、動いたと分かる長さを取る */
   --duration-enter: 800ms;
-  /*
-   * トップの入場用。
-   * 参考にした danimarustudio.com は、要素が動く transform をおおむね
-   * 0.5〜0.8s で回している。長すぎると跳ねが間延びして締まらないので合わせる
-   */
   --duration-hero: 800ms;
   --duration-spring: 800ms;
 
@@ -114,34 +89,15 @@
 }
 
 @layer base {
-  /* スクロールバーの有無でページ幅が変わらないようにする */
   html {
     scrollbar-gutter: stable;
 
-    /*
-     * 目次などから見出しへ飛んだとき、上に戻る向きだとヘッダーが出てくる。
-     * その裏に見出しが入らないよう、ヘッダーの高さ（74px）に余白を足して空けておく。
-     * モバイルはヘッダーを出さないので空けない
-     */
     @media (width >= 48rem) {
       scroll-padding-top: 6rem;
     }
   }
 
-  /*
-   * ドット絵カーソル。押せるものも含めページ全体で使う。
-   * 座標は画像内の hotspot（実際に「指している」点）＝矢印の先端で、左上の角にある。
-   * 16x16 のドット絵を 24px で出す。SVG だとブラウザの描き方次第でマスが
-   * 不ぞろいになるので、最近傍で縮めた PNG を 1x（24px）と 2x（48px）で渡す。
-   * 読み込み失敗や未対応に備えて最後に既定値を残す。
-   * 粗いポインタ（タッチ・ペン）では独自カーソルに意味がないので当てない。
-   */
   @media (any-pointer: fine) {
-    /*
-     * body だけだと、ブラウザ既定のスタイルが a[href] などに当てる pointer に
-     * 負けて指カーソルが出てしまう。継承より作者スタイルの指定が強いので、
-     * 自前で指カーソルになりうる要素まで含めて明示的に上書きする。
-     */
     body,
     a[href],
     button,
@@ -164,7 +120,6 @@
     background: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    /* 400 だと細く感じるので本文は 500 を既定にする */
     font-weight: 500;
     line-height: 1.85;
     word-break: auto-phrase;
@@ -206,11 +161,6 @@
   }
 }
 
-/*
- * 下から持ち上がって着地する。トップのアイコン用。
- * 移動量は変数にしておく。ばねの曲線は着地後に少し沈むので、
- * 移動量を増やすとその沈み込みも比例して大きくなり、跳ねがはっきりする
- */
 @keyframes float-up {
   from {
     opacity: 0;
@@ -222,7 +172,6 @@
   }
 }
 
-/* 位置と透明度を別々に動かしたいとき用 */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -232,12 +181,6 @@
   }
 }
 
-/*
- * 行き過ぎてから揺れて収まる動き（easings.net の easeOutElastic）。
- * cubic-bezier は行って戻るのが 1 回までなので、複数回のゆれは表現できない。
- * そのため関数の折り返し点を keyframes に書き出している。
- * 中間はブラウザが補間するので、timing-function は linear を指定する
- */
 @keyframes float-up-elastic {
   0% {
     translate: 0 40px;
@@ -259,7 +202,6 @@
   }
 }
 
-/* 床に落ちて弾む動き（easings.net の easeOutBounce）。行き過ぎはしない */
 @keyframes float-up-bounce {
   0% {
     translate: 0 40px;
@@ -278,7 +220,6 @@
   }
 }
 
-/* 入場。トップの slide-up ほど大きくは動かないが、動いたと分かる量は取る */
 @keyframes rise {
   from {
     opacity: 0;
@@ -290,22 +231,11 @@
   }
 }
 
-/*
- * 入場で下からずらして出すものは、スクロール位置の基準（scroll anchor）にさせない。
- * Chrome はリロード時、前回の基準要素が画面のどこにあったかを覚えていて、
- * 同じ見え方になるようスクロールを戻す。その要素が入場前で下にずれていると、
- * ずれた量だけ下へスクロールされてしまう（上端でリロードしてもヘッダーが隠れる）。
- * 下の入場 utility にはどれも overflow-anchor: none を付ける
- */
 @utility anim-slide-up {
   overflow-anchor: none;
   animation: slide-up var(--duration-slow) var(--ease-out) var(--delay, 0s) both;
 }
 
-/*
- * 位置は動かさず、透明度だけで出す。全幅の画像のように端が画面に接するものは、
- * 下からずらすと上端にすき間がのぞくので、こちらを使う
- */
 @utility anim-fade-in {
   animation: fade-in var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
 }
@@ -315,14 +245,7 @@
     both;
 }
 
-/*
- * 閉じる動き。縮みながら下へ引く。画面下端から出るパネルなので、
- * 沈んで消えるほうが向きが揃う。
- * 開くときの跳ねは使わない。閉じ際に跳ねると往生際が悪く見える。
- * ただし速すぎると閉じたことに気づけないので、開くときの半分は取る
- */
 @utility anim-pop-out {
-  /* 200ms はトークンにない。mobile-nav の CLOSE_MS と対で持つ値なので直に書く */
   animation: pop-out 200ms var(--ease-out) both;
 }
 
@@ -331,11 +254,6 @@
   animation: rise var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
 }
 
-/*
- * トップ専用の入場。他ページの anim-slide-up / anim-rise より長く、
- * 減速しきる ease-settle で着地する。
- * 共通の utility を伸ばすと記事一覧なども間延びするので分けている
- */
 @utility anim-hero-up {
   overflow-anchor: none;
   animation: slide-up var(--duration-hero) var(--ease-settle) var(--delay, 0s)
@@ -348,10 +266,6 @@
     both;
 }
 
-/*
- * ばねで着地するアイコン用。行き過ぎて、沈んでから収まる。
- * 大きく動かしたほうが沈み込みが見えるので、移動量も他より取る
- */
 @utility anim-float-up-spring {
   --float-distance: 80px;
   overflow-anchor: none;
@@ -359,11 +273,6 @@
     both;
 }
 
-/*
- * ゆれながら着地するアイコン用。
- * 位置は keyframes が持つので linear で流し、透明度だけ別に短く重ねる。
- * 揺れ終わるまで薄いままだと登場が鈍く見えるため、フェードは先に終わらせる
- */
 @utility anim-float-up-elastic {
   overflow-anchor: none;
   animation:
@@ -382,12 +291,6 @@
   --delay: calc(--value(integer) * 1ms);
 }
 
-/*
- * 押せるものに触ったときの反応。ホバーで少し大きく、押している間は縮む。
- * scale だけを動かすので、入場アニメーション（translate / opacity）と衝突しない。
- * 拡大は跳ねるイージング、戻りは行き過ぎない ease-out にして、
- * カーソルが速く出入りしても揺れ続けないようにする。
- */
 @utility anim-press {
   transition: scale var(--duration-base) var(--ease-out);
 
@@ -396,17 +299,12 @@
     transition-timing-function: var(--ease-bounce);
   }
 
-  /* 押下は即座に返したいので速く。指を離すと上の hover 側に戻る */
   &:active {
     scale: 0.96;
     transition-duration: var(--duration-fast);
   }
 }
 
-/*
- * 子要素を順にずらして出す。keyframes は 1 つだけ書き、遅延は変数で振り分ける。
- * 要素が増えても規則は増えない（参考: github.com/yui540/css-animations, MIT）
- */
 @utility anim-stagger {
   & > * {
     overflow-anchor: none;
@@ -428,7 +326,6 @@
   & > *:nth-child(5) {
     --delay: 360ms;
   }
-  /* 6 つ目以降は待たせすぎないよう、まとめて同じ遅延にする */
   & > *:nth-child(n + 6) {
     --delay: 450ms;
   }
@@ -753,19 +650,10 @@
 }
 
 @layer components {
-  /* 記事本文。Figma の Blog Post に合わせた縦リズム */
   .prose {
     color: var(--color-foreground);
-    /*
-     * 本文の幅 720px に 16px で、1 行が 45 字ほど。
-     * 17px だと M PLUS 1 の大きな字面と太さ 500 が重なって圧が強かった
-     */
     font-size: 1rem;
     line-height: 1.9;
-    /*
-     * 段落や見出しは、rehype-phrases が文節の切れ目に <wbr> を入れて keep-all で折り返す。
-     * ここはそれ以外の要素の既定。body の auto-phrase は Chrome 系でしか効かないので使わない
-     */
     word-break: normal;
 
     & > * + * {
@@ -774,7 +662,6 @@
 
     & h2 {
       margin-top: 2.5rem;
-      /* 節の区切りがはっきり見えるよう、下に線を引く */
       padding-bottom: 0.5rem;
       border-bottom: 1px solid var(--color-line);
       color: var(--color-foreground-strong);
@@ -807,7 +694,6 @@
       margin-top: 0.75rem;
     }
 
-    /* ふだんは点線の下線。カーソルを合わせると色が濃くなり、実線に変わる */
     & a {
       color: var(--color-accent);
       text-decoration-line: underline;
@@ -821,7 +707,6 @@
       text-decoration-style: solid;
     }
 
-    /* 外部リンクの左に付くサイトのアイコン。rehype-external-link が足す */
     & .link-favicon {
       display: inline-block;
       width: 1em;
@@ -865,15 +750,7 @@
       line-height: 1.9;
     }
 
-    /*
-     * :::info / :::warn / :::alert の囲み。remark-callout が aside にする。
-     * 種類ごとの色は --callout（見出しと線）と --callout-surface（地）で渡す
-     */
     & .callout {
-      /*
-       * 地の色だけではページの地からほとんど浮かないので、輪郭は破線で示す。
-       * 破線はラベルの色の 70%。地とのコントラストが 3:1 になる濃さ
-       */
       border: 1px dashed color-mix(in oklab, var(--callout) 70%, transparent);
       border-radius: 0.75rem;
       background: var(--callout-surface);
@@ -907,10 +784,6 @@
       --callout-surface: var(--color-callout-alert-surface);
     }
 
-    /*
-     * :::quiz の問題。remark-quiz が組み立て、components/blog/quiz.tsx が答えを受け付ける。
-     * 答えたあとは、正解の選択肢を緑、選んだ不正解を赤にする
-     */
     & .quiz {
       border: 1px solid var(--color-line);
       border-radius: 0.75rem;
@@ -921,7 +794,6 @@
         margin-top: 1rem;
       }
 
-      /* 地が surface なので、インラインコードは一段濃くして見分ける */
       & :not(pre) > code {
         background: var(--color-background);
       }
@@ -1021,7 +893,6 @@
       font-size: 0.875rem;
     }
 
-    /* コードブロックの「折り返して表示」（CodeBlock）。横に流さず、枠の幅で折り返す */
     & [data-wrap="true"] pre {
       overflow-x: visible;
     }
@@ -1031,12 +902,10 @@
       overflow-wrap: anywhere;
     }
 
-    /* 右上のボタンの下に文字が潜らないよう、1 行目だけボタンの幅ぶん手前で折り返す */
     & [data-wrap="true"] code > [data-line]:first-child {
       padding-right: 4.5rem;
     }
 
-    /* インラインコード。pre の中では上書きしない */
     & :not(pre) > code {
       border-radius: 0.375rem;
       background: var(--color-surface);
@@ -1044,7 +913,6 @@
       color: var(--color-foreground-strong);
     }
 
-    /* 表は rehype-table-scroll が .table-scroll で包む。はみ出したら表だけを横に流す */
     & .table-scroll {
       overflow-x: auto;
       border: 1px solid var(--color-line);
@@ -1077,7 +945,6 @@
       line-height: 1.8;
     }
 
-    /* 揃えの指定（:---: など）は style 属性で付くので、こちらの左揃えより優先される */
     & :is(th, td) {
       border-bottom: 1px solid var(--color-line);
       padding: 0.625rem 1rem;
@@ -1098,12 +965,10 @@
       border-bottom: none;
     }
 
-    /* 囲みの中のインラインコードは白にする。surface だと囲みの地とほぼ同じ色になる */
     & .callout :not(pre) > code {
       background: var(--white);
     }
 
-    /* 表の地が surface なので、インラインコードは一段濃くして見分ける */
     & .table-scroll :not(pre) > code {
       background: var(--color-background);
       white-space: nowrap;
@@ -1117,10 +982,6 @@
       border-radius: 0.75rem;
     }
 
-    /*
-     * 画像は本文幅いっぱいには広げないので、中央に置く。
-     * コードブロックも figure で包まれるが、そちらは本文幅に揃えたいので含めない
-     */
     & .image-figure {
       display: flex;
       flex-direction: column;
@@ -1139,24 +1000,12 @@
       border-color: var(--color-line);
     }
 
-    /* X の埋め込みは iframe に margin が直接入るので上書きする */
     & .twitter-tweet {
       margin-inline: auto;
     }
   }
 }
 
-/*
- * ページの繋ぎ。出ていく側だけをここで動かす。
- * 入ってくる側は各ページが持っている anim-stagger / anim-hero-up などの
- * 入場がそのまま走るので、ここでも動かすと二重にずれてしまう。
- *
- * 入場が下から持ち上がるのに対して、退場は上から下へ流して向きを揃える。
- *
- * data-leaving は SoundLink が遷移の直前に付ける。
- * 本文だけを動かし、ヘッダーとモバイルナビは据え置きにして、
- * 枠は残したまま中身が入れ替わるように見せる。
- */
 @keyframes page-out {
   from {
     opacity: 1;
@@ -1172,11 +1021,6 @@ html[data-leaving="true"] main {
   animation: page-out var(--duration-slow) var(--ease-out) both;
 }
 
-/*
- * 動きを減らす設定を尊重する。動きは消すが、色や下線の変化は残したいので
- * 一律に打ち消さず、時間だけをほぼ 0 にする。
- * 音は「動き」ではないので、この設定の影響を受けない（ミュートで制御する）。
- */
 @media (prefers-reduced-motion: reduce) {
   /* biome-ignore-start lint/complexity/noImportantStyles: ユーティリティが直接指定する duration を確実に上書きする必要がある */
   *,

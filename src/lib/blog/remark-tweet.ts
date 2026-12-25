@@ -3,7 +3,6 @@ import { visit } from "unist-util-visit";
 
 const TWEET_URL = /^https:\/\/(?:x|twitter)\.com\/[^/]+\/status\/\d+/;
 
-/** 段落が URL ひとつだけで出来ているならその URL を返す */
 function soleUrl(node: Paragraph): string | null {
   const children = node.children.filter(
     (c) => !(c.type === "text" && c.value.trim() === ""),
@@ -27,7 +26,6 @@ function soleUrl(node: Paragraph): string | null {
   return null;
 }
 
-/** 1行に X の投稿 URL だけを書いた段落を埋め込みに変える */
 export function remarkTweet() {
   return (tree: Root) => {
     visit(tree, "paragraph", (node: Paragraph) => {

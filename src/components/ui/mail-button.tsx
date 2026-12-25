@@ -3,10 +3,6 @@
 import { IconEnvelope } from "@/components/icons";
 import { playSound } from "@/lib/sound";
 
-/**
- * アドレスを静的な HTML に残さないため、クリック時に組み立てる。
- * mailto: を href に書くとスパムボットに収集されるため。
- */
 const USER = "contact";
 const DOMAIN = "nkoji.me";
 const SUBJECT = "nkoji.me からのお問い合わせ";

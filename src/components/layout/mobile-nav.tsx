@@ -12,13 +12,8 @@ import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { SoundLink } from "@/components/ui/sound-link";
 import { playSound, useSound } from "@/lib/sound";
 
-/** globals.css の anim-pop-out と揃える */
 const CLOSE_MS = 200;
 
-/**
- * 下部中央に置くのは、左右どちらの親指からも等距離にするため。
- * 設定を畳んでいるのは、項目が増えてもページ移動が上に押し上げられないようにするため。
- */
 export function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
   const [isClosing, setIsClosing] = useState(false);
@@ -27,16 +22,10 @@ export function MobileNav() {
   const containerRef = useRef<HTMLDivElement>(null);
   const { isEnabled: isSoundEnabled, toggle: toggleSound } = useSound();
 
-  /*
-   * 閉じる動きを見せてから畳む。
-   * すぐ isOpen を false にすると要素が消えてしまい、動かす余地がない。
-   * 閉じ方が 4 つ（ボタン・外側タップ・Escape・ページ移動）あるので、
-   * ここへ集約して同じ動きになるようにする。
-   */
   const closeTimer = useRef<number | undefined>(undefined);
 
   const startClose = useCallback(() => {
-    if (closeTimer.current) return; // 閉じ始めていたら何もしない
+    if (closeTimer.current) return;
     setIsClosing(true);
     closeTimer.current = window.setTimeout(() => {
       closeTimer.current = undefined;
@@ -46,7 +35,6 @@ export function MobileNav() {
     }, CLOSE_MS);
   }, []);
 
-  // 途中でページを移ると待ち時間だけが残るので、片付けておく
   useEffect(
     () => () => {
       if (closeTimer.current) window.clearTimeout(closeTimer.current);
@@ -54,7 +42,6 @@ export function MobileNav() {
     [],
   );
 
-  // 暗転レイヤーを置かない設計なので、外側タップの検知は自前で持つ
   useEffect(() => {
     if (!isOpen) return;
 
@@ -80,8 +67,6 @@ export function MobileNav() {
 
   const open = () => {
     playSound("click");
-    // 閉じ切る前に開き直されたら、残っている待ち時間を止める。
-    // 放っておくと開いた直後に閉じられてしまう
     if (closeTimer.current) {
       window.clearTimeout(closeTimer.current);
       closeTimer.current = undefined;
@@ -144,10 +129,6 @@ export function MobileNav() {
             />
           </button>
 
-          {/*
-            grid-template-rows を 0fr → 1fr にすると、高さが auto のまま遷移できる。
-            height: auto は補間できないため
-          */}
           <div
             className={`grid text-sm opacity-70 transition-[grid-template-rows] duration-base ease-out ${
               isSettingsOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"

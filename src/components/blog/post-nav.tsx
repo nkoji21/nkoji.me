@@ -15,7 +15,6 @@ function NavCard({
       href={`/blog/${post.slug}`}
       className="flex flex-col gap-2 rounded-2xl border border-line px-5 py-4 transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-99"
     >
-      {/* 見出しだけ端に寄せる。タイトルは左揃えのまま */}
       <span
         className={`text-accent text-xs ${align === "end" ? "self-end" : ""}`}
       >
@@ -37,7 +36,6 @@ export function PostNav({
 
   return (
     <nav aria-label="前後の記事" className="grid gap-4 sm:grid-cols-2">
-      {/* 片方しか無いときも位置を保つ */}
       {older ? (
         <NavCard post={older} label="← まえの記事" align="start" />
       ) : (

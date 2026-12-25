@@ -2,16 +2,6 @@ import type { List, Root, RootContent } from "mdast";
 import type { ContainerDirective } from "mdast-util-directive";
 import { visit } from "unist-util-visit";
 
-/**
- * :::quiz で囲んだ部分を、押して答えられる問題にする。
- *
- * - 選択肢の箇条書きより前: 問題文
- * - チェックリストの箇条書き: 選択肢。[x] が正解、[ ] が不正解
- * - 箇条書きより後: 答えたあとに出す解説
- *
- * remark-directive より後、remark-callout より前に置くこと。
- * 選択肢の箇条書きがなければ問題にせず、remark-callout が元の文字に戻す。
- */
 export function remarkQuiz() {
   return (tree: Root) => {
     visit(tree, "containerDirective", (node: ContainerDirective) => {
@@ -30,7 +20,6 @@ export function remarkQuiz() {
             correct: String(item.checked === true),
           },
         };
-        // チェックボックスは描かず、ボタンとして見せる
         item.checked = null;
       });
 
@@ -44,7 +33,6 @@ export function remarkQuiz() {
   };
 }
 
-/** 複数の段落などを 1 つの要素で包む。remark-callout には囲みとして扱わせない */
 function wrap(
   children: RootContent[],
   hName: string,

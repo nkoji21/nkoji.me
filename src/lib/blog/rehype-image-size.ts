@@ -6,11 +6,6 @@ import { visit } from "unist-util-visit";
 
 const PUBLIC_DIR = path.join(process.cwd(), "public");
 
-/**
- * public 配下の画像から実寸を読んで width/height を付ける。
- * next/image がレイアウトシフト無しに出せるようにするため、
- * 記事側に画像サイズを書かせずに済ませる。
- */
 export function rehypeImageSize() {
   return (tree: Root) => {
     visit(tree, "element", (node: Element) => {
@@ -25,9 +20,7 @@ export function rehypeImageSize() {
         );
         node.properties.width = width;
         node.properties.height = height;
-      } catch {
-        // 読めなければ素の img のまま出す
-      }
+      } catch {}
     });
   };
 }

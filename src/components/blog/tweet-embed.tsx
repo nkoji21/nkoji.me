@@ -9,14 +9,8 @@ declare global {
   }
 }
 
-/**
- * X 公式の埋め込み。
- * https://publish.x.com が出すのと同じ blockquote + widgets.js。
- */
 export function TweetEmbed({ url }: { url: string }) {
   useEffect(() => {
-    // ページ遷移で戻ってきたときは script が既に読み込み済みなので、
-    // 明示的に再描画させないと blockquote のまま残る
     window.twttr?.widgets.load();
   }, []);
 

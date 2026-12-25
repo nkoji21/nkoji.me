@@ -5,7 +5,6 @@ import { type Frontmatter, frontmatterSchema, type PostMeta } from "./schema";
 
 const CONTENT_DIR = path.join(process.cwd(), "content", "blog");
 
-/** 日本語は空白で区切られないので単語数ではなく文字数で見積もる */
 const CHARS_PER_MINUTE = 500;
 
 type RawPost = {
@@ -37,7 +36,6 @@ async function readPost(fileName: string): Promise<RawPost> {
   return { slug, frontmatter: parsed.data, body: content };
 }
 
-/** 記事ではない .md（README など）を記事として読まない */
 function isPostFile(fileName: string) {
   return fileName.endsWith(".md") && !fileName.startsWith("_");
 }
@@ -57,10 +55,6 @@ export async function getAllPostMeta(): Promise<PostMeta[]> {
   return (await readAllPosts()).map(toMeta);
 }
 
-/**
- * 1 記事だけ読む。ブログ以外のページから記事を参照するときに使い、
- * 書きかけの別の記事の frontmatter が壊れていても巻き込まれないようにする
- */
 export async function getPostMeta(slug: string): Promise<PostMeta | null> {
   const fileName = `${slug}.md`;
   const exists = await access(path.join(CONTENT_DIR, fileName)).then(
@@ -84,7 +78,6 @@ export async function getPost(slug: string) {
   return {
     meta: toMeta(posts[index]),
     body: posts[index].body,
-    // 日付降順なので、次に新しい記事が前・古い記事が後ろに来る
     newer: posts[index - 1] ? toMeta(posts[index - 1]) : null,
     older: posts[index + 1] ? toMeta(posts[index + 1]) : null,
   };

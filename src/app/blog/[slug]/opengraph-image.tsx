@@ -13,10 +13,6 @@ export async function generateStaticParams() {
   return (await getAllPostMeta()).map(({ slug }) => ({ slug }));
 }
 
-/**
- * Satori は Tailwind の oklch もフォント変数も解釈しないので、
- * globals.css のトークンを 16 進で持ち直す。Figma の OGP ページと同じ値。
- */
 const COLOR = {
   background: "#e1eaeb",
   surface: "#f1f6f7",
@@ -26,7 +22,6 @@ const COLOR = {
   accent: "#007187",
 } as const;
 
-/** 画像と一緒に置いているファイルを読む。Satori は webp も woff2 も読めない */
 function readAsset(name: string) {
   return readFile(path.join(process.cwd(), "src/app/blog/[slug]", name));
 }
@@ -38,15 +33,11 @@ export default async function Image({
 }) {
   const post = await getPost((await params).slug);
   const title = post?.meta.title ?? "";
-  // カードの内側の幅。1200 - 外の余白 56×2 - 内の余白 72×2 - 枠線 1×2
   const titleLayout = layoutOgTitle(title, 944);
   const topic = post?.meta.topic ?? "";
 
   const [fontBold, avatar] = await Promise.all([
-    // ビルド中に Google Fonts から取ると、記事が増えたときにタイムアウトで落ちた。
-    // 公式の静的な ttf を同梱して、ネットワークに頼らない（ライセンスは隣の MPLUS1-OFL.txt）
     readAsset("MPLUS1-Bold.ttf"),
-    // Satori は webp を読めないので、public の na.webp ではなく隣の jpg を使う
     readAsset("avatar.jpg"),
   ]);
 
@@ -72,7 +63,6 @@ export default async function Image({
           padding: "64px 72px 56px",
         }}
       >
-        {/* タイトルはカード内で縦中央に置く。1 行でも 3 行でも重心を変えない */}
         <div
           style={{
             display: "flex",
@@ -80,10 +70,6 @@ export default async function Image({
             alignItems: "center",
           }}
         >
-          {/*
-            文節ごとの箱を並べ、箱の切れ目でだけ折り返す（理由は layoutOgTitle）。
-            見積もりが外れて 4 行目に入った分は、著者行を押し出さないよう切り落とす
-          */}
           <div
             style={{
               display: "flex",
@@ -97,7 +83,6 @@ export default async function Image({
             }}
           >
             {titleLayout.phrases.map((phrase, i) => (
-              // 同じ文節が 2 回出ることがあるので、順番を key にする
               // biome-ignore lint/suspicious/noArrayIndexKey: 並びは変わらない
               <span key={i} style={{ whiteSpace: "pre" }}>
                 {phrase}
@@ -106,10 +91,6 @@ export default async function Image({
           </div>
         </div>
 
-        {/*
-         * 署名はタイトルと左端を揃える。行数が変わっても表情を保つ。
-         * タグは同じ行の右端に置き、タイトルの行数に左右されない場所にする
-         */}
         <div
           style={{
             display: "flex",
@@ -133,10 +114,6 @@ export default async function Image({
             </div>
           </div>
 
-          {/*
-           * サイトの Tag（Outline）を OG の大きさに引き伸ばしたもの。
-           * 縮小表示で線が消えないように、枠線だけ 2px にしている
-           */}
           {topic && (
             <div
               style={{
