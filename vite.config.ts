@@ -5,6 +5,7 @@ import { defineConfig } from "vite";
 import { voidPlugin } from "void";
 import { buildDataPlugin } from "./plugins/build-data";
 import { contentPlugin } from "./plugins/content";
+import { fontsPlugin } from "./plugins/fonts";
 import { imagesPlugin } from "./plugins/images";
 import { siteFilesPlugin } from "./plugins/site-files";
 
@@ -12,6 +13,7 @@ export default defineConfig({
   plugins: [
     buildDataPlugin(),
     contentPlugin(),
+    fontsPlugin(),
     imagesPlugin(),
     siteFilesPlugin(),
     tailwindcss(),

@@ -10,7 +10,7 @@
 }
 
 :root {
-  --font-mplus: "M PLUS 1 Variable", "M PLUS 1 Fallback";
+  --font-mplus: "M PLUS 1", "M PLUS 1 Fallback";
   --gray-97: oklch(97% 0.006 210);
   --gray-95: oklch(95.5% 0.008 210);
   --gray-93: oklch(93% 0.01 210);

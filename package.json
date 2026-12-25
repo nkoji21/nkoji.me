@@ -15,7 +15,6 @@
     "prepare": "lefthook install"
   },
   "dependencies": {
-    "@fontsource-variable/m-plus-1": "5.3.2",
     "@fontsource/titan-one": "5.3.1",
     "@void/react": "^1.20.0",
     "budoux": "^0.10.5",
@@ -40,6 +39,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
+    "@expo-google-fonts/m-plus-1": "^0.4.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/hast": "^3.0.5",
     "@types/mdast": "^4.0.4",
@@ -51,6 +51,7 @@
     "mdast-util-directive": "^3.2.1",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
     "tailwindcss": "^4",
     "typescript": "^5.9.3",
     "vite": "^8.4.6"
