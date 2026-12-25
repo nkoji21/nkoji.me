@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 import { IconCheck, IconLink } from "@/components/icons";
 import { playSound } from "@/lib/sound";

@@ -1,5 +1,3 @@
-"use client";
-
 import { IconSpeakerHigh, IconSpeakerSlash } from "@/components/icons";
 import { useSound } from "@/lib/sound";
 
