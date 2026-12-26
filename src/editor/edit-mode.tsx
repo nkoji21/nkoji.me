@@ -1,4 +1,5 @@
 import type { JSONContent } from "@tiptap/core";
+import { NodeSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 
@@ -17,24 +18,24 @@ const FIELDS = [
   { key: "topic", label: "トピック" },
 ] as const;
 
-const toSourceBlock = (source: string): JSONContent => ({
+const toSourceBlock = (source: string, startsOpen = false): JSONContent => ({
   type: "sourceBlock",
-  attrs: { source },
+  attrs: { source, startsOpen },
 });
 
 const TEMPLATES: { label: string; node: JSONContent }[] = [
-  { label: "コード", node: toSourceBlock("```ts\n\n```") },
+  { label: "コード", node: toSourceBlock("```ts\n\n```", true) },
   {
     label: "囲み",
     node: { type: "callout", content: [{ type: "paragraph" }] },
   },
   {
     label: "表",
-    node: toSourceBlock("| 項目 | 値 |\n| --- | --- |\n|  |  |"),
+    node: toSourceBlock("| 項目 | 値 |\n| --- | --- |\n|  |  |", true),
   },
   {
     label: "クイズ",
-    node: toSourceBlock(":::quiz\n\n\n- [ ] \n- [x] \n- [ ] \n\n\n:::"),
+    node: toSourceBlock(":::quiz\n\n\n- [ ] \n- [x] \n- [ ] \n\n\n:::", true),
   },
 ];
 
@@ -144,7 +145,15 @@ function PostEditor({
 
   function insertBlock(node: JSONContent) {
     if (!editor) return;
-    editor.chain().focus().insertContent(node).run();
+    const { selection } = editor.state;
+    const chain = editor.chain();
+    if (selection instanceof NodeSelection) {
+      chain.insertContentAt(selection.to, node);
+    } else {
+      chain.insertContent(node);
+    }
+    if (!node.attrs?.startsOpen) chain.focus();
+    chain.run();
   }
 
   function toFile() {
