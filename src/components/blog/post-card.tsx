@@ -1,7 +1,9 @@
+import { PostStats } from "@/components/blog/post-stats";
 import { Image } from "@/components/ui/image";
 import { SoundLink } from "@/components/ui/sound-link";
 import { Tag } from "@/components/ui/tag";
 import type { PostMeta } from "@/lib/blog";
+import type { PostStat } from "@/lib/post-stats";
 
 export function formatDate(date: string) {
   return date.replaceAll("-", ".");
@@ -9,7 +11,7 @@ export function formatDate(date: string) {
 
 const CARD_SIZES = "(min-width: 64rem) 37rem, (min-width: 48rem) 77vw, 153vw";
 
-export function PostCard({ post }: { post: PostMeta }) {
+export function PostCard({ post, stat }: { post: PostMeta; stat?: PostStat }) {
   return (
     <SoundLink
       href={`/blog/${post.slug}`}
@@ -28,10 +30,13 @@ export function PostCard({ post }: { post: PostMeta }) {
         )}
       </div>
 
-      <p className="text-xs">
-        {formatDate(post.date)}
-        <span className="ml-2">{post.readingMinutes} min</span>
-      </p>
+      <div className="flex items-center justify-between text-xs">
+        <p>
+          {formatDate(post.date)}
+          <span className="ml-2">{post.readingMinutes} min</span>
+        </p>
+        {stat ? <PostStats stat={stat} /> : null}
+      </div>
 
       <h2 className="text-[1.0625rem] leading-[1.55] font-bold text-foreground-strong transition-colors duration-fast ease-out group-hover:text-accent">
         {post.title}

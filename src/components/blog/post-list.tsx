@@ -3,7 +3,9 @@ import { useMemo, useState, useSyncExternalStore } from "react";
 import { PostCard } from "@/components/blog/post-card";
 import { IconMagnifyingGlass } from "@/components/icons";
 import { Dropdown, type DropdownOption } from "@/components/ui/dropdown";
+import { usePostStats } from "@/hooks/use-post-stats";
 import type { PostMeta } from "@/lib/blog";
+import type { PostStat } from "@/lib/post-stats";
 
 const ALL = "all";
 
@@ -36,11 +38,13 @@ const readTopic = () => new URLSearchParams(location.search).get("topic");
 
 export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
   const topic = useSyncExternalStore(subscribeToHistory, readTopic, () => null);
+  const stats = usePostStats();
   const known = topic !== null && posts.some((post) => post.topic === topic);
   return (
     <PostList
       key={known ? topic : ALL}
       posts={posts}
+      stats={stats}
       initialTopic={known ? topic : ALL}
     />
   );
@@ -48,9 +52,11 @@ export function PostListFromParams({ posts }: { posts: PostMeta[] }) {
 
 export function PostList({
   posts,
+  stats,
   initialTopic = ALL,
 }: {
   posts: PostMeta[];
+  stats: Record<string, PostStat>;
   initialTopic?: string;
 }) {
   const [query, setQuery] = useState("");
@@ -127,7 +133,7 @@ export function PostList({
         <ul className="grid gap-x-6 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
           {filtered.map((post) => (
             <li key={post.slug}>
-              <PostCard post={post} />
+              <PostCard post={post} stat={stats[post.slug]} />
             </li>
           ))}
         </ul>
