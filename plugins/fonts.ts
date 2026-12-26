@@ -14,9 +14,19 @@ const FACES = [
   { weight: 500, source: "500Medium/MPLUS1_500Medium.ttf" },
   { weight: 700, source: "700Bold/MPLUS1_700Bold.ttf" },
 ];
+const KANJI_LEVELS = [
+  { family: "M PLUS 1 Kanji 1", rows: [0xb0, 0xcf] },
+  { family: "M PLUS 1 Kanji 2", rows: [0xd0, 0xf4] },
+];
+const KANJI_RANGE = "U+4E00-9FFF";
 const TEXT_SOURCES = ["content/**/*.md", "src/**/*.{ts,tsx}"];
 
-type FontFile = { weight: number; file: string };
+type FontFile = {
+  family: string;
+  weight: number;
+  file: string;
+  range?: string;
+};
 
 function toCharacters(start: number, end: number) {
   return Array.from({ length: end - start + 1 }, (_, i) =>
@@ -38,37 +48,78 @@ async function collectText() {
     .join("");
 }
 
-async function createFontFiles(): Promise<FontFile[]> {
-  const text = await collectText();
-  await mkdir(CACHE_DIR, { recursive: true });
-  return Promise.all(
-    FACES.map(async ({ weight, source }) => {
-      const font = await readFile(path.join(PACKAGE_DIR, source));
-      const file = path.join(CACHE_DIR, `m-plus-1-${weight}.woff2`);
-      await writeFile(
-        file,
-        await subsetFont(font, text, { targetFormat: "woff2" }),
-      );
-      return { weight, file };
-    }),
-  );
+function listKanji([firstRow, lastRow]: number[]) {
+  const decoder = new TextDecoder("euc-jp");
+  const kanji: string[] = [];
+  for (let row = firstRow; row <= lastRow; row++) {
+    for (let cell = 0xa1; cell <= 0xfe; cell++) {
+      kanji.push(decoder.decode(new Uint8Array([row, cell])));
+    }
+  }
+  return kanji.filter((character) => /^\p{Script=Han}$/u.test(character));
 }
 
-const fullFontFiles = FACES.map(({ weight, source }) => ({
+async function createFontFile(source: string, name: string, text: string) {
+  const font = await readFile(path.join(PACKAGE_DIR, source));
+  const file = path.join(CACHE_DIR, `${name}.woff2`);
+  await writeFile(
+    file,
+    await subsetFont(font, text, { targetFormat: "woff2" }),
+  );
+  return file;
+}
+
+async function createFontFiles() {
+  const text = await collectText();
+  const used = new Set(text);
+  await mkdir(CACHE_DIR, { recursive: true });
+
+  const [main, kanji] = await Promise.all([
+    Promise.all(
+      FACES.map(async ({ weight, source }): Promise<FontFile> => ({
+        family: FAMILY,
+        weight,
+        file: await createFontFile(source, `m-plus-1-${weight}`, text),
+      })),
+    ),
+    Promise.all(
+      KANJI_LEVELS.map(async ({ family, rows }, i): Promise<FontFile> => {
+        const [{ weight, source }] = FACES;
+        const unused = listKanji(rows).filter(
+          (character) => !used.has(character),
+        );
+        return {
+          family,
+          weight,
+          file: await createFontFile(
+            source,
+            `m-plus-1-kanji-${i + 1}`,
+            unused.join(""),
+          ),
+          range: KANJI_RANGE,
+        };
+      }),
+    ),
+  ]);
+  return { main, kanji };
+}
+
+const fullFontFiles: FontFile[] = FACES.map(({ weight, source }) => ({
+  family: FAMILY,
   weight,
   file: path.join(PACKAGE_DIR, source),
 }));
 
-const toFontFace = ({ weight, file }: FontFile) => `@font-face {
-  font-family: "${FAMILY}";
+const toFontFace = ({ family, weight, file, range }: FontFile) => `@font-face {
+  font-family: "${family}";
   src: url("${file}");
   font-weight: ${weight};
-  font-display: swap;
+  font-display: swap;${range ? `\n  unicode-range: ${range};` : ""}
 }`;
 
 export function fontsPlugin(): Plugin {
   let isBuild = false;
-  let pending: Promise<FontFile[]> | undefined;
+  let pending: ReturnType<typeof createFontFiles> | undefined;
 
   return {
     name: "nkoji:fonts",
@@ -82,8 +133,12 @@ export function fontsPlugin(): Plugin {
       if (id !== `\0${CSS_ID}` && id !== `\0${URLS_ID}`) return;
 
       if (isBuild) pending ??= createFontFiles();
-      const files = pending ? await pending : fullFontFiles;
-      if (id === `\0${CSS_ID}`) return files.map(toFontFace).join("\n");
+      const { main: files, kanji } = pending
+        ? await pending
+        : { main: fullFontFiles, kanji: [] };
+      if (id === `\0${CSS_ID}`) {
+        return [...files, ...kanji].map(toFontFace).join("\n");
+      }
 
       const imports = files.map(
         ({ file }, i) =>
