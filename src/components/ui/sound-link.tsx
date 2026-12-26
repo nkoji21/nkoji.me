@@ -38,23 +38,24 @@ export function SoundLink({ onClick, ...props }: SoundLinkProps) {
           return;
         }
 
+        const reducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)",
+        ).matches;
         const path = href.split(/[?#]/)[0];
         if (path === pathname) {
           if (href !== path) return;
           event.preventDefault();
-          const reduce = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
-          ).matches;
-          window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+          window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? "auto" : "smooth",
+          });
           if (window.location.hash) {
             window.history.replaceState(window.history.state, "", pathname);
           }
           return;
         }
 
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          return;
-        }
+        if (reducedMotion) return;
 
         event.preventDefault();
         document.documentElement.dataset.leaving = "true";
