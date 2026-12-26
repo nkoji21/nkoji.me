@@ -41,6 +41,8 @@
     "zod": "^4.5.4"
   },
   "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
     "@expo-google-fonts/m-plus-1": "^0.4.3",
     "@tailwindcss/vite": "^4.3.5",
     "@tiptap/core": "^3.35.3",

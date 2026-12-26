@@ -19,3 +19,20 @@ pre-push:
       run: pnpm typecheck
     - name: test
       run: pnpm test
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
+
+post-merge:
+  jobs:
+    - name: install
+      files: git diff --name-only ORIG_HEAD HEAD
+      glob: "{package.json,pnpm-lock.yaml,pnpm-workspace.yaml}"
+      run: pnpm install --frozen-lockfile
+
+post-checkout:
+  jobs:
+    - name: install
+      run: git diff --quiet {1} {2} -- package.json pnpm-lock.yaml pnpm-workspace.yaml || pnpm install --frozen-lockfile
