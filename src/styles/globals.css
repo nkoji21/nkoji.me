@@ -176,54 +176,6 @@
   }
 }
 
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes float-up-elastic {
-  0% {
-    translate: 0 40px;
-  }
-  13.5% {
-    translate: 0 -14.92px;
-  }
-  28.4% {
-    translate: 0 5.28px;
-  }
-  43.5% {
-    translate: 0 -1.87px;
-  }
-  58.5% {
-    translate: 0 0.66px;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-
-@keyframes float-up-bounce {
-  0% {
-    translate: 0 40px;
-  }
-  54.5% {
-    translate: 0 10px;
-  }
-  81.8% {
-    translate: 0 2.5px;
-  }
-  95.5% {
-    translate: 0 0.62px;
-  }
-  100% {
-    translate: 0 0;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0;
@@ -233,17 +185,6 @@
     opacity: 1;
     translate: 0 0;
   }
-}
-
-@utility anim-slide-up {
-  overflow-anchor: none;
-  animation: slide-up var(--transition-duration-slow) var(--ease-out)
-    var(--delay, 0s) both;
-}
-
-@utility anim-fade-in {
-  animation: fade-in var(--transition-duration-enter) var(--ease-out)
-    var(--delay, 0s) both;
 }
 
 @utility anim-pop-in {
@@ -278,24 +219,6 @@
   overflow-anchor: none;
   animation: float-up var(--transition-duration-spring) var(--ease-spring)
     var(--delay, 0s) both;
-}
-
-@utility anim-float-up-elastic {
-  overflow-anchor: none;
-  animation:
-    float-up-elastic var(--transition-duration-spring) linear var(--delay, 0s)
-      both,
-    fade-in var(--transition-duration-base) var(--ease-out) var(--delay, 0s)
-      both;
-}
-
-@utility anim-float-up-bounce {
-  overflow-anchor: none;
-  animation:
-    float-up-bounce var(--transition-duration-spring) linear var(--delay, 0s)
-      both,
-    fade-in var(--transition-duration-base) var(--ease-out) var(--delay, 0s)
-      both;
 }
 
 @utility anim-delay-* {
