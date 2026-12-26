@@ -17,7 +17,7 @@ async function evaluate(id: string) {
   }>(id, {
     configFile: false,
     logLevel: "error",
-    resolve: { alias: { "@/": `${path.resolve("src")}/` } },
+    resolve: { tsconfigPaths: true },
   });
   const data = await module.default.load();
   return {

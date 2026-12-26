@@ -1,5 +1,3 @@
-import path from "node:path";
-
 import tailwindcss from "@tailwindcss/vite";
 import { voidReact } from "@void/react/plugin";
 import { defineConfig, lazyPlugins } from "vite-plus";
@@ -62,8 +60,6 @@ export default defineConfig({
       prefetch: { defaultStrategy: ["visible", "hover"], cacheFor: "5m" },
     }),
   ]),
-  resolve: {
-    alias: { "@/": `${path.resolve("src")}/` },
-  },
+  resolve: { tsconfigPaths: true },
   test: { include: ["{src,plugins}/**/*.test.ts"] },
 });
