@@ -20,6 +20,7 @@
   "dependencies": {
     "@fontsource/titan-one": "5.3.1",
     "@void/react": "^1.20.0",
+    "isbot": "^5.2.7",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "void": "^1.20.0"

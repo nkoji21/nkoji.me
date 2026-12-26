@@ -26,6 +26,14 @@
           "limit": 5,
           "period": 60
         }
+      },
+      {
+        "name": "VIEW_LIMITER",
+        "namespace_id": "1003",
+        "simple": {
+          "limit": 30,
+          "period": 60
+        }
       }
     ],
     "send_email": [
@@ -42,6 +50,8 @@
         "custom_domain": true
       }
     ],
+    "workers_dev": true,
+    "preview_urls": true,
     "ratelimits": [
       {
         "name": "LIKE_LIMITER",
@@ -56,6 +66,14 @@
         "namespace_id": "1002",
         "simple": {
           "limit": 5,
+          "period": 60
+        }
+      },
+      {
+        "name": "VIEW_LIMITER",
+        "namespace_id": "1003",
+        "simple": {
+          "limit": 30,
           "period": 60
         }
       }
@@ -80,9 +98,7 @@
         "binding": "ISR_CACHE",
         "id": "2b63d99e35cc458cb523ef60eeeba1e4"
       }
-    ],
-    "workers_dev": true,
-    "preview_urls": true
+    ]
   },
-  "text": "{\n  \"name\": \"nkoji-me\",\n  \"routes\": [\n    {\n      \"pattern\": \"www.nkoji.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"ratelimits\": [\n    {\n      \"name\": \"LIKE_LIMITER\",\n      \"namespace_id\": \"1001\",\n      \"simple\": {\n        \"limit\": 40,\n        \"period\": 60\n      }\n    },\n    {\n      \"name\": \"COMMENT_LIMITER\",\n      \"namespace_id\": \"1002\",\n      \"simple\": {\n        \"limit\": 5,\n        \"period\": 60\n      }\n    }\n  ],\n  \"send_email\": [\n    {\n      \"name\": \"COMMENT_MAILER\"\n    }\n  ],\n  \"compatibility_date\": \"2026-03-24\",\n  \"account_id\": \"cd8bab4982cfd45e9efbe784d1c8947d\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"nkoji-me-db\",\n      \"database_id\": \"50801b0a-679a-4855-a967-dd6cd552cbf4\",\n      \"migrations_dir\": \"./src/db/migrations\"\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"ISR_CACHE\",\n      \"id\": \"2b63d99e35cc458cb523ef60eeeba1e4\"\n    }\n  ],\n  \"workers_dev\": true,\n  \"preview_urls\": true\n}\n"
+  "text": "{\n  \"name\": \"nkoji-me\",\n  \"routes\": [\n    {\n      \"pattern\": \"www.nkoji.me\",\n      \"custom_domain\": true\n    }\n  ],\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"ratelimits\": [\n    {\n      \"name\": \"LIKE_LIMITER\",\n      \"namespace_id\": \"1001\",\n      \"simple\": {\n        \"limit\": 40,\n        \"period\": 60\n      }\n    },\n    {\n      \"name\": \"COMMENT_LIMITER\",\n      \"namespace_id\": \"1002\",\n      \"simple\": {\n        \"limit\": 5,\n        \"period\": 60\n      }\n    },\n    {\n      \"name\": \"VIEW_LIMITER\",\n      \"namespace_id\": \"1003\",\n      \"simple\": {\n        \"limit\": 30,\n        \"period\": 60\n      }\n    }\n  ],\n  \"send_email\": [\n    {\n      \"name\": \"COMMENT_MAILER\"\n    }\n  ],\n  \"compatibility_date\": \"2026-03-24\",\n  \"account_id\": \"cd8bab4982cfd45e9efbe784d1c8947d\",\n  \"d1_databases\": [\n    {\n      \"binding\": \"DB\",\n      \"database_name\": \"nkoji-me-db\",\n      \"database_id\": \"50801b0a-679a-4855-a967-dd6cd552cbf4\",\n      \"migrations_dir\": \"./src/db/migrations\"\n    }\n  ],\n  \"kv_namespaces\": [\n    {\n      \"binding\": \"ISR_CACHE\",\n      \"id\": \"2b63d99e35cc458cb523ef60eeeba1e4\"\n    }\n  ]\n}\n"
 }
