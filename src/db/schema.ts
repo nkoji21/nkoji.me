@@ -5,6 +5,11 @@ export const likes = sqliteTable("likes", {
   count: integer("count").notNull().default(0),
 });
 
+export const views = sqliteTable("views", {
+  slug: text("slug").primaryKey(),
+  count: integer("count").notNull().default(0),
+});
+
 export const comments = sqliteTable(
   "comments",
   {

@@ -15,6 +15,13 @@
       "when": 1798267570505,
       "tag": "20261226064610_living_changeling",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798269588733,
+      "tag": "20261226071948_happy_hiroim",
+      "breakpoints": true
     }
   ]
 }
