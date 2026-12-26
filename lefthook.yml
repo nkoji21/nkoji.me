@@ -19,3 +19,8 @@ pre-push:
       run: pnpm typecheck
     - name: test
       run: pnpm test
+
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: pnpm exec commitlint --edit {1}
