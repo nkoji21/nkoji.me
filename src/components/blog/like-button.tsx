@@ -1,50 +1,22 @@
-import { useEffect, useMemo, useReducer } from "react";
+import { useEffect, useMemo, useReducer, useState } from "react";
 
-import { IconHeart } from "@/components/icons";
+import { LikeBurst } from "@/components/blog/like-burst";
+import { LikeCount } from "@/components/blog/like-count";
+import { IconHeart, IconHeartOutline } from "@/components/icons";
+import {
+  forgetLikes,
+  hasLiked,
+  recallLikes,
+  rememberLiked,
+  rememberLikes,
+} from "@/lib/like-memory";
 import { createLikeQueue } from "@/lib/like-queue";
+import {
+  displayedTotal,
+  INITIAL_LIKE_STATE,
+  likeReducer,
+} from "@/lib/like-state";
 import { playSound } from "@/lib/sound";
-
-type State = {
-  saved: number | null;
-  unsaved: number;
-  presses: number;
-  status: "idle" | "saved" | "failed";
-};
-
-type Action =
-  | { type: "loaded"; total: number }
-  | { type: "liked" }
-  | { type: "saved"; total: number; count: number }
-  | { type: "failed"; count: number };
-
-const INITIAL: State = { saved: null, unsaved: 0, presses: 0, status: "idle" };
-
-function reducer(state: State, action: Action): State {
-  switch (action.type) {
-    case "loaded":
-      return { ...state, saved: Math.max(state.saved ?? 0, action.total) };
-    case "liked":
-      return {
-        ...state,
-        unsaved: state.unsaved + 1,
-        presses: state.presses + 1,
-        status: "idle",
-      };
-    case "saved":
-      return {
-        ...state,
-        saved: Math.max(state.saved ?? 0, action.total),
-        unsaved: state.unsaved - action.count,
-        status: "saved",
-      };
-    case "failed":
-      return {
-        ...state,
-        unsaved: state.unsaved - action.count,
-        status: "failed",
-      };
-  }
-}
 
 async function request(url: string, init?: RequestInit) {
   const response = await fetch(url, init);
@@ -54,10 +26,12 @@ async function request(url: string, init?: RequestInit) {
 }
 
 export function LikeButton({ slug }: { slug: string }) {
-  const [{ saved, unsaved, presses, status }, dispatch] = useReducer(
-    reducer,
-    INITIAL,
-  );
+  const [state, dispatch] = useReducer(likeReducer, INITIAL_LIKE_STATE);
+  const { saved, unsaved, presses, likedBefore, status } = state;
+  const [bursts, setBursts] = useState<number[]>([]);
+  const total = displayedTotal(state);
+  const filled = likedBefore || presses > 0;
+  const filling = !likedBefore && presses === 1;
   const url = `/api/likes/${slug}`;
 
   const queue = useMemo(
@@ -70,18 +44,31 @@ export function LikeButton({ slug }: { slug: string }) {
             body: JSON.stringify({ count }),
             keepalive: true,
           }),
-        onSaved: (total, count) => dispatch({ type: "saved", total, count }),
-        onFailed: (count) => dispatch({ type: "failed", count }),
+        onSaved: (savedTotal, count) => {
+          forgetLikes(slug);
+          dispatch({ type: "saved", total: savedTotal, count });
+        },
+        onFailed: (count) => {
+          forgetLikes(slug);
+          dispatch({ type: "failed", count });
+        },
       }),
-    [url],
+    [slug, url],
   );
 
   useEffect(() => {
+    if (hasLiked(slug)) dispatch({ type: "likedBefore" });
+    const remembered = recallLikes(slug);
+    if (remembered !== null) dispatch({ type: "loaded", total: remembered });
     request(url).then(
-      (total) => dispatch({ type: "loaded", total }),
+      (loadedTotal) => dispatch({ type: "loaded", total: loadedTotal }),
       () => {},
     );
-  }, [url]);
+  }, [slug, url]);
+
+  useEffect(() => {
+    if (saved !== null && unsaved > 0) rememberLikes(slug, saved + unsaved);
+  }, [slug, saved, unsaved]);
 
   useEffect(() => {
     const flushWhenHidden = () => {
@@ -94,38 +81,51 @@ export function LikeButton({ slug }: { slug: string }) {
     };
   }, [queue]);
 
-  const total = saved === null && unsaved === 0 ? null : (saved ?? 0) + unsaved;
+  const like = () => {
+    playSound("click");
+    queue.add();
+    dispatch({ type: "liked" });
+    rememberLiked(slug);
+    setBursts((current) => [...current, presses]);
+  };
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex flex-col items-center gap-2">
       <button
         type="button"
-        onClick={() => {
-          playSound("click");
-          queue.add();
-          dispatch({ type: "liked" });
-        }}
-        className="duration-fast relative inline-flex min-h-11 items-center gap-2 rounded-xl border border-line px-4 text-xs text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
+        onClick={like}
+        className="group flex touch-manipulation flex-col items-center gap-1 text-lg leading-normal select-none"
       >
-        <span
-          key={presses}
-          className={presses > 0 ? "anim-like-pop" : undefined}
-        >
-          <IconHeart className="size-4 text-accent" />
-        </span>
-        いいね
-        <span className="min-w-[3ch] text-right tabular-nums">{total}</span>
-        {presses > 0 ? (
+        <span className="sr-only">いいね</span>
+        <span className="relative size-18">
+          {bursts.map((id) => (
+            <LikeBurst
+              key={id}
+              mirrored={id % 2 === 1}
+              onDone={() =>
+                setBursts((current) => current.filter((other) => other !== id))
+              }
+            />
+          ))}
           <span
-            key={`plus-${presses}`}
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-2 right-3 anim-like-float font-bold text-accent"
+            key={presses}
+            className={`absolute inset-0 ${presses > 0 ? "anim-like-pop" : ""}`}
           >
-            +1
+            {!filled || filling ? (
+              <IconHeartOutline
+                className={`duration-fast absolute inset-0 transition-colors ease-out group-hover:text-accent ${filling ? "anim-like-outline-out" : ""}`}
+              />
+            ) : null}
+            {filled ? (
+              <IconHeart
+                className={`absolute inset-0 text-accent ${filling ? "anim-like-fill" : ""}`}
+              />
+            ) : null}
           </span>
-        ) : null}
+        </span>
+        <LikeCount total={total} presses={presses} />
       </button>
-      <output className={status === "failed" ? "text-xs" : "sr-only"}>
+      <output className={status === "failed" ? "text-sm" : "sr-only"}>
         {status === "saved" ? `いいねは ${total} 件です` : null}
         {status === "failed" ? "いいねを保存できませんでした" : null}
       </output>

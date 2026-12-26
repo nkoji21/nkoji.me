@@ -67,6 +67,17 @@ test("1 回に送れる数を超えた分は分けて送る", async () => {
   expect(send.mock.calls).toEqual([[MAX_LIKES_PER_REQUEST], [5]]);
 });
 
+test("分けた分は、前の送信を待たずにすぐ全部送る", () => {
+  const { queue, send } = setup(vi.fn<Send>(() => new Promise(() => {})));
+  for (let i = 0; i < MAX_LIKES_PER_REQUEST * 2 + 5; i++) queue.add();
+  void queue.flush();
+  expect(send.mock.calls).toEqual([
+    [MAX_LIKES_PER_REQUEST],
+    [MAX_LIKES_PER_REQUEST],
+    [5],
+  ]);
+});
+
 test("失敗した分だけを知らせ、送り直さない", async () => {
   const { queue, send, onSaved, onFailed } = setup(
     vi.fn<Send>(async () => {
