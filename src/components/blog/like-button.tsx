@@ -3,7 +3,13 @@ import { useEffect, useMemo, useReducer, useState } from "react";
 import { LikeBurst } from "@/components/blog/like-burst";
 import { LikeCount } from "@/components/blog/like-count";
 import { IconHeart, IconHeartOutline } from "@/components/icons";
-import { forgetLikes, recallLikes, rememberLikes } from "@/lib/like-memory";
+import {
+  forgetLikes,
+  hasLiked,
+  recallLikes,
+  rememberLiked,
+  rememberLikes,
+} from "@/lib/like-memory";
 import { createLikeQueue } from "@/lib/like-queue";
 import {
   displayedTotal,
@@ -21,11 +27,11 @@ async function request(url: string, init?: RequestInit) {
 
 export function LikeButton({ slug }: { slug: string }) {
   const [state, dispatch] = useReducer(likeReducer, INITIAL_LIKE_STATE);
-  const { saved, unsaved, presses, status } = state;
+  const { saved, unsaved, presses, likedBefore, status } = state;
   const [bursts, setBursts] = useState<number[]>([]);
   const total = displayedTotal(state);
-  const filled = presses > 0;
-  const filling = presses === 1;
+  const filled = likedBefore || presses > 0;
+  const filling = !likedBefore && presses === 1;
   const url = `/api/likes/${slug}`;
 
   const queue = useMemo(
@@ -51,6 +57,7 @@ export function LikeButton({ slug }: { slug: string }) {
   );
 
   useEffect(() => {
+    if (hasLiked(slug)) dispatch({ type: "likedBefore" });
     const remembered = recallLikes(slug);
     if (remembered !== null) dispatch({ type: "loaded", total: remembered });
     request(url).then(
@@ -78,6 +85,7 @@ export function LikeButton({ slug }: { slug: string }) {
     playSound("click");
     queue.add();
     dispatch({ type: "liked" });
+    rememberLiked(slug);
     setBursts((current) => [...current, presses]);
   };
 

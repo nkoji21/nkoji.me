@@ -20,3 +20,19 @@ export function forgetLikes(slug: string) {
     sessionStorage.removeItem(toKey(slug));
   } catch {}
 }
+
+const toLikedKey = (slug: string) => `liked:${slug}`;
+
+export function rememberLiked(slug: string) {
+  try {
+    localStorage.setItem(toLikedKey(slug), "1");
+  } catch {}
+}
+
+export function hasLiked(slug: string) {
+  try {
+    return localStorage.getItem(toLikedKey(slug)) === "1";
+  } catch {
+    return false;
+  }
+}
