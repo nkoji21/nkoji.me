@@ -6,6 +6,8 @@ export default defineConfig({
   cloudflare: {
     name: "nkoji-me",
     routes: [{ pattern: "www.nkoji.me", custom_domain: true }],
+    workers_dev: true,
+    preview_urls: true,
     ratelimits: [
       {
         name: "LIKE_LIMITER",
