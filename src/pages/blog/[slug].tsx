@@ -9,6 +9,7 @@ import { PostNav } from "@/components/blog/post-nav";
 import { ShareButton } from "@/components/blog/share-button";
 import { TableOfContents } from "@/components/blog/table-of-contents";
 import { TocRail } from "@/components/blog/toc-rail";
+import { ViewRecorder } from "@/components/blog/view-recorder";
 import { Image } from "@/components/ui/image";
 import { PhraseText } from "@/components/ui/phrase-text";
 import type { CompiledPost } from "@/lib/blog/compiled-posts";
@@ -19,6 +20,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
 
   return (
     <div className="mx-auto w-full max-w-300 flex-1 px-5 pt-12 xl:grid xl:grid-cols-[11.25rem_45rem_11.25rem] xl:justify-between">
+      <ViewRecorder slug={meta.slug} />
       <aside className="hidden xl:block">
         <div className="sticky top-24 -ml-3 max-h-[calc(100dvh-8rem)] anim-rise overflow-y-auto pl-3">
           <BlogNav currentSlug={meta.slug} />

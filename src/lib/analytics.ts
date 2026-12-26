@@ -5,12 +5,16 @@ const TOKEN = "4b4669bbe09d45dc88baa959af55611a";
 const STORAGE_KEY = "nkoji:analytics";
 const QUERY_KEY = "analytics";
 
-function isOptedOut() {
+export function isOptedOut() {
   const requested = new URLSearchParams(location.search).get(QUERY_KEY);
-  if (requested === "off" || requested === "on") {
-    localStorage.setItem(STORAGE_KEY, requested);
+  try {
+    if (requested === "off" || requested === "on") {
+      localStorage.setItem(STORAGE_KEY, requested);
+    }
+    return localStorage.getItem(STORAGE_KEY) === "off";
+  } catch {
+    return requested === "off";
   }
-  return localStorage.getItem(STORAGE_KEY) === "off";
 }
 
 export function startAnalytics() {
