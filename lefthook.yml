@@ -2,11 +2,11 @@ pre-commit:
   jobs:
     - name: fix
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"
-      run: pnpm exec oxlint --fix {staged_files}
+      run: pnpm exec vp lint --fix {staged_files}
       stage_fixed: true
     - name: format
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,css,json,jsonc,yml,yaml}"
-      run: pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}
+      run: pnpm exec vp fmt --no-error-on-unmatched-pattern {staged_files}
       stage_fixed: true
     - name: comments
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,mts,cts,css,yml,yaml}"

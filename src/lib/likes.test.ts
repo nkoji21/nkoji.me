@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 import { MAX_LIKES_PER_REQUEST, parseLikeCount } from "./likes";
 
