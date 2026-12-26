@@ -1,3 +1,5 @@
+import { isCalloutName } from "@/lib/blog/callout";
+
 const RICH_BLOCK = /^(?!:::|```|\||!\[|<|https?:\/\/\S+$)/;
 
 export function splitBlocks(markdown: string): string[] {
@@ -42,6 +44,20 @@ function mergeLooseLists(blocks: string[]): string[] {
     }
   }
   return merged;
+}
+
+const CALLOUT = /^(:{3,})(\w+)[ \t]*\n([\s\S]*?)\n?\1[ \t]*$/;
+
+export function parseCallout(block: string) {
+  const [, , name = "", body = ""] = CALLOUT.exec(block) ?? [];
+  return isCalloutName(name) ? { name, body } : null;
+}
+
+export function toCallout(name: string, body: string) {
+  const fences = body.match(/^:{3,}/gm) ?? [];
+  const longest = Math.max(2, ...fences.map((fence) => fence.length));
+  const fence = ":".repeat(longest + 1);
+  return `${fence}${name}\n${body}\n${fence}`;
 }
 
 export function isRichBlock(block: string) {

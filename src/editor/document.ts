@@ -5,7 +5,13 @@ import { Link } from "@tiptap/extension-link";
 import { Markdown, type MarkdownManager } from "@tiptap/markdown";
 import { StarterKit } from "@tiptap/starter-kit";
 
-import { isRichBlock, type SourceBlock, splitBlocks } from "./blocks";
+import {
+  isRichBlock,
+  parseCallout,
+  type SourceBlock,
+  splitBlocks,
+  toCallout,
+} from "./blocks";
 
 const BoldInJapanese = Bold.extend({
   addInputRules() {
@@ -32,15 +38,31 @@ export const richTextExtensions: Extensions = [
   Markdown.configure({ markedOptions: { gfm: true, breaks: true } }),
 ];
 
+function toNodes(source: string, markdown: MarkdownManager): JSONContent[] {
+  const callout = parseCallout(source);
+  if (callout) {
+    const content = splitBlocks(callout.body).flatMap((block) =>
+      toNodes(block, markdown),
+    );
+    return [
+      {
+        type: "callout",
+        attrs: { name: callout.name },
+        content: content.length > 0 ? content : [{ type: "paragraph" }],
+      },
+    ];
+  }
+  if (isRichBlock(source)) return markdown.parse(source).content ?? [];
+  return [{ type: "sourceBlock", attrs: { source } }];
+}
+
 export function parseBlocks(
   body: string,
   markdown: MarkdownManager,
 ): (SourceBlock & { nodes: JSONContent[] })[] {
   return splitBlocks(body).map((source) => ({
     source,
-    nodes: isRichBlock(source)
-      ? (markdown.parse(source).content ?? [])
-      : [{ type: "sourceBlock", attrs: { source } }],
+    nodes: toNodes(source, markdown),
   }));
 }
 
@@ -54,7 +76,19 @@ const SIMPLIFICATIONS: ((source: string) => string)[] = [
   (source) => source.replace(/\\([[\]`])/g, "$1"),
 ];
 
-export function serializeNode(node: JSONContent, markdown: MarkdownManager) {
+export function serializeNode(
+  node: JSONContent,
+  markdown: MarkdownManager,
+): string {
+  if (node.type === "sourceBlock") return node.attrs?.source ?? "";
+  if (node.type === "callout") {
+    const body = (node.content ?? [])
+      .map((child) => serializeNode(child, markdown).trim())
+      .filter(Boolean)
+      .join("\n\n");
+    return toCallout(node.attrs?.name, body);
+  }
+
   const escaped = markdown.serialize({ type: "doc", content: [node] });
   const meaning = JSON.stringify(markdown.parse(escaped));
   return SIMPLIFICATIONS.reduce((source, simplify) => {
