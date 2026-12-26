@@ -2,7 +2,7 @@ import { SITE_URL } from "./site";
 
 const SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
-const SITE_KEY = "TODO_SITE_KEY";
+const SITE_KEY = "0x4AAAAAAHCKegAdWFae0w64";
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 
 type TurnstileOptions = {
