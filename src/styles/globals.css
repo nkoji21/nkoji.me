@@ -293,30 +293,101 @@
 
 @keyframes like-pop {
   from {
-    scale: 0.7;
+    scale: 1;
+    animation-timing-function: var(--ease-out);
+  }
+  25% {
+    scale: 0.84;
+    animation-timing-function: var(--ease-bounce);
   }
   to {
     scale: 1;
   }
 }
 
-@keyframes like-float {
+@keyframes like-fill {
   from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  10% {
     opacity: 1;
-    translate: 0 0;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes like-outline-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes like-fly {
+  to {
+    translate: var(--fly-x) var(--fly-y);
+    rotate: var(--fly-rotate);
+  }
+}
+
+@keyframes like-fly-fade {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+  1% {
+    opacity: 1;
+  }
+  25% {
+    scale: 1;
+  }
+  55% {
+    opacity: 1;
   }
   to {
     opacity: 0;
-    translate: 0 -24px;
+    scale: 1;
+  }
+}
+
+@keyframes like-digit-in {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@keyframes like-digit-out {
+  to {
+    translate: 0 -100%;
   }
 }
 
 @utility anim-like-pop {
-  animation: like-pop var(--duration-base) var(--ease-bounce) both;
+  animation: like-pop var(--duration-base) both;
 }
 
-@utility anim-like-float {
-  animation: like-float var(--duration-slow) var(--ease-out) both;
+@utility anim-like-fill {
+  animation: like-fill var(--duration-base) var(--ease-bounce) 80ms both;
+}
+
+@utility anim-like-outline-out {
+  animation: like-outline-out var(--duration-fast) linear 80ms both;
+}
+
+@utility anim-like-fly {
+  animation:
+    like-fly 1s var(--ease-out) var(--delay, 0s) both,
+    like-fly-fade 1s linear var(--delay, 0s) both;
+}
+
+@utility anim-like-digit-in {
+  animation: like-digit-in var(--duration-base) var(--ease-out) both;
+}
+
+@utility anim-like-digit-out {
+  animation: like-digit-out var(--duration-base) var(--ease-out) both;
 }
 
 @utility anim-press {

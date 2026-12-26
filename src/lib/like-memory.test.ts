@@ -1,18 +1,29 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
-import { forgetLikes, recallLikes, rememberLikes } from "./like-memory";
+import {
+  forgetLikes,
+  hasLiked,
+  recallLikes,
+  rememberLiked,
+  rememberLikes,
+} from "./like-memory";
 
 function deny() {
   throw new Error("denied");
 }
 
-beforeEach(() => {
+function createStorage() {
   const items = new Map<string, string>();
-  vi.stubGlobal("sessionStorage", {
+  return {
     getItem: (key: string) => items.get(key) ?? null,
     setItem: (key: string, value: string) => items.set(key, value),
     removeItem: (key: string) => items.delete(key),
-  });
+  };
+}
+
+beforeEach(() => {
+  vi.stubGlobal("sessionStorage", createStorage());
+  vi.stubGlobal("localStorage", createStorage());
 });
 
 afterEach(() => {
@@ -33,12 +44,18 @@ test("壊れた値は使わない", () => {
 });
 
 test("保存領域を使えなくてもエラーにしない", () => {
-  vi.stubGlobal("sessionStorage", {
-    getItem: deny,
-    setItem: deny,
-    removeItem: deny,
-  });
+  const denied = { getItem: deny, setItem: deny, removeItem: deny };
+  vi.stubGlobal("sessionStorage", denied);
+  vi.stubGlobal("localStorage", denied);
   expect(() => rememberLikes("a", 1)).not.toThrow();
   expect(recallLikes("a")).toBeNull();
   expect(() => forgetLikes("a")).not.toThrow();
+  expect(() => rememberLiked("a")).not.toThrow();
+  expect(hasLiked("a")).toBe(false);
+});
+
+test("いいねした記事を覚える", () => {
+  rememberLiked("a");
+  expect(hasLiked("a")).toBe(true);
+  expect(hasLiked("b")).toBe(false);
 });

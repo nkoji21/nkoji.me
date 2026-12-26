@@ -74,17 +74,19 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
         <hr className="mt-14 border-line" />
 
         <div className="mt-8 flex flex-col gap-10">
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col items-center gap-6">
             <LikeButton key={meta.slug} slug={meta.slug} />
-            <ShareButton title={meta.title} slug={meta.slug} />
-            <a
-              href={`${CONTENT_REPO_EDIT_BASE}/${meta.slug}.md`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="duration-fast inline-flex items-center rounded-xl border border-line px-4 py-2.25 text-xs text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
-            >
-              この記事を編集する
-            </a>
+            <div className="flex flex-wrap justify-center gap-3">
+              <ShareButton title={meta.title} slug={meta.slug} />
+              <a
+                href={`${CONTENT_REPO_EDIT_BASE}/${meta.slug}.md`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="duration-fast inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
+              >
+                この記事を編集する
+              </a>
+            </div>
           </div>
 
           <AuthorCard />
