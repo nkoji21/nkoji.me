@@ -107,7 +107,7 @@ export function PostList({
           />
         </label>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3 md:flex-nowrap">
           <Dropdown
             label="トピックで絞り込む"
             options={topicOptions}
