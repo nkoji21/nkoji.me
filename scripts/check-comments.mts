@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 
-import ts from "typescript";
+import { parseSync } from "vite";
 
 type Comment = { index: number; text: string };
 
@@ -24,28 +24,14 @@ function findByPattern(source: string, pattern: RegExp): Comment[] {
 }
 
 function findInScript(file: string, source: string): Comment[] {
-  const sourceFile = ts.createSourceFile(
-    file,
-    source,
-    ts.ScriptTarget.Latest,
-    true,
-  );
-  const found = new Map<number, Comment>();
-
-  function visit(node: ts.Node) {
-    if (node.kind === ts.SyntaxKind.JsxText || ts.isJSDoc(node)) return;
-    const ranges = [
-      ...(ts.getLeadingCommentRanges(source, node.getFullStart()) ?? []),
-      ...(ts.getTrailingCommentRanges(source, node.getEnd()) ?? []),
-    ];
-    for (const { pos, end } of ranges) {
-      found.set(pos, { index: pos, text: source.slice(pos, end) });
-    }
-    node.getChildren(sourceFile).forEach(visit);
+  const { comments, errors } = parseSync(file, source);
+  if (errors.length > 0) {
+    throw new Error(`${file}: ${errors[0].message}`);
   }
-
-  visit(sourceFile);
-  return [...found.values()];
+  return comments.map(({ start, end }) => ({
+    index: start,
+    text: source.slice(start, end),
+  }));
 }
 
 function findComments(file: string, source: string): Comment[] {
