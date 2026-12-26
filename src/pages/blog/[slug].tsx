@@ -81,7 +81,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
               href={`${CONTENT_REPO_EDIT_BASE}/${meta.slug}.md`}
               target="_blank"
               rel="noopener noreferrer"
-              className="duration-fast inline-flex items-center rounded-xl border border-line px-4 py-2.25 text-xs text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
+              className="duration-fast inline-flex min-h-11 items-center rounded-xl border border-line px-4 text-sm text-foreground-strong transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97"
             >
               この記事を編集する
             </a>
