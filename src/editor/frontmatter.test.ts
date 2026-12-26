@@ -1,5 +1,5 @@
 import matter from "gray-matter";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 import { setField } from "./frontmatter";
 

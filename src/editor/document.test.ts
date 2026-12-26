@@ -1,7 +1,7 @@
 import { globSync, readFileSync } from "node:fs";
 
 import { MarkdownManager } from "@tiptap/markdown";
-import { expect, test } from "vitest";
+import { expect, test } from "vite-plus/test";
 
 import { restoreSource, splitFrontmatter } from "./blocks";
 import { parseBlocks, richTextExtensions, serializeNode } from "./document";
