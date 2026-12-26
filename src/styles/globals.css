@@ -78,12 +78,12 @@
   --ease-settle: cubic-bezier(0, 0.83, 0.11, 0.99);
   --ease-spring: cubic-bezier(0.19, 1.74, 0.47, 0.62);
 
-  --duration-fast: 150ms;
-  --duration-base: 300ms;
-  --duration-slow: 600ms;
-  --duration-enter: 800ms;
-  --duration-hero: 800ms;
-  --duration-spring: 800ms;
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 300ms;
+  --transition-duration-slow: 600ms;
+  --transition-duration-enter: 800ms;
+  --transition-duration-hero: 800ms;
+  --transition-duration-spring: 800ms;
 
   --tracking-logo: 0.08em;
 }
@@ -233,16 +233,18 @@
 
 @utility anim-slide-up {
   overflow-anchor: none;
-  animation: slide-up var(--duration-slow) var(--ease-out) var(--delay, 0s) both;
+  animation: slide-up var(--transition-duration-slow) var(--ease-out)
+    var(--delay, 0s) both;
 }
 
 @utility anim-fade-in {
-  animation: fade-in var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
+  animation: fade-in var(--transition-duration-enter) var(--ease-out)
+    var(--delay, 0s) both;
 }
 
 @utility anim-pop-in {
-  animation: pop-in var(--duration-slow) var(--ease-bounce) var(--delay, 0s)
-    both;
+  animation: pop-in var(--transition-duration-slow) var(--ease-bounce)
+    var(--delay, 0s) both;
 }
 
 @utility anim-pop-out {
@@ -251,40 +253,45 @@
 
 @utility anim-rise {
   overflow-anchor: none;
-  animation: rise var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
+  animation: rise var(--transition-duration-enter) var(--ease-out)
+    var(--delay, 0s) both;
 }
 
 @utility anim-hero-up {
   overflow-anchor: none;
-  animation: slide-up var(--duration-hero) var(--ease-settle) var(--delay, 0s)
-    both;
+  animation: slide-up var(--transition-duration-hero) var(--ease-settle)
+    var(--delay, 0s) both;
 }
 
 @utility anim-float-up {
   overflow-anchor: none;
-  animation: float-up var(--duration-hero) var(--ease-settle) var(--delay, 0s)
-    both;
+  animation: float-up var(--transition-duration-hero) var(--ease-settle)
+    var(--delay, 0s) both;
 }
 
 @utility anim-float-up-spring {
   --float-distance: 80px;
   overflow-anchor: none;
-  animation: float-up var(--duration-spring) var(--ease-spring) var(--delay, 0s)
-    both;
+  animation: float-up var(--transition-duration-spring) var(--ease-spring)
+    var(--delay, 0s) both;
 }
 
 @utility anim-float-up-elastic {
   overflow-anchor: none;
   animation:
-    float-up-elastic var(--duration-spring) linear var(--delay, 0s) both,
-    fade-in var(--duration-base) var(--ease-out) var(--delay, 0s) both;
+    float-up-elastic var(--transition-duration-spring) linear var(--delay, 0s)
+      both,
+    fade-in var(--transition-duration-base) var(--ease-out) var(--delay, 0s)
+      both;
 }
 
 @utility anim-float-up-bounce {
   overflow-anchor: none;
   animation:
-    float-up-bounce var(--duration-spring) linear var(--delay, 0s) both,
-    fade-in var(--duration-base) var(--ease-out) var(--delay, 0s) both;
+    float-up-bounce var(--transition-duration-spring) linear var(--delay, 0s)
+      both,
+    fade-in var(--transition-duration-base) var(--ease-out) var(--delay, 0s)
+      both;
 }
 
 @utility anim-delay-* {
@@ -365,15 +372,16 @@
 }
 
 @utility anim-like-pop {
-  animation: like-pop var(--duration-base) both;
+  animation: like-pop var(--transition-duration-base) both;
 }
 
 @utility anim-like-fill {
-  animation: like-fill var(--duration-base) var(--ease-bounce) 80ms both;
+  animation: like-fill var(--transition-duration-base) var(--ease-bounce) 80ms
+    both;
 }
 
 @utility anim-like-outline-out {
-  animation: like-outline-out var(--duration-fast) linear 80ms both;
+  animation: like-outline-out var(--transition-duration-fast) linear 80ms both;
 }
 
 @utility anim-like-fly {
@@ -383,15 +391,15 @@
 }
 
 @utility anim-like-digit-in {
-  animation: like-digit-in var(--duration-base) var(--ease-out) both;
+  animation: like-digit-in var(--transition-duration-base) var(--ease-out) both;
 }
 
 @utility anim-like-digit-out {
-  animation: like-digit-out var(--duration-base) var(--ease-out) both;
+  animation: like-digit-out var(--transition-duration-base) var(--ease-out) both;
 }
 
 @utility anim-press {
-  transition: scale var(--duration-base) var(--ease-out);
+  transition: scale var(--transition-duration-base) var(--ease-out);
 
   &:hover {
     scale: 1.12;
@@ -400,14 +408,15 @@
 
   &:active {
     scale: 0.96;
-    transition-duration: var(--duration-fast);
+    transition-duration: var(--transition-duration-fast);
   }
 }
 
 @utility anim-stagger {
   & > * {
     overflow-anchor: none;
-    animation: rise var(--duration-enter) var(--ease-out) var(--delay, 0s) both;
+    animation: rise var(--transition-duration-enter) var(--ease-out)
+      var(--delay, 0s) both;
   }
 
   & > *:nth-child(1) {
@@ -501,14 +510,14 @@
 }
 
 @utility anim-bubble-in {
-  animation: bubble-in var(--duration-enter) var(--ease-out) var(--delay, 0s)
-    both;
+  animation: bubble-in var(--transition-duration-enter) var(--ease-out)
+    var(--delay, 0s) both;
 }
 
 @utility anim-choice-in {
   --float-distance: 8px;
   overflow-anchor: none;
-  animation: float-up var(--duration-base) var(--ease-out)
+  animation: float-up var(--transition-duration-base) var(--ease-out)
     calc(var(--i, 0) * 40ms) both;
 }
 
@@ -530,12 +539,12 @@
   @media (width >= 64rem) {
     --tilt: var(--tilt-lg, 0deg);
   }
-  animation: peek-up var(--duration-slow) var(--ease-spring)
+  animation: peek-up var(--transition-duration-slow) var(--ease-spring)
     calc(var(--deal-delay, 0s) + var(--i, 0) * 70ms) both;
 }
 
 [data-card] .hand-card {
-  transition: border-color var(--duration-base) var(--ease-out);
+  transition: border-color var(--transition-duration-base) var(--ease-out);
 }
 
 :is(
@@ -579,12 +588,12 @@
     rotate: var(--fan-r);
     scale: var(--fan-s);
     transition:
-      translate var(--duration-slow) var(--ease-bounce),
-      rotate var(--duration-slow) var(--ease-bounce),
-      scale var(--duration-slow) var(--ease-bounce),
-      top var(--duration-base) var(--ease-bounce),
-      border-color var(--duration-base) var(--ease-out);
-    animation: deal var(--duration-slow) var(--ease-out)
+      translate var(--transition-duration-slow) var(--ease-bounce),
+      rotate var(--transition-duration-slow) var(--ease-bounce),
+      scale var(--transition-duration-slow) var(--ease-bounce),
+      top var(--transition-duration-base) var(--ease-bounce),
+      border-color var(--transition-duration-base) var(--ease-out);
+    animation: deal var(--transition-duration-slow) var(--ease-out)
       calc(var(--deal-delay, 0s) + var(--i, 0) * 80ms) backwards;
   }
 
@@ -700,16 +709,18 @@
 }
 
 @utility anim-label-out-right {
-  animation: label-out-right var(--duration-base) var(--ease-in) both;
+  animation: label-out-right var(--transition-duration-base) var(--ease-in) both;
 }
 @utility anim-label-in-from-left {
-  animation: label-in-from-left var(--duration-slow) var(--ease-in-out) both;
+  animation: label-in-from-left var(--transition-duration-slow)
+    var(--ease-in-out) both;
 }
 @utility anim-label-out-left {
-  animation: label-out-left var(--duration-base) var(--ease-in) both;
+  animation: label-out-left var(--transition-duration-base) var(--ease-in) both;
 }
 @utility anim-label-in-from-right {
-  animation: label-in-from-right var(--duration-slow) var(--ease-in-out) both;
+  animation: label-in-from-right var(--transition-duration-slow)
+    var(--ease-in-out) both;
 }
 
 @keyframes hop {
@@ -798,7 +809,7 @@
       text-decoration-line: underline;
       text-decoration-style: dotted;
       text-underline-offset: 0.2em;
-      transition: color var(--duration-fast) var(--ease-out);
+      transition: color var(--transition-duration-fast) var(--ease-out);
     }
 
     & a:is(:hover, :focus-visible) {
@@ -930,8 +941,8 @@
       line-height: 1.8;
       text-align: left;
       transition:
-        border-color var(--duration-fast) var(--ease-out),
-        background-color var(--duration-fast) var(--ease-out);
+        border-color var(--transition-duration-fast) var(--ease-out),
+        background-color var(--transition-duration-fast) var(--ease-out);
 
       &:not(:disabled) {
         cursor: pointer;
@@ -1117,7 +1128,7 @@
 }
 
 html[data-leaving="true"] main {
-  animation: page-out var(--duration-slow) var(--ease-out) both;
+  animation: page-out var(--transition-duration-slow) var(--ease-out) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

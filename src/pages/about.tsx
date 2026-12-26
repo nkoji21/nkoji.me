@@ -137,13 +137,13 @@ function BooksPanel() {
 }
 
 const SOCIAL =
-  "group relative flex h-12 items-center gap-3 rounded-2xl px-4 text-sm transition-[background-color,scale] duration-(--duration-fast) ease-out hover:scale-105 lg:size-12 lg:justify-center lg:gap-0 lg:px-0";
+  "group relative flex h-12 items-center gap-3 rounded-2xl px-4 text-sm transition-[background-color,scale] duration-fast ease-out hover:scale-105 lg:size-12 lg:justify-center lg:gap-0 lg:px-0";
 
 function Tooltip({ children }: { children: React.ReactNode }) {
   return (
     <span
       aria-hidden="true"
-      className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-full bg-foreground-strong px-2.5 py-1 text-xs font-bold whitespace-nowrap text-background opacity-0 transition-opacity duration-(--duration-fast) ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
+      className="pointer-events-none absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 rounded-full bg-foreground-strong px-2.5 py-1 text-xs font-bold whitespace-nowrap text-background opacity-0 transition-opacity duration-fast ease-out group-hover:opacity-100 group-focus-visible:opacity-100 lg:block"
     >
       {children}
     </span>
@@ -226,13 +226,13 @@ function Summary() {
                     href={href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-(--duration-fast) ease-out hover:bg-background-hover"
+                    className="group -mx-3 flex items-center gap-3.5 rounded-xl px-3 py-2 transition-colors duration-fast ease-out hover:bg-background-hover"
                   >
                     <Mark className="size-6 shrink-0 object-contain" />
                     <span className="flex min-w-0 flex-col gap-0.5">
                       <span className="text-sm font-bold text-foreground-strong md:text-base">
                         <PhraseText phrases={phrases} />
-                        <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-(--duration-fast) ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-fast ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                       <span className="text-xs">
                         {role} · {since}–

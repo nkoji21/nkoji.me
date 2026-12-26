@@ -15,7 +15,7 @@ export default function NotFound() {
 
       <SoundLink
         href="/"
-        className="duration-fast inline-flex rounded-xl bg-accent px-9 py-3.5 font-bold text-on-accent transition-[background-color,transform] ease-out hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:scale-97"
+        className="inline-flex rounded-xl bg-accent px-9 py-3.5 font-bold text-on-accent transition-[background-color,transform] duration-fast ease-out hover:-translate-y-0.5 hover:bg-accent-hover active:translate-y-0 active:scale-97"
       >
         ホームにもどる
       </SoundLink>

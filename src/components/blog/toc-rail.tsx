@@ -76,7 +76,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
         {marker ? (
           <span
             aria-hidden="true"
-            className="duration-base absolute top-0 -left-px w-0.5 bg-foreground-strong transition-[transform,height] ease-out"
+            className="absolute top-0 -left-px w-0.5 bg-foreground-strong transition-[transform,height] duration-base ease-out"
             style={{
               transform: `translateY(${marker.top}px)`,
               height: marker.height,
@@ -89,7 +89,7 @@ export function TocRail({ items }: { items: TocItem[] }) {
               href={`#${item.id}`}
               data-toc-id={item.id}
               aria-current={item.id === activeId ? "location" : undefined}
-              className="duration-base block py-2 pl-4 text-foreground/70 transition-colors ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
+              className="block py-2 pl-4 text-foreground/70 transition-colors duration-base ease-out hover:text-foreground-strong aria-[current=location]:text-foreground-strong"
             >
               <PhraseText phrases={item.phrases} />
             </a>

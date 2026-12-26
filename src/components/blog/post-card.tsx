@@ -13,7 +13,7 @@ export function PostCard({ post }: { post: PostMeta }) {
   return (
     <SoundLink
       href={`/blog/${post.slug}`}
-      className="group flex flex-col gap-3 transition-transform duration-(--duration-fast) ease-out active:scale-99"
+      className="group flex flex-col gap-3 transition-transform duration-fast ease-out active:scale-99"
     >
       <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-2xl bg-surface">
         {post.image ? (
@@ -21,7 +21,7 @@ export function PostCard({ post }: { post: PostMeta }) {
             image={post.image}
             alt=""
             sizes={CARD_SIZES}
-            className="size-full object-cover transition-transform duration-(--duration-slow) ease-out group-hover:scale-105"
+            className="size-full object-cover transition-transform duration-slow ease-out group-hover:scale-105"
           />
         ) : (
           <span className="text-xs">画像</span>
@@ -33,7 +33,7 @@ export function PostCard({ post }: { post: PostMeta }) {
         <span className="ml-2">{post.readingMinutes} min</span>
       </p>
 
-      <h2 className="duration-fast text-[1.0625rem] leading-[1.55] font-bold text-foreground-strong transition-colors ease-out group-hover:text-accent">
+      <h2 className="text-[1.0625rem] leading-[1.55] font-bold text-foreground-strong transition-colors duration-fast ease-out group-hover:text-accent">
         {post.title}
       </h2>
 

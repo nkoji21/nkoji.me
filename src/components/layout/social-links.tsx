@@ -49,7 +49,7 @@ export function SocialTiles() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="duration-slow flex h-16 items-center justify-center gap-3 rounded-2xl border border-line bg-surface transition-[background-color,transform] ease-out hover:bg-surface-hover active:scale-97 md:h-19"
+            className="flex h-16 items-center justify-center gap-3 rounded-2xl border border-line bg-surface transition-[background-color,transform] duration-fast ease-out hover:bg-surface-hover active:scale-97 md:h-19"
           >
             <Icon className={isWide ? "w-11" : "size-6"} />
             <span className="text-sm">{label}</span>

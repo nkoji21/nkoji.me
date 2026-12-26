@@ -57,11 +57,11 @@ export function Dropdown({
         aria-expanded={open}
         aria-controls={open ? listId : undefined}
         aria-label={label}
-        className="duration-fast flex h-11.5 w-full items-center justify-between gap-2.5 rounded-xl border border-line bg-surface pr-3.5 pl-4 text-left text-sm transition-colors ease-out hover:bg-surface-hover"
+        className="flex h-11.5 w-full items-center justify-between gap-2.5 rounded-xl border border-line bg-surface pr-3.5 pl-4 text-left text-sm transition-colors duration-fast ease-out hover:bg-surface-hover"
       >
         <span className="truncate">{selected?.label}</span>
         <IconCaretDown
-          className={`duration-fast size-4 shrink-0 text-accent transition-transform ease-out ${open ? "rotate-180" : ""}`}
+          className={`size-4 shrink-0 text-accent transition-transform duration-fast ease-out ${open ? "rotate-180" : ""}`}
         />
       </button>
 
@@ -81,7 +81,7 @@ export function Dropdown({
                     onChange(option.value);
                     setOpen(false);
                   }}
-                  className={`duration-fast flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors ease-out ${
+                  className={`flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left text-sm transition-colors duration-fast ease-out ${
                     isSelected
                       ? "bg-surface-hover text-foreground-strong"
                       : "hover:bg-surface-hover"

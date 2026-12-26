@@ -110,9 +110,9 @@ export function ActivityTimeline({ className = "" }: { className?: string }) {
                         {name}
                         {href ? (
                           isExternal(href) ? (
-                            <IconArrowUpRight className="duration-fast ml-1.5 inline size-3.5 align-middle text-accent transition-transform ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            <IconArrowUpRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-fast ease-out group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                           ) : (
-                            <IconCaretRight className="duration-fast ml-1.5 inline size-3.5 align-middle text-accent transition-transform ease-out group-hover:translate-x-0.5" />
+                            <IconCaretRight className="ml-1.5 inline size-3.5 align-middle text-accent transition-transform duration-fast ease-out group-hover:translate-x-0.5" />
                           )
                         ) : null}
                       </p>

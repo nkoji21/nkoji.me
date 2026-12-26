@@ -113,7 +113,7 @@ export function LikeButton({ slug }: { slug: string }) {
           >
             {!filled || filling ? (
               <IconHeartOutline
-                className={`duration-fast absolute inset-0 transition-colors ease-out group-hover:text-accent ${filling ? "anim-like-outline-out" : ""}`}
+                className={`absolute inset-0 transition-colors duration-fast ease-out group-hover:text-accent ${filling ? "anim-like-outline-out" : ""}`}
               />
             ) : null}
             {filled ? (
