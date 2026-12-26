@@ -7,11 +7,11 @@ import {
   useEffect,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import vrchat from "virtual:image/about/vrchat.webp";
 
 import { Image } from "@/components/ui/image";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import type { AboutData, DialogueTopic, Line } from "@/lib/about/about.data";
 import type { TopicPanel } from "@/lib/about/dialogue";
 import { playTypeSound } from "@/lib/sound";
@@ -60,16 +60,6 @@ function waitAfter(char: string | undefined) {
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
-function prefersReducedMotion() {
-  return window.matchMedia(REDUCED_MOTION).matches;
-}
-
-function subscribeReducedMotion(onChange: () => void) {
-  const query = window.matchMedia(REDUCED_MOTION);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
-}
-
 function useContentHeight<T extends HTMLElement>() {
   const [height, setHeight] = useState<number>();
   const ref = useCallback((element: T | null) => {
@@ -81,14 +71,6 @@ function useContentHeight<T extends HTMLElement>() {
     return () => observer.disconnect();
   }, []);
   return [ref, height] as const;
-}
-
-function usePrefersReducedMotion() {
-  return useSyncExternalStore(
-    subscribeReducedMotion,
-    prefersReducedMotion,
-    () => false,
-  );
 }
 
 function TypedLine({ phrases, count }: { phrases: string[]; count: number }) {
@@ -128,7 +110,7 @@ export function AboutDialogue({
   panels,
   summary,
 }: Props) {
-  const reducedMotion = usePrefersReducedMotion();
+  const reducedMotion = useMediaQuery(REDUCED_MOTION);
 
   const [lines, setLines] = useState<Line[]>([]);
   const [index, setIndex] = useState(0);
@@ -162,7 +144,7 @@ export function AboutDialogue({
     localStorage.setItem(VISITED_KEY, "1");
     setTimeout(
       () => setLines([...(visited ? returning : opening), prompt]),
-      prefersReducedMotion() ? 0 : START_MS,
+      window.matchMedia(REDUCED_MOTION).matches ? 0 : START_MS,
     );
   }, [opening, returning, prompt]);
 

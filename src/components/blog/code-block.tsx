@@ -1,9 +1,8 @@
-import { type ComponentProps, useEffect, useRef, useState } from "react";
+import { type ComponentProps, useRef, useState } from "react";
 
 import { IconCheck, IconCopy, IconTextWrap } from "@/components/icons";
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { playSound } from "@/lib/sound";
-
-const COPIED_MS = 1500;
 
 const BUTTON =
   "flex size-8 items-center justify-center rounded-lg text-line transition-colors duration-fast ease-out hover:bg-foreground-strong hover:text-white aria-pressed:text-white";
@@ -11,13 +10,7 @@ const BUTTON =
 export function CodeBlock({ children, ...props }: ComponentProps<"figure">) {
   const ref = useRef<HTMLElement>(null);
   const [wrap, setWrap] = useState(false);
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const timer = setTimeout(() => setCopied(false), COPIED_MS);
-    return () => clearTimeout(timer);
-  }, [copied]);
+  const { copyToClipboard, isCopied } = useCopyToClipboard();
 
   return (
     <figure {...props} ref={ref} data-wrap={wrap} className="group relative">
@@ -38,17 +31,15 @@ export function CodeBlock({ children, ...props }: ComponentProps<"figure">) {
         <button
           type="button"
           aria-label="コードをコピー"
-          onClick={async () => {
+          onClick={() => {
             playSound("click");
-            const code = ref.current?.querySelector("code")?.textContent ?? "";
-            try {
-              await navigator.clipboard.writeText(code);
-              setCopied(true);
-            } catch {}
+            copyToClipboard(
+              ref.current?.querySelector("code")?.textContent ?? "",
+            );
           }}
           className={BUTTON}
         >
-          {copied ? (
+          {isCopied ? (
             <IconCheck className="size-4.5" />
           ) : (
             <IconCopy className="size-4.5" />
