@@ -5,6 +5,7 @@ import {
   type ReactNode,
   useCallback,
   useEffect,
+  useReducer,
   useRef,
   useState,
 } from "react";
@@ -12,9 +13,19 @@ import vrchat from "virtual:image/about/vrchat.webp";
 
 import { Image } from "@/components/ui/image";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import type { AboutData, DialogueTopic, Line } from "@/lib/about/about.data";
+import type { AboutData, DialogueTopic } from "@/lib/about/about.data";
 import type { TopicPanel } from "@/lib/about/dialogue";
 import { playTypeSound } from "@/lib/sound";
+
+import {
+  arrangeTopics,
+  currentLine,
+  INITIAL_CONVERSATION,
+  linesForTopic,
+  reduceConversation,
+  SUGGESTED_COUNT,
+  waitAfter,
+} from "./about-dialogue.logic";
 
 type Props = AboutData["dialogue"] & {
   panels: Record<Exclude<TopicPanel, "none">, ReactNode>;
@@ -34,29 +45,7 @@ const ENTER_MS = 1600;
 const CHOICES_LEAVE_MS = 180;
 const SETTLE_MS = 500;
 const CHOICES_READY_MS = 600;
-const SUGGESTED = 2;
-
-const CHAR_MS = 34;
-const COMMA_MS = 140;
-const STOP_MS = 280;
-const COMMA = new Set("、，,");
-const STOP = new Set("。！？!?…");
 const SILENT = new Set("、。，．,.！？!?…〜ー ・「」（）");
-
-function joinLines(a: Line, b: Line): Line {
-  return {
-    text: a.text + b.text,
-    phrases: [...a.phrases, ...b.phrases],
-    card: b.card,
-  };
-}
-
-function waitAfter(char: string | undefined) {
-  if (!char) return CHAR_MS;
-  if (STOP.has(char)) return STOP_MS;
-  if (COMMA.has(char)) return COMMA_MS;
-  return CHAR_MS;
-}
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
@@ -112,10 +101,13 @@ export function AboutDialogue({
 }: Props) {
   const reducedMotion = useMediaQuery(REDUCED_MOTION);
 
-  const [lines, setLines] = useState<Line[]>([]);
-  const [index, setIndex] = useState(0);
-  const [typed, setTyped] = useState(0);
-  const [panel, setPanel] = useState<TopicPanel>("none");
+  const [conversation, dispatch] = useReducer(
+    reduceConversation,
+    INITIAL_CONVERSATION,
+  );
+  const { typed, panel, round, heard, isAskingMore } = conversation;
+  const { line, length, isTyping, isLast } = currentLine(conversation);
+  const script = { afterTopic, welcomeBack, allHeard, more };
   const [view, setView] = useState<"talk" | "summary" | null>("talk");
   const [stage, setStage] = useState<"tall" | "band">("tall");
   const [isEntering, setIsEntering] = useState(false);
@@ -126,12 +118,8 @@ export function AboutDialogue({
   const [areChoicesReady, setAreChoicesReady] = useState(false);
   const [bodyRef, bodyHeight] = useContentHeight<HTMLDivElement>();
   const [repliesRef, repliesHeight] = useContentHeight<HTMLDivElement>();
-  const [heard, setHeard] = useState<ReadonlySet<string>>(new Set());
-  const [isExpanded, setIsExpanded] = useState(false);
   const focusAddedRef = useRef(false);
   const [isAdding, setIsAdding] = useState(false);
-  const [isAskingMore, setIsAskingMore] = useState(false);
-  const [round, setRound] = useState(0);
 
   const boxRef = useRef<HTMLButtonElement>(null);
   const choicesRef = useRef<HTMLUListElement>(null);
@@ -143,15 +131,15 @@ export function AboutDialogue({
     const visited = localStorage.getItem(VISITED_KEY) === "1";
     localStorage.setItem(VISITED_KEY, "1");
     setTimeout(
-      () => setLines([...(visited ? returning : opening), prompt]),
+      () =>
+        dispatch({
+          type: "started",
+          lines: [...(visited ? returning : opening), prompt],
+        }),
       window.matchMedia(REDUCED_MOTION).matches ? 0 : START_MS,
     );
   }, [opening, returning, prompt]);
 
-  const line = lines[index];
-  const length = line ? Array.from(line.text).length : 0;
-  const isTyping = typed < length;
-  const isLast = index === lines.length - 1;
   const showChoices =
     line !== undefined && isLast && (!isTyping || line === more.reply);
 
@@ -159,7 +147,7 @@ export function AboutDialogue({
     if (!line || typed >= length || isSettling || view !== "talk" || isLeaving)
       return;
     if (reducedMotion) {
-      setTyped(length);
+      dispatch({ type: "typed", count: length });
       return;
     }
     const chars = Array.from(line.text);
@@ -167,7 +155,7 @@ export function AboutDialogue({
       () => {
         const next = chars[typed];
         if (!SILENT.has(next) && typed % 2 === 0) playTypeSound();
-        setTyped(typed + 1);
+        dispatch({ type: "typed", count: typed + 1 });
       },
       waitAfter(chars[typed - 1]),
     );
@@ -190,8 +178,7 @@ export function AboutDialogue({
     if (!isAskingMore || line !== more.reply || isTyping) return;
     const timer = setTimeout(
       () => {
-        setIsAskingMore(false);
-        setIsExpanded(true);
+        dispatch({ type: "moreAnswered" });
         setIsAdding(true);
         setTimeout(
           () => setIsAdding(false),
@@ -220,64 +207,28 @@ export function AboutDialogue({
     }
   }, [areChoicesReady]);
 
-  function advance() {
-    if (!line) return;
-    if (isTyping) {
-      setTyped(length);
-      return;
-    }
-    if (!isLast) {
-      setIndex(index + 1);
-      setTyped(0);
-    }
-  }
-
-  const pinned = topics.filter((topic) => topic.pinned);
-  const others = topics.filter((topic) => !topic.pinned);
-  const ordered = [
-    ...others.filter((topic) => !heard.has(topic.id)),
-    ...others.filter((topic) => heard.has(topic.id)),
-  ];
-  const offered = isExpanded ? ordered : ordered.slice(0, SUGGESTED);
-  const hasMore = offered.length < ordered.length;
+  const { pinned, offered, hasMore } = arrangeTopics(topics, conversation);
 
   function choose(topic: DialogueTopic, fromKeyboard: boolean) {
     if (isChoiceLeaving) return;
-    const nextHeard = new Set(heard).add(topic.id);
-    setHeard(nextHeard);
-    const hasHeardAll = (set: ReadonlySet<string>) =>
-      others.every((other) => set.has(other.id));
-    const thanks =
-      hasHeardAll(nextHeard) && !hasHeardAll(heard)
-        ? pinned.some((other) => nextHeard.has(other.id))
-          ? [allHeard.thanks]
-          : [allHeard.thanks, allHeard.invite]
-        : [];
+    const lines = linesForTopic(topic, topics, heard, script);
+    dispatch({ type: "topicHeard", topic });
     if (fromKeyboard) boxRef.current?.focus({ preventScroll: true });
     setIsChoiceLeaving(true);
     setTimeout(() => {
       setIsChoiceLeaving(false);
-      setIsExpanded(false);
-      setIsAskingMore(false);
-      setPanel("none");
-      setLines([...topic.lines, ...thanks, afterTopic]);
-      setIndex(0);
-      setTyped(0);
+      dispatch({ type: "topicOpened", lines });
       setIsSettling(true);
       setTimeout(() => {
         setIsSettling(false);
-        setPanel(topic.panel);
-        setRound((current) => current + 1);
+        dispatch({ type: "panelShown", panel: topic.panel });
       }, SETTLE_MS);
     }, CHOICES_LEAVE_MS);
   }
 
   function askMore(fromKeyboard: boolean) {
     focusAddedRef.current = fromKeyboard;
-    setIsAskingMore(true);
-    setLines([more.reply]);
-    setIndex(0);
-    setTyped(0);
+    dispatch({ type: "moreAsked", script });
   }
 
   function toggleView() {
@@ -297,21 +248,7 @@ export function AboutDialogue({
         });
       }
       if (next === "talk" && line) {
-        if (isLast) {
-          if (isAskingMore) {
-            setIsAskingMore(false);
-            setIsExpanded(true);
-          }
-          const ask = line === more.reply ? afterTopic : line;
-          setLines([joinLines(welcomeBack.greeting, ask)]);
-        } else {
-          setLines([
-            { ...welcomeBack.resume, card: line.card },
-            ...lines.slice(index),
-          ]);
-        }
-        setIndex(0);
-        setTyped(0);
+        dispatch({ type: "resumed", script });
         setIsSettling(true);
       }
       setTimeout(
@@ -459,7 +396,7 @@ export function AboutDialogue({
                     <button
                       ref={boxRef}
                       type="button"
-                      onClick={advance}
+                      onClick={() => dispatch({ type: "advanced" })}
                       aria-label="会話を進める"
                       tabIndex={showChoices ? -1 : 0}
                       className="relative block min-h-28 w-full rounded-3xl px-6 pt-7 pb-6 text-left focus-visible:outline-offset-[-4px] md:text-lg"
@@ -502,14 +439,14 @@ export function AboutDialogue({
                       className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 transition-opacity duration-fast ease-out lg:gap-1.5 ${isChoiceLeaving ? "opacity-0" : ""}`}
                     >
                       {offered.map((topic, i) => {
-                        const isAdded = i >= SUGGESTED;
+                        const isAdded = i >= SUGGESTED_COUNT;
                         return (
                           <li
                             key={topic.id}
                             className="anim-choice-in"
                             style={
                               {
-                                "--i": isAdded ? i - SUGGESTED : i,
+                                "--i": isAdded ? i - SUGGESTED_COUNT : i,
                               } as CSSProperties
                             }
                             inert={isAdded && isAdding}
@@ -540,7 +477,9 @@ export function AboutDialogue({
                         <li
                           key={topic.id}
                           className="flex basis-full anim-choice-in justify-end"
-                          style={{ "--i": SUGGESTED + 1 } as CSSProperties}
+                          style={
+                            { "--i": SUGGESTED_COUNT + 1 } as CSSProperties
+                          }
                         >
                           {topicButton(topic)}
                         </li>
