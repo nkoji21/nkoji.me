@@ -12,7 +12,13 @@ export default defineConfig({
         namespace_id: "1001",
         simple: { limit: 40, period: 60 },
       },
+      {
+        name: "COMMENT_LIMITER",
+        namespace_id: "1002",
+        simple: { limit: 5, period: 60 },
+      },
     ],
+    send_email: [{ name: "COMMENT_MAILER" }],
   },
   head: {
     title: "nkoji",

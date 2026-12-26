@@ -1,6 +1,7 @@
 import { ArticleBody } from "@/components/blog/article-body";
 import { AuthorCard } from "@/components/blog/author-card";
 import { BlogNav } from "@/components/blog/blog-nav";
+import { CommentSection } from "@/components/blog/comment-section";
 import { EditableArticle } from "@/components/blog/editable-article";
 import { LikeButton } from "@/components/blog/like-button";
 import { formatDate } from "@/components/blog/post-card";
@@ -91,6 +92,7 @@ export default function BlogPostPage({ post }: { post: CompiledPost }) {
 
           <AuthorCard />
           <PostNav newer={post.newer} older={post.older} />
+          <CommentSection key={meta.slug} slug={meta.slug} />
         </div>
       </div>
 
