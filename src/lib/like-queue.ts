@@ -14,19 +14,23 @@ export function createLikeQueue({ send, onSaved, onFailed }: LikeQueueOptions) {
   let firstQueuedAt = 0;
   let timer: ReturnType<typeof setTimeout> | undefined;
 
+  async function sendCount(count: number) {
+    try {
+      onSaved(await send(count), count);
+    } catch {
+      onFailed(count);
+    }
+  }
+
   async function flush() {
     clearTimeout(timer);
-    let remaining = queued;
-    queued = 0;
-    while (remaining > 0) {
-      const count = Math.min(remaining, MAX_LIKES_PER_REQUEST);
-      remaining -= count;
-      try {
-        onSaved(await send(count), count);
-      } catch {
-        onFailed(count);
-      }
+    const sending: Promise<void>[] = [];
+    while (queued > 0) {
+      const count = Math.min(queued, MAX_LIKES_PER_REQUEST);
+      queued -= count;
+      sending.push(sendCount(count));
     }
+    await Promise.all(sending);
   }
 
   function add() {
