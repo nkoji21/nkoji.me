@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 
 import { IconCaretDown, IconCheck } from "@/components/icons";
+import { useDismiss } from "@/hooks/use-dismiss";
 import { playSound } from "@/lib/sound";
 
 export type DropdownOption = {
@@ -26,23 +27,11 @@ export function Dropdown({
   const rootRef = useRef<HTMLDivElement>(null);
   const listId = useId();
 
-  useEffect(() => {
-    if (!open) return;
-
-    const onPointerDown = (e: PointerEvent) => {
-      if (!rootRef.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-    };
-
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
+  useDismiss({
+    ref: rootRef,
+    isOpen: open,
+    onDismiss: () => setOpen(false),
+  });
 
   const selected = options.find((o) => o.value === value) ?? options[0];
 

@@ -9,6 +9,7 @@ import {
 } from "@/components/icons";
 import { NAV_ITEMS } from "@/components/layout/nav-items";
 import { SoundLink } from "@/components/ui/sound-link";
+import { useDismiss } from "@/hooks/use-dismiss";
 import { playSound, useSound } from "@/lib/sound";
 
 const CLOSE_MS = 200;
@@ -41,29 +42,6 @@ export function MobileNav() {
     [],
   );
 
-  useEffect(() => {
-    if (!isOpen) return;
-
-    const dismiss = () => {
-      playSound("click");
-      startClose();
-    };
-
-    const handlePointerDown = (event: PointerEvent) => {
-      if (!containerRef.current?.contains(event.target as Node)) dismiss();
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") dismiss();
-    };
-
-    document.addEventListener("pointerdown", handlePointerDown);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [isOpen, startClose]);
-
   const open = () => {
     playSound("click");
     if (closeTimer.current) {
@@ -78,6 +56,8 @@ export function MobileNav() {
     playSound("click");
     startClose();
   };
+
+  useDismiss({ ref: containerRef, isOpen, onDismiss: close });
 
   return (
     <div
