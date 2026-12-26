@@ -30,7 +30,7 @@ export function PostCard({ post, stat }: { post: PostMeta; stat?: PostStat }) {
         )}
       </div>
 
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 text-xs">
         <p>
           {formatDate(post.date)}
           <span className="ml-2">{post.readingMinutes} min</span>
