@@ -95,6 +95,10 @@
     @media (width >= 48rem) {
       scroll-padding-top: 6rem;
     }
+
+    &:has(dialog:modal) {
+      overflow: hidden;
+    }
   }
 
   @media (any-pointer: fine) {
