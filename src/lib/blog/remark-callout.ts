@@ -2,19 +2,9 @@ import type { Paragraph, Parent, Root, Text } from "mdast";
 import type { Directives } from "mdast-util-directive";
 import { SKIP, visit } from "unist-util-visit";
 
+import { CALLOUT_LABELS, type CalloutName, isCalloutName } from "./callout";
+
 type SourceFile = { value: unknown };
-
-const CALLOUT_LABELS = {
-  info: "補足",
-  warn: "注意",
-  alert: "警告",
-} as const;
-
-type CalloutName = keyof typeof CALLOUT_LABELS;
-
-function isCalloutName(name: string): name is CalloutName {
-  return Object.hasOwn(CALLOUT_LABELS, name);
-}
 
 export function remarkCallout() {
   return (tree: Root, file: SourceFile) => {

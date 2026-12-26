@@ -1,8 +1,11 @@
+import type { JSONContent } from "@tiptap/core";
+import { NodeSelection } from "@tiptap/pm/state";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 
 import { loadPost, savePost, uploadImage } from "./api";
 import { restoreSource, splitFrontmatter } from "./blocks";
+import { Callout } from "./callout";
 import { parseBlocks, richTextExtensions, serializeNode } from "./document";
 import { setField } from "./frontmatter";
 import { SourceBlock } from "./source-block";
@@ -15,11 +18,25 @@ const FIELDS = [
   { key: "topic", label: "トピック" },
 ] as const;
 
-const TEMPLATES = [
-  { label: "コード", source: "```ts\n\n```" },
-  { label: "囲み", source: ":::info\n\n:::" },
-  { label: "表", source: "| 項目 | 値 |\n| --- | --- |\n|  |  |" },
-  { label: "クイズ", source: ":::quiz\n\n\n- [ ] \n- [x] \n- [ ] \n\n\n:::" },
+const toSourceBlock = (source: string, startsOpen = false): JSONContent => ({
+  type: "sourceBlock",
+  attrs: { source, startsOpen },
+});
+
+const TEMPLATES: { label: string; node: JSONContent }[] = [
+  { label: "コード", node: toSourceBlock("```ts\n\n```", true) },
+  {
+    label: "囲み",
+    node: { type: "callout", content: [{ type: "paragraph" }] },
+  },
+  {
+    label: "表",
+    node: toSourceBlock("| 項目 | 値 |\n| --- | --- |\n|  |  |", true),
+  },
+  {
+    label: "クイズ",
+    node: toSourceBlock(":::quiz\n\n\n- [ ] \n- [x] \n- [ ] \n\n\n:::", true),
+  },
 ];
 
 const BUTTON =
@@ -72,12 +89,12 @@ function PostEditor({
   const insertImages = async (images: File[]) => {
     for (const image of images) {
       const { src } = await uploadImage(slug, image);
-      insertSource(`![](${src})`);
+      insertBlock(toSourceBlock(`![](${src})`));
     }
   };
 
   const editor = useEditor({
-    extensions: [...richTextExtensions, SourceBlock],
+    extensions: [...richTextExtensions, Callout, SourceBlock],
     editorProps: {
       attributes: { class: "prose outline-none", "aria-label": "本文" },
       handlePaste: (_view, event) => {
@@ -126,12 +143,17 @@ function PostEditor({
     setStatus(`保存できませんでした: ${error.message}`);
   }
 
-  function insertSource(source: string) {
-    editor
-      ?.chain()
-      .focus()
-      .insertContent({ type: "sourceBlock", attrs: { source } })
-      .run();
+  function insertBlock(node: JSONContent) {
+    if (!editor) return;
+    const { selection } = editor.state;
+    const chain = editor.chain();
+    if (selection instanceof NodeSelection) {
+      chain.insertContentAt(selection.to, node);
+    } else {
+      chain.insertContent(node);
+    }
+    if (!node.attrs?.startsOpen) chain.focus();
+    chain.run();
   }
 
   function toFile() {
@@ -200,11 +222,11 @@ function PostEditor({
       <EditorContent editor={editor} />
 
       <div className="sticky bottom-24 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-3 md:bottom-4">
-        {TEMPLATES.map(({ label, source }) => (
+        {TEMPLATES.map(({ label, node }) => (
           <button
             key={label}
             type="button"
-            onClick={() => insertSource(source)}
+            onClick={() => insertBlock(node)}
             className={BUTTON}
           >
             {label}

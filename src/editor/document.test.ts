@@ -51,6 +51,30 @@ test("足した段落のほかは変わらない", () => {
 });
 
 test.each([
+  ":::info\n一行目\n二行目\n:::",
+  ":::warn\n一つ目の段落\n\n- 箇条書き\n- もう一つ\n:::",
+  ":::alert\n前\n\n```ts\nconst a = 1;\n\nconst b = 2;\n```\n:::",
+  "::::info\n:::quiz\n問題\n\n- [x] 正しい\n:::\n::::",
+])("編集した囲み %j を同じ Markdown で書き出す", (source) => {
+  const [{ nodes }] = parseBlocks(source, markdown);
+  expect(nodes).toMatchObject([{ type: "callout" }]);
+  expect(serializeNode(nodes[0], markdown)).toBe(source);
+});
+
+test("空の囲みにも書き始める段落がある", () => {
+  const [{ nodes }] = parseBlocks(":::info\n:::", markdown);
+  expect(nodes[0].content).toEqual([{ type: "paragraph" }]);
+});
+
+test.each([":::info[見出し]\n補足\n:::", ":::quiz\n問題\n:::"])(
+  "見た目のまま編集できないものは Markdown のまま扱う: %j",
+  (source) => {
+    const [{ nodes }] = parseBlocks(source, markdown);
+    expect(nodes).toEqual([{ type: "sourceBlock", attrs: { source } }]);
+  },
+);
+
+test.each([
   "**太字**と`コード`",
   "一行目\n二行目",
   "12月~2月",
