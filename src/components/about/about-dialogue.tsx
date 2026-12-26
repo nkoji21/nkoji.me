@@ -114,7 +114,7 @@ function TypedLine({ phrases, count }: { phrases: string[]; count: number }) {
 }
 
 const REPLY =
-  "min-h-11 rounded-2xl rounded-br-sm px-4 font-bold text-sm transition-[background-color,scale,opacity] duration-(--duration-fast) ease-out active:scale-97 lg:min-h-9";
+  "min-h-11 rounded-2xl rounded-br-sm px-4 font-bold text-sm transition-[background-color,scale,opacity] duration-fast ease-out active:scale-97 lg:min-h-9";
 
 export function AboutDialogue({
   opening,
@@ -386,7 +386,7 @@ export function AboutDialogue({
         <div className="relative">
           <div
             style={{ "--iris-delay": IRIS_DELAY } as CSSProperties}
-            className={`@container relative aspect-[25/16] w-full overflow-hidden bg-(--cyan-97) md:aspect-auto md:transition-[height,min-height] md:duration-(--duration-slow) md:ease-in-out ${
+            className={`@container relative aspect-[25/16] w-full overflow-hidden bg-(--cyan-97) md:aspect-auto md:transition-[height,min-height] md:duration-slow md:ease-in-out ${
               stage === "tall"
                 ? "md:h-[calc((min(100vw,75rem)_-_2.5rem)*9/16)] lg:h-[calc(100dvh_-_12.25rem)] lg:min-h-120"
                 : "md:h-[calc((min(100vw,75rem)_-_2.5rem)*11/30)] md:min-h-0"
@@ -411,7 +411,7 @@ export function AboutDialogue({
             type="button"
             data-hover-sound
             onClick={toggleView}
-            className={`absolute top-3 right-3 z-10 flex min-h-11 items-center rounded-full border border-line bg-background/85 px-4 text-xs font-bold text-foreground-strong backdrop-blur-md transition-[background-color,transform] duration-(--duration-fast) ease-out hover:bg-surface active:scale-97 supports-[backdrop-filter]:bg-background/75 md:top-4 md:right-4 lg:min-h-9`}
+            className={`absolute top-3 right-3 z-10 flex min-h-11 items-center rounded-full border border-line bg-background/85 px-4 text-xs font-bold text-foreground-strong backdrop-blur-md transition-[background-color,transform] duration-fast ease-out hover:bg-surface active:scale-97 supports-[backdrop-filter]:bg-background/75 md:top-4 md:right-4 lg:min-h-9`}
           >
             <span
               key={stage}
@@ -438,14 +438,14 @@ export function AboutDialogue({
                   ? ({ "--deal-delay": RETURN_DEAL_DELAY } as CSSProperties)
                   : undefined
               }
-              className={`relative mx-5 mt-8 mb-2 flex flex-col transition-[opacity,translate] duration-(--duration-base) ease-out md:mx-0 lg:absolute lg:top-[max(7.5rem,calc(100%_-_24rem))] lg:left-8 lg:m-0 lg:block lg:w-[min(34rem,48%)] ${isLeaving ? "translate-y-2 opacity-0" : ""}`}
+              className={`relative mx-5 mt-8 mb-2 flex flex-col transition-[opacity,translate] duration-base ease-out md:mx-0 lg:absolute lg:top-[max(7.5rem,calc(100%_-_24rem))] lg:left-8 lg:m-0 lg:block lg:w-[min(34rem,48%)] ${isLeaving ? "translate-y-2 opacity-0" : ""}`}
             >
               {panel !== "none" ? (
                 <div
                   key={`${panel}-${round}`}
                   data-card={line?.card ?? "none"}
                   data-fan={panel === "socials" ? undefined : ""}
-                  className={`order-3 mt-3 flex flex-wrap gap-2 transition-opacity duration-(--duration-base) ease-out lg:absolute lg:bottom-full lg:mt-0 ${isChoiceLeaving ? "opacity-0" : ""} ${
+                  className={`order-3 mt-3 flex flex-wrap gap-2 transition-opacity duration-base ease-out lg:absolute lg:bottom-full lg:mt-0 ${isChoiceLeaving ? "opacity-0" : ""} ${
                     showChoices && !isChoiceLeaving ? "lg:opacity-70" : ""
                   } ${
                     panel === "socials"
@@ -471,7 +471,7 @@ export function AboutDialogue({
                 />
                 <div
                   style={{ height: bodyHeight }}
-                  className="overflow-clip rounded-3xl transition-[height] duration-(--duration-slow) ease-in-out"
+                  className="overflow-clip rounded-3xl transition-[height] duration-slow ease-in-out"
                 >
                   <div ref={bodyRef}>
                     <button
@@ -507,7 +507,7 @@ export function AboutDialogue({
 
               <div
                 style={{ height: repliesHeight }}
-                className="order-2 overflow-clip transition-[height] duration-(--duration-slow) ease-in-out"
+                className="order-2 overflow-clip transition-[height] duration-slow ease-in-out"
               >
                 <div ref={repliesRef}>
                   {showChoices ? (
@@ -517,7 +517,7 @@ export function AboutDialogue({
                       aria-label="聞きたいこと"
                       onKeyDown={moveFocus}
                       inert={isChoiceLeaving || !areChoicesReady}
-                      className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 transition-opacity duration-(--duration-fast) ease-out lg:gap-1.5 ${isChoiceLeaving ? "opacity-0" : ""}`}
+                      className={`flex flex-wrap justify-end gap-2 px-1 pt-3 pb-1 transition-opacity duration-fast ease-out lg:gap-1.5 ${isChoiceLeaving ? "opacity-0" : ""}`}
                     >
                       {offered.map((topic, i) => {
                         const isAdded = i >= SUGGESTED;
@@ -574,7 +574,7 @@ export function AboutDialogue({
 
       {view === "summary" ? (
         <div
-          className={`transition-opacity duration-(--duration-base) ease-out ${isLeaving ? "opacity-0" : ""}`}
+          className={`transition-opacity duration-base ease-out ${isLeaving ? "opacity-0" : ""}`}
         >
           {summary}
         </div>

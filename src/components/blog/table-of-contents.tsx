@@ -20,9 +20,9 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
         className={`group flex w-full items-center gap-1.5 px-6 pt-5 ${open ? "pb-2" : "pb-5"}`}
       >
         <IconCaretDown
-          className={`duration-fast size-4 shrink-0 text-accent transition-[transform,color] ease-out group-hover:text-accent-hover ${open ? "" : "-rotate-90"}`}
+          className={`size-4 shrink-0 text-accent transition-[transform,color] duration-fast ease-out group-hover:text-accent-hover ${open ? "" : "-rotate-90"}`}
         />
-        <span className="duration-fast text-xs font-bold tracking-[0.16em] text-accent transition-colors ease-out group-hover:text-accent-hover">
+        <span className="text-xs font-bold tracking-[0.16em] text-accent transition-colors duration-fast ease-out group-hover:text-accent-hover">
           もくじ
         </span>
       </button>
@@ -33,7 +33,7 @@ export function TableOfContents({ items }: { items: TocItem[] }) {
             <li key={item.id} className="text-sm">
               <a
                 href={`#${item.id}`}
-                className="duration-fast -mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1 text-accent transition-colors ease-out hover:bg-surface-hover"
+                className="-mx-2 flex items-center gap-2.5 rounded-lg px-2 py-1 text-accent transition-colors duration-fast ease-out hover:bg-surface-hover"
               >
                 <span
                   aria-hidden="true"

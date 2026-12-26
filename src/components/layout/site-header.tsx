@@ -11,7 +11,7 @@ export function SiteHeader() {
             <li key={href}>
               <SoundLink
                 href={href}
-                className="duration-fast inline-block rounded-xl px-3.5 py-1.5 text-foreground transition-[color,background-color,transform] ease-out hover:bg-background-hover hover:text-foreground-strong active:scale-97"
+                className="inline-block rounded-xl px-3.5 py-1.5 text-foreground transition-[color,background-color,transform] duration-fast ease-out hover:bg-background-hover hover:text-foreground-strong active:scale-97"
               >
                 {label}
               </SoundLink>

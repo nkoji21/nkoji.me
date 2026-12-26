@@ -30,7 +30,7 @@ export default function ContactPage() {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="duration-fast flex h-11 items-center justify-center gap-2 rounded-xl border border-line transition-colors ease-out hover:bg-surface-hover"
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl border border-line transition-colors duration-fast ease-out hover:bg-surface-hover"
                 >
                   <Icon className="size-4.5" />
                   <span className="text-sm">{label}</span>

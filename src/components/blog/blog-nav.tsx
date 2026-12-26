@@ -19,7 +19,7 @@ function NavLink({
     <SoundLink
       href={href}
       aria-current={current ? "page" : undefined}
-      className="duration-fast block rounded-xl px-3 py-2 text-foreground transition-colors ease-out hover:bg-background-hover hover:text-foreground-strong aria-[current=page]:bg-background-hover aria-[current=page]:text-foreground-strong"
+      className="block rounded-xl px-3 py-2 text-foreground transition-colors duration-fast ease-out hover:bg-background-hover hover:text-foreground-strong aria-[current=page]:bg-background-hover aria-[current=page]:text-foreground-strong"
     >
       <span className="line-clamp-2">{children}</span>
     </SoundLink>
