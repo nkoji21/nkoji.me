@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useReducer } from "react";
 
 import { IconHeart } from "@/components/icons";
+import { forgetLikes, recallLikes, rememberLikes } from "@/lib/like-memory";
 import { createLikeQueue } from "@/lib/like-queue";
 import {
   displayedTotal,
@@ -18,7 +19,7 @@ async function request(url: string, init?: RequestInit) {
 
 export function LikeButton({ slug }: { slug: string }) {
   const [state, dispatch] = useReducer(likeReducer, INITIAL_LIKE_STATE);
-  const { presses, status } = state;
+  const { saved, unsaved, presses, status } = state;
   const total = displayedTotal(state);
   const url = `/api/likes/${slug}`;
 
@@ -32,19 +33,30 @@ export function LikeButton({ slug }: { slug: string }) {
             body: JSON.stringify({ count }),
             keepalive: true,
           }),
-        onSaved: (savedTotal, count) =>
-          dispatch({ type: "saved", total: savedTotal, count }),
-        onFailed: (count) => dispatch({ type: "failed", count }),
+        onSaved: (savedTotal, count) => {
+          forgetLikes(slug);
+          dispatch({ type: "saved", total: savedTotal, count });
+        },
+        onFailed: (count) => {
+          forgetLikes(slug);
+          dispatch({ type: "failed", count });
+        },
       }),
-    [url],
+    [slug, url],
   );
 
   useEffect(() => {
+    const remembered = recallLikes(slug);
+    if (remembered !== null) dispatch({ type: "loaded", total: remembered });
     request(url).then(
       (loadedTotal) => dispatch({ type: "loaded", total: loadedTotal }),
       () => {},
     );
-  }, [url]);
+  }, [slug, url]);
+
+  useEffect(() => {
+    if (saved !== null && unsaved > 0) rememberLikes(slug, saved + unsaved);
+  }, [slug, saved, unsaved]);
 
   useEffect(() => {
     const flushWhenHidden = () => {
