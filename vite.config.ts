@@ -65,4 +65,5 @@ export default defineConfig({
   resolve: {
     alias: { "@/": `${path.resolve("src")}/` },
   },
+  test: { include: ["{src,plugins}/**/*.test.ts"] },
 });
