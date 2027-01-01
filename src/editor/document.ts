@@ -66,6 +66,20 @@ export function parseBlocks(
   }));
 }
 
+const MARKDOWN_BLOCK = /^(?::{3,}\w|```|\|.*\|[ \t]*$)/m;
+
+type Pasted = { text: string; html: string };
+
+export function parsePasted(
+  { text, html }: Pasted,
+  markdown: MarkdownManager,
+): JSONContent[] | null {
+  const source = text.replace(/\r\n?/g, "\n").trim();
+  if (!source.includes("\n") || html.includes("data-pm-slice")) return null;
+  if (html && !MARKDOWN_BLOCK.test(source)) return null;
+  return parseBlocks(source, markdown).flatMap(({ nodes }) => nodes);
+}
+
 const SIMPLIFICATIONS: ((source: string) => string)[] = [
   (source) => source.replace(/\[(https?:\/\/[^\]\s]+)\]\(\1\)/g, "$1"),
   (source) => source.replaceAll("&lt;", "<").replaceAll("&gt;", ">"),

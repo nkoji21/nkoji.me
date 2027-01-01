@@ -4,7 +4,12 @@ import { MarkdownManager } from "@tiptap/markdown";
 import { expect, test } from "vite-plus/test";
 
 import { restoreSource, splitFrontmatter } from "./blocks";
-import { parseBlocks, richTextExtensions, serializeNode } from "./document";
+import {
+  parseBlocks,
+  parsePasted,
+  richTextExtensions,
+  serializeNode,
+} from "./document";
 
 const markdown = new MarkdownManager({
   extensions: richTextExtensions,
@@ -89,4 +94,24 @@ test.each([
 ])("編集した段落 %j を同じ Markdown で書き出す", (source) => {
   const [node] = markdown.parse(source).content ?? [];
   expect(serializeNode(node, markdown).trim()).toBe(source);
+});
+
+const TABLE = ":::table[表の題名]\n| | 値 |\n| --- | --- |\n| 項目 | 1 |\n:::";
+
+test.each(["", "<pre>表</pre>"])(
+  "貼り付けた Markdown の表を一つのブロックにする: html=%j",
+  (html) => {
+    const text = `${TABLE.replaceAll("\n", "\r\n")}\r\n`;
+    expect(parsePasted({ text, html }, markdown)).toEqual([
+      { type: "sourceBlock", attrs: { source: TABLE } },
+    ]);
+  },
+);
+
+test.each([
+  { text: "一行だけ", html: "" },
+  { text: "一行目\n二行目", html: "<p>一行目</p><p>二行目</p>" },
+  { text: TABLE, html: '<p data-pm-slice="1 1 []">表</p>' },
+])("Markdown でない貼り付けはエディタに任せる: %j", (pasted) => {
+  expect(parsePasted(pasted, markdown)).toBeNull();
 });
