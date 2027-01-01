@@ -18,7 +18,7 @@
     "test": "vp test run"
   },
   "dependencies": {
-    "@fontsource/titan-one": "5.3.1",
+    "@fontsource/titan-one": "6.0.0",
     "@void/react": "^1.20.0",
     "isbot": "^5.2.7",
     "react": "19.3.1",
