@@ -60,6 +60,17 @@ export function toCallout(name: string, body: string) {
   return `${fence}${name}\n${body}\n${fence}`;
 }
 
+const IMAGE = /^!\[((?:[^[\]\\\n]|\\[[\]\\])*)\]\(([^\s()]+)\)$/;
+
+export function parseImage(block: string) {
+  const [, alt = "", src] = IMAGE.exec(block.trim()) ?? [];
+  return src ? { src, alt: alt.replace(/\\([[\]\\])/g, "$1") } : null;
+}
+
+export function toImage(src: string, alt: string) {
+  return `![${alt.replace(/[[\]\\]/g, "\\$&")}](${src})`;
+}
+
 export function isRichBlock(block: string) {
   return RICH_BLOCK.test(block) && !/!\[[^\]]*\]\(/.test(block);
 }

@@ -66,6 +66,29 @@ test.each([
   expect(serializeNode(nodes[0], markdown)).toBe(source);
 });
 
+test.each([
+  ["![](/blog/a/b.webp)", ""],
+  ["![図の説明](/blog/a/b.webp)", "図の説明"],
+  ["![a \\[b\\] \\\\ c](/blog/a/b.webp)", "a [b] \\ c"],
+])(
+  "画像 %j はキャプションを分けて読み、同じ Markdown で書き出す",
+  (source, alt) => {
+    const [{ nodes }] = parseBlocks(source, markdown);
+    expect(nodes).toEqual([
+      { type: "imageBlock", attrs: { src: "/blog/a/b.webp", alt } },
+    ]);
+    expect(serializeNode(nodes[0], markdown)).toBe(source);
+  },
+);
+
+test.each(['![a](/b.webp "題名")', "![a\\*b](/b.webp)", "![a](/b.webp) と文"])(
+  "キャプションだけを編集できない画像は Markdown のまま扱う: %j",
+  (source) => {
+    const [{ nodes }] = parseBlocks(source, markdown);
+    expect(nodes).toEqual([{ type: "sourceBlock", attrs: { source } }]);
+  },
+);
+
 test("空の囲みにも書き始める段落がある", () => {
   const [{ nodes }] = parseBlocks(":::info\n:::", markdown);
   expect(nodes[0].content).toEqual([{ type: "paragraph" }]);

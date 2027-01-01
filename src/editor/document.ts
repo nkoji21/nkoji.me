@@ -8,9 +8,11 @@ import { StarterKit } from "@tiptap/starter-kit";
 import {
   isRichBlock,
   parseCallout,
+  parseImage,
   type SourceBlock,
   splitBlocks,
   toCallout,
+  toImage,
 } from "./blocks";
 
 const BoldInJapanese = Bold.extend({
@@ -52,6 +54,8 @@ function toNodes(source: string, markdown: MarkdownManager): JSONContent[] {
       },
     ];
   }
+  const image = parseImage(source);
+  if (image) return [{ type: "imageBlock", attrs: image }];
   if (isRichBlock(source)) return markdown.parse(source).content ?? [];
   return [{ type: "sourceBlock", attrs: { source } }];
 }
@@ -95,6 +99,9 @@ export function serializeNode(
   markdown: MarkdownManager,
 ): string {
   if (node.type === "sourceBlock") return node.attrs?.source ?? "";
+  if (node.type === "imageBlock") {
+    return toImage(node.attrs?.src, node.attrs?.alt ?? "");
+  }
   if (node.type === "callout") {
     const body = (node.content ?? [])
       .map((child) => serializeNode(child, markdown).trim())
