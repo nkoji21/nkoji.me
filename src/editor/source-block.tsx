@@ -16,15 +16,7 @@ import { ArticleBody } from "@/components/blog/article-body";
 import type { ArticleNode } from "@/lib/blog/article-node";
 
 import { renderPreview } from "./api";
-
-type HistoryCommand = "undo" | "redo";
-
-function toHistoryCommand(event: KeyboardEvent): HistoryCommand | null {
-  if (!event.metaKey && !event.ctrlKey) return null;
-  const key = event.key.toLowerCase();
-  if (key === "z") return event.shiftKey ? "redo" : "undo";
-  return key === "y" ? "redo" : null;
-}
+import { type HistoryCommand, toHistoryCommand } from "./history";
 
 function sourceAt(editor: Editor, position: number | undefined) {
   if (position === undefined) return null;
