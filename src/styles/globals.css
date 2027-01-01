@@ -745,6 +745,47 @@
       text-decoration-style: solid;
     }
 
+    & a:has(.link-source-label) {
+      color: inherit;
+      text-decoration-line: none;
+    }
+
+    & :is(.link-source-preview, .link-source-url) {
+      outline: none;
+      color: var(--color-accent);
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 0.2em;
+    }
+
+    & .link-source-preview {
+      cursor: text;
+      overflow-wrap: anywhere;
+    }
+
+    & .link-source-url {
+      field-sizing: content;
+      min-width: 1ch;
+      max-width: 100%;
+      padding: 0;
+      resize: none;
+      overflow: hidden;
+      vertical-align: bottom;
+      word-break: break-all;
+    }
+
+    & .link-source-url:not(:focus) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    & .link-source-destination:focus-within .link-source-preview {
+      display: none;
+    }
+
     & .link-favicon {
       display: inline-block;
       width: 1em;

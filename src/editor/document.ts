@@ -25,6 +25,18 @@ const BoldInJapanese = Bold.extend({
 
 const PlainHardBreak = HardBreak.extend({ renderMarkdown: () => "\n" });
 
+const LinkWithoutHref = Link.extend({
+  parseHTML() {
+    return [
+      ...(this.parent?.() ?? []),
+      {
+        tag: "a[data-href]",
+        getAttrs: (element) => ({ href: element.dataset.href }),
+      },
+    ];
+  },
+});
+
 export const richTextExtensions: Extensions = [
   StarterKit.configure({
     bold: false,
@@ -36,7 +48,11 @@ export const richTextExtensions: Extensions = [
   }),
   BoldInJapanese,
   PlainHardBreak,
-  Link.configure({ openOnClick: false, autolink: false, markdownLinks: true }),
+  LinkWithoutHref.configure({
+    openOnClick: false,
+    autolink: false,
+    markdownLinks: true,
+  }),
   Markdown.configure({ markedOptions: { gfm: true, breaks: true } }),
 ];
 

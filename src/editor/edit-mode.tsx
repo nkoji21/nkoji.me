@@ -19,6 +19,7 @@ import { setField } from "./frontmatter";
 import { ImageBlock } from "./image-block";
 import { ImagePlaceholder, showPlaceholder } from "./image-placeholder";
 import { PastedLink } from "./link-markdown";
+import { LinkSource } from "./link-source";
 import { SourceBlock } from "./source-block";
 
 const SAVE_DELAY_MS = 800;
@@ -126,6 +127,7 @@ function PostEditor({
       Callout,
       ImageBlock,
       ImagePlaceholder,
+      LinkSource,
       PastedLink,
       SourceBlock,
     ],
