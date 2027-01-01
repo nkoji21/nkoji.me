@@ -34,7 +34,7 @@ export const richTextExtensions: Extensions = [
   }),
   BoldInJapanese,
   PlainHardBreak,
-  Link.configure({ openOnClick: false, autolink: false }),
+  Link.configure({ openOnClick: false, autolink: false, markdownLinks: true }),
   Markdown.configure({ markedOptions: { gfm: true, breaks: true } }),
 ];
 
