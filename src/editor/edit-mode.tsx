@@ -1,6 +1,7 @@
 import type { JSONContent } from "@tiptap/core";
 import { Fragment, Slice } from "@tiptap/pm/model";
 import { NodeSelection } from "@tiptap/pm/state";
+import { dropPoint } from "@tiptap/pm/transform";
 import type { EditorView } from "@tiptap/pm/view";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
@@ -15,6 +16,8 @@ import {
   serializeNode,
 } from "./document";
 import { setField } from "./frontmatter";
+import { ImageBlock } from "./image-block";
+import { ImagePlaceholder, showPlaceholder } from "./image-placeholder";
 import { SourceBlock } from "./source-block";
 
 const SAVE_DELAY_MS = 800;
@@ -70,10 +73,16 @@ export default function EditMode(props: EditModeProps) {
   return <PostEditor {...props} post={post} />;
 }
 
-function imagesIn(data: DataTransfer | null) {
-  return [...(data?.files ?? [])].filter(({ type }) =>
-    type.startsWith("image/"),
-  );
+function imagesIn(files: FileList | null | undefined) {
+  return [...(files ?? [])].filter(({ type }) => type.startsWith("image/"));
+}
+
+function dropPosition(view: EditorView, event: DragEvent) {
+  const pointed = view.posAtCoords({ left: event.clientX, top: event.clientY });
+  if (!pointed) return view.state.selection.to;
+  const { doc, schema } = view.state;
+  const image = Fragment.from(schema.nodes.imageBlock.create());
+  return dropPoint(doc, pointed.pos, new Slice(image, 0, 0)) ?? pointed.pos;
 }
 
 function pasteNodes(view: EditorView, nodes: JSONContent[]) {
@@ -106,21 +115,24 @@ function PostEditor({
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const blocks = useRef<ReturnType<typeof parseBlocks>>([]);
 
-  const insertImages = async (images: File[]) => {
-    for (const image of images) {
-      const { src } = await uploadImage(slug, image);
-      insertBlock(toSourceBlock(`![](${src})`));
-    }
-  };
+  const uploads = useRef(new Set<Promise<boolean>>());
+  const imageInput = useRef<HTMLInputElement>(null);
+  const [imageError, setImageError] = useState("");
 
   const editor = useEditor({
-    extensions: [...richTextExtensions, Callout, SourceBlock],
+    extensions: [
+      ...richTextExtensions,
+      Callout,
+      ImageBlock,
+      ImagePlaceholder,
+      SourceBlock,
+    ],
     editorProps: {
       attributes: { class: "prose outline-none", "aria-label": "本文" },
       handlePaste: (view, event) => {
-        const images = imagesIn(event.clipboardData);
+        const images = imagesIn(event.clipboardData?.files);
         if (images.length > 0) {
-          insertImages(images).catch(showError);
+          addImages(images, view.state.selection.to);
           return true;
         }
         const nodes = pastedNodes(event.clipboardData);
@@ -128,11 +140,11 @@ function PostEditor({
         pasteNodes(view, nodes);
         return true;
       },
-      handleDrop: (_view, event) => {
-        const images = imagesIn(event.dataTransfer);
+      handleDrop: (view, event) => {
+        const images = imagesIn(event.dataTransfer?.files);
         if (images.length === 0) return false;
         event.preventDefault();
-        insertImages(images).catch(showError);
+        addImages(images, dropPosition(view, event));
         return true;
       },
     },
@@ -174,6 +186,49 @@ function PostEditor({
 
   function showError(error: Error) {
     setStatus(`保存できませんでした: ${error.message}`);
+  }
+
+  async function insertImages(images: File[], position: number) {
+    if (!editor) return false;
+    setImageError("");
+    const takePosition = showPlaceholder(editor.view, position, images);
+    const { doc } = editor.state;
+    const results = await Promise.allSettled(
+      images.map((image) => uploadImage(slug, image)),
+    );
+    const isUntouched = editor.state.doc === doc;
+    const insertAt = takePosition();
+    const nodes = results
+      .filter((result) => result.status === "fulfilled")
+      .map(({ value }, index) => ({
+        type: "imageBlock",
+        attrs: { src: value.src, startsFocused: isUntouched && index === 0 },
+      }));
+    if (insertAt !== null && nodes.length > 0) {
+      editor.commands.insertContentAt(insertAt, nodes, {
+        updateSelection: false,
+      });
+    }
+    const failure = results.find((result) => result.status === "rejected");
+    if (failure) {
+      setImageError(`画像を追加できませんでした: ${failure.reason.message}`);
+    }
+    return !failure;
+  }
+
+  function addImages(images: File[], position: number) {
+    const upload = insertImages(images, position).finally(() =>
+      uploads.current.delete(upload),
+    );
+    uploads.current.add(upload);
+  }
+
+  async function finish() {
+    const results = await Promise.all(uploads.current);
+    if (results.includes(false)) return;
+    const isDirty = timer.current !== undefined;
+    await (isDirty ? flush() : saving.current);
+    onClose();
   }
 
   function insertBlock(node: JSONContent) {
@@ -226,7 +281,8 @@ function PostEditor({
 
   useEffect(() => {
     const warnUnsaved = (event: BeforeUnloadEvent) => {
-      if (timer.current !== undefined) event.preventDefault();
+      if (timer.current !== undefined || uploads.current.size > 0)
+        event.preventDefault();
     };
     window.addEventListener("beforeunload", warnUnsaved);
     return () => window.removeEventListener("beforeunload", warnUnsaved);
@@ -255,6 +311,26 @@ function PostEditor({
       <EditorContent editor={editor} />
 
       <div className="sticky bottom-24 z-10 flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-3 md:bottom-4">
+        <input
+          ref={imageInput}
+          type="file"
+          accept="image/*"
+          multiple
+          hidden
+          onChange={({ target }) => {
+            const images = imagesIn(target.files);
+            target.value = "";
+            if (!editor || images.length === 0) return;
+            addImages(images, editor.state.selection.to);
+          }}
+        />
+        <button
+          type="button"
+          onClick={() => imageInput.current?.click()}
+          className={BUTTON}
+        >
+          画像
+        </button>
         {TEMPLATES.map(({ label, node }) => (
           <button
             key={label}
@@ -266,12 +342,14 @@ function PostEditor({
           </button>
         ))}
         <output className="flex-1 px-2 text-xs">{status}</output>
+        {imageError ? (
+          <p role="alert" className="px-2 text-xs text-foreground-strong">
+            {imageError}
+          </p>
+        ) : null}
         <button
           type="button"
-          onClick={() => {
-            const isDirty = timer.current !== undefined;
-            (isDirty ? flush() : saving.current).then(onClose);
-          }}
+          onClick={finish}
           className="min-h-11 rounded-xl bg-accent px-5 text-sm font-bold text-on-accent hover:bg-accent-hover"
         >
           編集を終える

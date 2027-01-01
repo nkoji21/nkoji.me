@@ -1,4 +1,4 @@
-import { type Editor, Node } from "@tiptap/core";
+import { type Editor, mergeAttributes, Node } from "@tiptap/core";
 import {
   type NodeViewProps,
   NodeViewWrapper,
@@ -16,15 +16,7 @@ import { ArticleBody } from "@/components/blog/article-body";
 import type { ArticleNode } from "@/lib/blog/article-node";
 
 import { renderPreview } from "./api";
-
-type HistoryCommand = "undo" | "redo";
-
-function toHistoryCommand(event: KeyboardEvent): HistoryCommand | null {
-  if (!event.metaKey && !event.ctrlKey) return null;
-  const key = event.key.toLowerCase();
-  if (key === "z") return event.shiftKey ? "redo" : "undo";
-  return key === "y" ? "redo" : null;
-}
+import { type HistoryCommand, toHistoryCommand } from "./history";
 
 function sourceAt(editor: Editor, position: number | undefined) {
   if (position === undefined) return null;
@@ -162,10 +154,13 @@ export const SourceBlock = Node.create({
   atom: true,
   addAttributes: () => ({
     source: { default: "" },
-    startsOpen: { default: false },
+    startsOpen: { default: false, rendered: false },
   }),
   parseHTML: () => [{ tag: "div[data-source-block]" }],
-  renderHTML: () => ["div", { "data-source-block": "" }],
+  renderHTML: ({ HTMLAttributes }) => [
+    "div",
+    mergeAttributes(HTMLAttributes, { "data-source-block": "" }),
+  ],
   addNodeView: () => ReactNodeViewRenderer(SourceBlockView),
   renderMarkdown: (node) => node.attrs?.source ?? "",
 });

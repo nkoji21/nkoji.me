@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import path from "node:path";
 
@@ -10,6 +10,7 @@ import { normalizePath, type Plugin } from "vite";
 
 import { compileMarkdown } from "../src/lib/blog/compile";
 import { frontmatterSchema } from "../src/lib/blog/schema";
+import { writeImage } from "./image-file";
 import { writeFromEditor } from "./own-writes";
 
 const PREFIX = "/__editor/";
@@ -76,25 +77,29 @@ async function savePost(slug: string, request: IncomingMessage) {
   return { revision: revisionOf(content) };
 }
 
-async function saveImage(slug: string, request: IncomingMessage) {
+async function saveImage(
+  slug: string,
+  originalName: string,
+  request: IncomingMessage,
+) {
   toPostFile(slug);
   const image = await readBody(request);
-  const name = createHash("sha256").update(image).digest("hex").slice(0, 10);
-  const directory = path.resolve("public/blog", slug);
-  await mkdir(directory, { recursive: true });
-  await sharp(image, { pages: -1 })
+  const content = await sharp(image, { pages: -1 })
     .rotate()
     .webp({ quality: 85, effort: 6 })
-    .toFile(path.join(directory, `${name}.webp`));
-  return { src: `/blog/${slug}/${name}.webp` };
+    .toBuffer();
+  const directory = path.resolve("public/blog", slug);
+  const fileName = await writeImage(directory, originalName, content);
+  return { src: `/blog/${slug}/${fileName}` };
 }
 
 async function handle(request: IncomingMessage) {
   assertLocalRequest(request);
-  const [resource, slug = ""] = (request.url ?? "")
-    .slice(PREFIX.length)
-    .split("?")[0]
-    .split("/");
+  const { pathname, searchParams } = new URL(
+    request.url ?? "",
+    "http://localhost",
+  );
+  const [resource, slug = ""] = pathname.slice(PREFIX.length).split("/");
 
   switch (`${request.method} ${resource}`) {
     case "GET posts": {
@@ -104,7 +109,7 @@ async function handle(request: IncomingMessage) {
     case "PUT posts":
       return savePost(slug, request);
     case "POST images":
-      return saveImage(slug, request);
+      return saveImage(slug, searchParams.get("name") ?? "", request);
     case "POST preview": {
       const { source } = await readJson(request);
       return compileMarkdown(source);
