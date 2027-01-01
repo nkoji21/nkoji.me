@@ -127,7 +127,7 @@ function SourceBlockView({
           }}
           onBlur={close}
           onKeyDown={handleKeyDown}
-          className="block w-full resize-none overflow-hidden rounded-xl border border-accent bg-surface p-4 font-mono text-sm text-foreground-strong outline-none"
+          className="block w-full resize-none overflow-hidden rounded-xl border border-accent bg-surface p-4 font-mono text-sm text-foreground-strong caret-foreground-strong! outline-none selection:bg-[Highlight]!"
         />
       </NodeViewWrapper>
     );
