@@ -1,4 +1,4 @@
-import { type Editor, Node } from "@tiptap/core";
+import { type Editor, mergeAttributes, Node } from "@tiptap/core";
 import {
   type NodeViewProps,
   NodeViewWrapper,
@@ -162,10 +162,13 @@ export const SourceBlock = Node.create({
   atom: true,
   addAttributes: () => ({
     source: { default: "" },
-    startsOpen: { default: false },
+    startsOpen: { default: false, rendered: false },
   }),
   parseHTML: () => [{ tag: "div[data-source-block]" }],
-  renderHTML: () => ["div", { "data-source-block": "" }],
+  renderHTML: ({ HTMLAttributes }) => [
+    "div",
+    mergeAttributes(HTMLAttributes, { "data-source-block": "" }),
+  ],
   addNodeView: () => ReactNodeViewRenderer(SourceBlockView),
   renderMarkdown: (node) => node.attrs?.source ?? "",
 });
