@@ -19,11 +19,11 @@
   },
   "dependencies": {
     "@fontsource/titan-one": "5.3.1",
-    "@void/react": "^1.20.0",
-    "isbot": "^5.2.7",
+    "@void/react": "^1.20.1",
+    "isbot": "^5.2.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "void": "^1.20.0"
+    "void": "^1.20.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
@@ -60,7 +60,7 @@
     "remark-rehype": "^11.1.2",
     "satori": "^0.67.1",
     "sharp": "^0.35.6",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.2",
     "subset-font": "^2.10.0",
     "tailwindcss": "^4",
     "typescript": "^7.1.2",
