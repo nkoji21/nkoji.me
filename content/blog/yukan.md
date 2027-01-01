@@ -2,7 +2,7 @@
 title: Discord Bot に「1日1回、必ず1回だけ」投稿させるまで
 date: 2026-12-13
 topic: Go
-draft: false
+draft: true
 description: Discord Bot「yukan」で起きた二重投稿を振り返り、重複させずに必ず届けるための要件を Safety と Liveness で整理する。
 ---
 
