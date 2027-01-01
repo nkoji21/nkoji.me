@@ -19,8 +19,11 @@ export const savePost = (slug: string, post: SavedPost) =>
     body: JSON.stringify(post),
   });
 
-export const uploadImage = (slug: string, image: Blob) =>
-  request<{ src: string }>(`images/${slug}`, { method: "POST", body: image });
+export const uploadImage = (slug: string, image: File) =>
+  request<{ src: string }>(
+    `images/${slug}?name=${encodeURIComponent(image.name)}`,
+    { method: "POST", body: image },
+  );
 
 export const renderPreview = (source: string) =>
   request<{ nodes: ArticleNode[] }>("preview", {
