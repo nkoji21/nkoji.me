@@ -1,12 +1,19 @@
 import type { JSONContent } from "@tiptap/core";
+import { Fragment, Slice } from "@tiptap/pm/model";
 import { NodeSelection } from "@tiptap/pm/state";
+import type { EditorView } from "@tiptap/pm/view";
 import { EditorContent, useEditor } from "@tiptap/react";
 import { useEffect, useRef, useState } from "react";
 
 import { loadPost, savePost, uploadImage } from "./api";
 import { restoreSource, splitFrontmatter } from "./blocks";
 import { Callout } from "./callout";
-import { parseBlocks, richTextExtensions, serializeNode } from "./document";
+import {
+  parseBlocks,
+  parsePasted,
+  richTextExtensions,
+  serializeNode,
+} from "./document";
 import { setField } from "./frontmatter";
 import { SourceBlock } from "./source-block";
 
@@ -69,6 +76,19 @@ function imagesIn(data: DataTransfer | null) {
   );
 }
 
+function pasteNodes(view: EditorView, nodes: JSONContent[]) {
+  const content = Fragment.fromJSON(view.state.schema, nodes);
+  const openStart = content.firstChild?.isTextblock ? 1 : 0;
+  const openEnd = content.lastChild?.isTextblock ? 1 : 0;
+  view.dispatch(
+    view.state.tr
+      .replaceSelection(new Slice(content, openStart, openEnd))
+      .scrollIntoView()
+      .setMeta("paste", true)
+      .setMeta("uiEvent", "paste"),
+  );
+}
+
 function PostEditor({
   slug,
   fields: initialFields,
@@ -97,10 +117,15 @@ function PostEditor({
     extensions: [...richTextExtensions, Callout, SourceBlock],
     editorProps: {
       attributes: { class: "prose outline-none", "aria-label": "本文" },
-      handlePaste: (_view, event) => {
+      handlePaste: (view, event) => {
         const images = imagesIn(event.clipboardData);
-        if (images.length === 0) return false;
-        insertImages(images).catch(showError);
+        if (images.length > 0) {
+          insertImages(images).catch(showError);
+          return true;
+        }
+        const nodes = pastedNodes(event.clipboardData);
+        if (!nodes) return false;
+        pasteNodes(view, nodes);
         return true;
       },
       handleDrop: (_view, event) => {
@@ -129,6 +154,14 @@ function PostEditor({
     },
     onUpdate: scheduleSave,
   });
+
+  function pastedNodes(data: DataTransfer | null) {
+    if (!data || !editor?.markdown) return null;
+    return parsePasted(
+      { text: data.getData("text/plain"), html: data.getData("text/html") },
+      editor.markdown,
+    );
+  }
 
   function readBack(nodes: unknown[]) {
     let index = 0;

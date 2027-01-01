@@ -34,7 +34,7 @@ export const richTextExtensions: Extensions = [
   }),
   BoldInJapanese,
   PlainHardBreak,
-  Link.configure({ openOnClick: false, autolink: false }),
+  Link.configure({ openOnClick: false, autolink: false, markdownLinks: true }),
   Markdown.configure({ markedOptions: { gfm: true, breaks: true } }),
 ];
 
@@ -64,6 +64,20 @@ export function parseBlocks(
     source,
     nodes: toNodes(source, markdown),
   }));
+}
+
+const MARKDOWN_BLOCK = /^(?::{3,}\w|```|\|.*\|[ \t]*$)/m;
+
+type Pasted = { text: string; html: string };
+
+export function parsePasted(
+  { text, html }: Pasted,
+  markdown: MarkdownManager,
+): JSONContent[] | null {
+  const source = text.replace(/\r\n?/g, "\n").trim();
+  if (!source.includes("\n") || html.includes("data-pm-slice")) return null;
+  if (html && !MARKDOWN_BLOCK.test(source)) return null;
+  return parseBlocks(source, markdown).flatMap(({ nodes }) => nodes);
 }
 
 const SIMPLIFICATIONS: ((source: string) => string)[] = [
